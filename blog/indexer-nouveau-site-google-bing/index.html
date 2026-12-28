@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Faire indexer un nouveau site sur Google et Bing : la méthode qui marche</title><meta name="description" content="Faire indexer un nouveau site : Search Console (propriété Domaine), sitemap et index de sitemaps, inspection d&#x27;URL, Bing Webmaster Tools et IndexNow, sans pièges."><link rel="canonical" href="https://jdjweb.app/blog/indexer-nouveau-site-google-bing/"><link rel="alternate" hreflang="fr" href="https://jdjweb.app/blog/indexer-nouveau-site-google-bing/"><link rel="alternate" hreflang="en" href="https://jdjweb.app/en/blog/get-new-website-indexed-google-bing/"><meta property="og:type" content="article"><meta property="og:title" content="Faire indexer un nouveau site sur Google et Bing : la méthode qui marche"><meta property="og:description" content="Faire indexer un nouveau site : Search Console (propriété Domaine), sitemap et index de sitemaps, inspection d&#x27;URL, Bing Webmaster Tools et IndexNow, sans pièges."><meta property="og:url" content="https://jdjweb.app/blog/indexer-nouveau-site-google-bing/"><meta property="og:image" content="https://jdjweb.app/blog/og/05-indexer-nouveau-site-fr.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2F5BEA"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F2;--ink:#14161B;--mu:#5D6270;--card:#fff;--line:#E5E2DA;--b:#2F5BEA;--soft:#EEF2FF}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--ink:#EEF0F4;--mu:#A3A8B4;--card:#1B1D24;--line:#2A2D36;--soft:#1C2340}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--b)}h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);text-decoration:none}
+.brand b{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--b);color:#fff;font-size:19px}
+.brand b i{position:absolute;right:5px;bottom:5px;width:6px;height:6px;border-radius:50%;background:#FFC93C}
+.nav nav{display:flex;gap:8px}.nav nav a{font-size:15px;color:var(--mu);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.nav nav a:hover{color:var(--ink)}.nav nav a{white-space:nowrap}
+@media (max-width:520px){.nav nav{gap:6px}.nav nav a{font-size:13.5px;padding:5px 10px}.brand{font-size:18px}}
+body{overflow-x:hidden}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#2F5BEA,#FFC93C);z-index:50}
+.hero{padding:28px 0 18px;max-width:820px}
+.chip{display:inline-block;font:700 13px/1 Figtree,sans-serif;letter-spacing:.02em;color:#fff;background:var(--c);border-radius:999px;padding:7px 12px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin:16px 0 14px}
+.lede{font-size:21px;line-height:1.55;color:var(--mu);margin:0 0 16px}
+.meta{font-size:14.5px;color:var(--mu)}
+.cover{display:block;width:100%;height:auto;max-width:1100px;aspect-ratio:1200/630;object-fit:cover;border-radius:24px;margin:10px 0 34px;box-shadow:0 20px 50px rgba(20,22,27,.14)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:start}
+.toc{position:sticky;top:20px;font-size:14.5px;border-left:2px solid var(--line);padding-left:16px}
+.toc b{display:block;font-size:12.5px;color:var(--mu);margin-bottom:8px}.toc a{display:block;color:var(--mu);text-decoration:none;padding:4px 0;line-height:1.35}.toc a.on,.toc a:hover{color:var(--ink)}
+article{max-width:720px}
+article h2{font-size:clamp(26px,3.2vw,32px);margin:46px 0 12px;scroll-margin-top:20px}
+article h3{font-size:21px;margin:30px 0 8px}
+article p,article li{margin:0 0 16px}article ul,article ol{padding-left:22px}
+article strong{font-weight:700}
+.retenir{background:var(--soft);border-radius:20px;padding:20px 22px 8px;margin:0 0 30px}
+.retenir h2{font-size:19px;margin:0 0 10px}.retenir li{margin-bottom:8px}
+.astuce,.attention{border-radius:16px;padding:16px 18px;margin:24px 0;font-size:17px}
+.astuce{background:color-mix(in srgb,#1F8A4C 10%,var(--card));border:1px solid color-mix(in srgb,#1F8A4C 30%,transparent)}
+.attention{background:color-mix(in srgb,#E8A53A 14%,var(--card));border:1px solid color-mix(in srgb,#E8A53A 40%,transparent)}
+.astuce p:last-child,.attention p:last-child{margin:0}
+.etapes{counter-reset:e;list-style:none;padding:0}.etapes>li{counter-increment:e;position:relative;padding-left:48px;margin-bottom:20px}
+.etapes>li:before{content:counter(e);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--b);color:#fff;font:800 16px/32px 'Bricolage Grotesque',sans-serif;text-align:center}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:color-mix(in srgb,var(--line) 50%,var(--card));font-size:14px}
+tr:last-child td{border-bottom:0}.tw{overflow-x:auto}
+code{font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--line) 60%,transparent);padding:2px 6px;border-radius:6px}
+pre{background:#14161B;color:#E8EAF0;border-radius:14px;padding:16px 18px;overflow-x:auto;margin:20px 0}pre code{background:none;padding:0;color:inherit}
+.faq details{border-top:1px solid var(--line);padding:4px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:" +";color:var(--b)}
+.sources{font-size:15px;color:var(--mu)}.sources a{color:var(--mu)}
+.rel{margin:50px 0 20px}.rel h2{font-size:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,22,27,.12)}
+.card img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}.card span{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.card b{font:800 19px/1.25 'Bricolage Grotesque',sans-serif}.card em{font-style:normal;font-size:14px;color:var(--mu)}
+.card .chip{align-self:flex-start;font-size:11.5px;padding:5px 9px}
+.alt{font-size:14.5px;color:var(--mu);margin:8px 0 0}
+footer{border-top:1px solid var(--line);color:var(--mu);font-size:14px;padding:24px 0 44px;margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}footer a{color:var(--mu)}
+.bhero{padding:30px 0 10px}.bhero h1{font-size:clamp(38px,6vw,64px);margin:0 0 10px}.bhero p{font-size:20px;color:var(--mu);max-width:640px;margin:0 0 26px}
+.une{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;color:var(--ink);margin-bottom:26px}
+.une img{width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;display:block}.une div{padding:22px 26px 22px 0}.une h2{font-size:clamp(24px,3vw,34px);margin:12px 0 10px}.une p{color:var(--mu);margin:0 0 12px}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.une{grid-template-columns:1fr}.une div{padding:0 20px 22px}}
+@media (prefers-reduced-motion:no-preference){.hero,.cover,.bhero{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.cover{animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Faire indexer un nouveau site sur Google et Bing", "description": "Faire indexer un nouveau site : Search Console (propriété Domaine), sitemap et index de sitemaps, inspection d'URL, Bing Webmaster Tools et IndexNow, sans pièges.", "inLanguage": "fr", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://jdjweb.app/blog/og/05-indexer-nouveau-site-fr.jpg", "mainEntityOfPage": "https://jdjweb.app/blog/indexer-nouveau-site-google-bing/", "wordCount": 1581, "author": {"@type": "Organization", "name": "JDJWeb", "url": "https://jdjweb.app/"}, "publisher": {"@type": "Organization", "name": "JDJWeb", "logo": {"@type": "ImageObject", "url": "https://jdjweb.app/icon-512.png"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Peut-on payer Google pour être indexé plus vite ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L'indexation dans les résultats naturels ne s'achète pas. La publicité Google Ads affiche des annonces, mais n'a aucun effet sur l'indexation ni sur le classement naturel."}}, {"@type": "Question", "name": "Faut-il envoyer à nouveau le sitemap à chaque nouvelle page ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Une fois le sitemap envoyé, Google le relit régulièrement. Il suffit de le tenir à jour, avec des dates de modification exactes."}}, {"@type": "Question", "name": "IndexNow fonctionne-t-il avec Google ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. IndexNow est pris en charge par Bing, Yandex, Naver, Seznam et Yep, mais pas par Google."}}, {"@type": "Question", "name": "Pourquoi ma page est-elle explorée mais pas indexée ?", "acceptedAnswer": {"@type": "Answer", "text": "Le plus souvent parce que Google la juge trop proche d'autres pages ou pas assez utile pour l'instant. Enrichissez-la, différenciez-la et reliez-la depuis vos pages importantes."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JDJWeb", "item": "https://jdjweb.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://jdjweb.app/blog/"}, {"@type": "ListItem", "position": 3, "name": "Faire indexer un nouveau site sur Google et Bing", "item": "https://jdjweb.app/blog/indexer-nouveau-site-google-bing/"}]}]</script></head><body><div class="prog"></div><div class="wrap"><header class="nav"><a class="brand" href="https://jdjweb.app/"><b>J<i></i></b>JDJWeb</a><nav><a href="https://jdjweb.app/blog/">Blog</a><a href="https://jdjweb.app/#applis">Applis</a><a href="https://jdjweb.app/en/blog/get-new-website-indexed-google-bing/" hreflang="en">🇬🇧 English</a></nav></header><div class="hero"><span class="chip" style="--c:#8A4FD6">Référencement</span><h1>Faire indexer un nouveau site sur Google et Bing</h1><p class="lede">Un site tout neuf n'existe pas pour Google tant que Google ne l'a pas trouvé, exploré et jugé utile. On ne peut pas forcer cette décision, mais on peut lui faciliter énormément le travail. Voici la marche à suivre, dans l'ordre, avec les messages de la Search Console qui inquiètent à tort, et ceux qui doivent vraiment alerter.</p><p class="meta">24 décembre 2026 · 7 min de lecture · JDJWeb</p></div><img class="cover" src="https://jdjweb.app/blog/og/05-indexer-nouveau-site-fr.jpg" alt="Faire indexer un nouveau site sur Google et Bing" width="1200" height="630"><div class="grid"><article><div class="retenir"><h2>À retenir</h2><ul><li>Créez une propriété « Domaine » dans la Search Console : elle couvre toutes les adresses du site (http, https, www, sous-domaines).</li><li>Envoyez un sitemap, ou un index de sitemaps pour plusieurs sections ; dans une propriété Domaine, saisissez son adresse complète.</li><li>IndexNow accélère Bing (et quelques autres moteurs), mais Google ne l'utilise pas.</li><li>Une page « explorée, actuellement non indexée » n'est pas une erreur technique : c'est souvent un signal de contenu jugé trop faible.</li></ul></div>
+<p>Il y a une différence entre être en ligne et être trouvable. Votre site peut fonctionner parfaitement et rester invisible dans les résultats pendant des semaines, simplement parce que les moteurs ne savent pas encore qu'il existe, ou ne voient pas encore de raison de le montrer.</p>
+<p>Nous avons lancé de nombreux sites ces derniers mois, et la méthode qui suit est celle que nous appliquons à chaque fois. Elle ne promet pas une place en première page : personne ne peut honnêtement le promettre. Elle garantit en revanche que rien de technique ne bloque votre site.</p>
+
+<h2 id="comment-google-decouvre-une-page">Comment Google découvre une page</h2>
+<p>Le cheminement se fait en trois temps :</p>
+<ol class="etapes">
+<li><strong>La découverte</strong> : Google apprend qu'une adresse existe, par un lien depuis une autre page, par un sitemap, ou par une demande dans la Search Console.</li>
+<li><strong>L'exploration</strong> : son robot, Googlebot, télécharge la page, puis l'affiche comme un navigateur pour lire le contenu, y compris celui ajouté par JavaScript.</li>
+<li><strong>L'indexation</strong> : Google décide de garder la page dans son index, et donc de pouvoir la montrer dans les résultats. Cette étape n'est jamais garantie.</li>
+</ol>
+<p>Tout ce qui suit sert à rendre les deux premières étapes rapides et sans accroc, pour que la troisième ne dépende plus que de la qualité de vos pages.</p>
+
+<h2 id="etape-1-la-search-console-en-propriete-domaine">Étape 1 : la Search Console, en propriété « Domaine »</h2>
+<p>La Search Console de Google est gratuite et indispensable. Au moment d'ajouter votre site, elle propose deux types de propriétés :</p>
+<div class="tw"><table>
+<tr><th></th><th>Propriété Domaine</th><th>Propriété Préfixe d'URL</th></tr>
+<tr><td>Ce qu'elle couvre</td><td>Tout le domaine : http et https, avec ou sans www, tous les sous-domaines</td><td>Une seule adresse de départ exacte (par exemple https://www.site.fr/)</td></tr>
+<tr><td>Validation</td><td>Un enregistrement TXT dans le DNS</td><td>Fichier HTML, balise meta, Google Analytics, Tag Manager ou DNS</td></tr>
+<tr><td>Saisie d'un sitemap</td><td>Adresse complète obligatoire</td><td>Chemin relatif possible</td></tr>
+</table></div>
+<p>La propriété Domaine est la plus complète. Sa validation demande d'ajouter un enregistrement TXT chez votre fournisseur de DNS : c'est l'affaire de deux minutes chez Cloudflare, par exemple.</p>
+<div class="attention"><p><strong>Le piège que nous avons nous-mêmes rencontré :</strong> dans une propriété Domaine, le champ « Ajouter un sitemap » n'a pas de préfixe. Si vous tapez seulement <code>sitemap.xml</code>, la Search Console répond « adresse de sitemap incorrecte ». Il faut saisir l'adresse complète, par exemple <code>https://www.monsite.fr/sitemap.xml</code>.</p></div>
+
+<h2 id="etape-2-un-sitemap-propre-ou-un-index-de-sitemaps">Étape 2 : un sitemap propre (ou un index de sitemaps)</h2>
+<p>Le sitemap est un fichier XML qui liste les adresses de vos pages, avec leur date de mise à jour. Il ne force pas l'indexation, mais il évite que des pages restent inconnues faute de liens.</p>
+<p>Les règles à connaître :</p>
+<ul>
+<li>Un sitemap est limité à <strong>50 000 adresses</strong> ou <strong>50 Mo</strong> non compressé. Au-delà, il faut le découper.</li>
+<li>Pour regrouper plusieurs sitemaps (un par section, par langue ou par sous-site), on utilise un <strong>index de sitemaps</strong> : un fichier qui liste d'autres sitemaps. Vous n'envoyez alors que l'index.</li>
+<li>Les sitemaps cités dans un index doivent se trouver dans le même dossier que l'index, ou plus bas dans l'arborescence. Un index placé à la racine du site peut donc citer tous les sitemaps du site.</li>
+<li>Les adresses doivent être complètes et correspondre exactement aux pages réelles : même protocole, même présence ou absence du www, même barre finale.</li>
+<li>N'y mettez que des pages que vous voulez voir indexées : pas de pages en <code>noindex</code>, pas de redirections, pas de pages d'erreur.</li>
+</ul>
+<p>Ajoutez aussi une ligne <code>Sitemap: https://www.monsite.fr/sitemap.xml</code> dans votre fichier <code>robots.txt</code>. Tous les moteurs la lisent, y compris ceux où vous n'avez pas de compte.</p>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;sitemap&gt;
+    &lt;loc&gt;https://www.monsite.fr/blog/sitemap.xml&lt;/loc&gt;
+    &lt;lastmod&gt;2026-12-24&lt;/lastmod&gt;
+  &lt;/sitemap&gt;
+  &lt;sitemap&gt;
+    &lt;loc&gt;https://www.monsite.fr/outils/sitemap.xml&lt;/loc&gt;
+  &lt;/sitemap&gt;
+&lt;/sitemapindex&gt;</code></pre>
+
+<h2 id="etape-3-l-inspection-d-url-pour-les-pages-importantes">Étape 3 : l'inspection d'URL, pour les pages importantes</h2>
+<p>L'outil « Inspection de l'URL » de la Search Console montre comment Google voit une page précise : est-elle indexée, quelle version canonique Google a retenue, quand a eu lieu la dernière exploration. Le bouton « Demander une indexation » ajoute la page à la file d'exploration prioritaire.</p>
+<p>Utilisez-le pour l'accueil et vos quelques pages les plus importantes, au lancement ou après une grosse mise à jour. Le nombre de demandes est limité chaque jour, et les répéter ne sert à rien : une fois la page dans la file, Google s'en occupe.</p>
+
+<h2 id="etape-4-bing-webmaster-tools-et-indexnow">Étape 4 : Bing Webmaster Tools et IndexNow</h2>
+<p>Bing pèse moins que Google en France, mais son index alimente d'autres services, dont certains moteurs et assistants. Il serait dommage de l'oublier, d'autant que c'est rapide :</p>
+<ul>
+<li><strong>Bing Webmaster Tools</strong> permet d'importer directement vos sites depuis la Search Console, sans nouvelle validation.</li>
+<li><strong>IndexNow</strong> est un protocole lancé par Microsoft et Yandex : vous signalez une page nouvelle ou modifiée par une simple requête, et les moteurs participants sont prévenus immédiatement. Une notification envoyée à l'un d'eux est partagée avec les autres. Bing, Yandex, Naver, Seznam et Yep le prennent en charge.</li>
+</ul>
+<p>Pour l'utiliser, vous déposez à la racine du site un fichier texte contenant une clé (par exemple <code>https://www.monsite.fr/votre-cle.txt</code>), puis vous envoyez vos adresses à <code>https://api.indexnow.org/indexnow</code>. Beaucoup d'outils et d'hébergeurs le font automatiquement.</p>
+<div class="astuce"><p><strong>À garder en tête :</strong> Google ne participe pas à IndexNow. Pour lui, ce sont le sitemap, les liens et la Search Console qui comptent.</p></div>
+
+<h2 id="lire-les-statuts-de-la-search-console-sans-paniquer">Lire les statuts de la Search Console sans paniquer</h2>
+<p>Le rapport « Pages » classe vos adresses selon leur état. Certains statuts sont normaux, d'autres demandent une action :</p>
+<div class="tw"><table>
+<tr><th>Statut</th><th>Ce que ça veut dire</th><th>Que faire</th></tr>
+<tr><td>Détectée, actuellement non indexée</td><td>Google connaît l'adresse mais ne l'a pas encore explorée.</td><td>Patienter ; renforcer les liens internes vers la page.</td></tr>
+<tr><td>Explorée, actuellement non indexée</td><td>Google a lu la page et a choisi de ne pas l'indexer pour l'instant.</td><td>Améliorer le contenu : plus utile, plus original, moins proche d'autres pages.</td></tr>
+<tr><td>Page en double sans URL canonique sélectionnée</td><td>Google voit plusieurs pages trop proches.</td><td>Fusionner les pages, ou indiquer une balise canonique.</td></tr>
+<tr><td>Exclue par la balise « noindex »</td><td>Vous avez demandé à ne pas indexer la page.</td><td>Normal si c'est voulu ; sinon, retirer la balise.</td></tr>
+<tr><td>Page avec redirection</td><td>L'adresse renvoie ailleurs.</td><td>Normal pour d'anciennes adresses ; ne pas les mettre dans le sitemap.</td></tr>
+</table></div>
+<p>Sur un site neuf, voir beaucoup de pages « détectées » ou « explorées, non indexées » les premières semaines est courant. Ce qui doit alerter, c'est quand des pages importantes y restent durablement, ou quand le nombre de pages indexées baisse.</p>
+
+<h2 id="les-erreurs-techniques-qui-bloquent-tout">Les erreurs techniques qui bloquent tout</h2>
+<p>Avant d'accuser la qualité du contenu, vérifiez que rien de tout cela ne traîne :</p>
+<ul>
+<li><strong>Une balise <code>noindex</code> oubliée</strong>, souvent laissée par un outil de création de site en mode « en construction ».</li>
+<li><strong>Un <code>robots.txt</code> qui bloque tout</strong> avec <code>Disallow: /</code>. Attention, le <code>robots.txt</code> empêche l'exploration, pas l'indexation : pour retirer une page des résultats, il faut une balise <code>noindex</code> sur une page explorable.</li>
+<li><strong>Des balises canoniques qui pointent vers une autre adresse</strong>, par exemple vers l'ancien domaine après un déménagement.</li>
+<li><strong>Un contenu qui n'apparaît qu'après une action de l'utilisateur</strong> (clic, défilement) : Googlebot ne clique pas.</li>
+<li><strong>Des pages presque vides</strong> ou générées en masse, qui se ressemblent toutes.</li>
+</ul>
+
+<h2 id="un-site-sur-plusieurs-sous-dossiers-ou-sous-domaines">Un site sur plusieurs sous-dossiers ou sous-domaines</h2>
+<p>Si vous réunissez plusieurs projets sous un même domaine, comme nous l'avons fait, le plus simple est de donner à chaque section son propre sitemap, puis de les regrouper dans un index de sitemaps à la racine. Une seule propriété Domaine dans la Search Console couvre alors l'ensemble, et vous n'envoyez qu'une adresse.</p>
+<p>Lors d'un déménagement (un ancien domaine qui renvoie vers le nouveau), gardez les redirections en place durablement, une adresse ancienne vers son équivalent exact, pas tout vers l'accueil. Ajoutez le nouveau domaine dans la Search Console, et si l'ancien en était une propriété, utilisez l'outil de changement d'adresse prévu par Google. Les pages anciennes disparaissent alors progressivement des résultats au profit des nouvelles.</p>
+<p>Pensez enfin au maillage entre les sections : un lien depuis l'accueil vers chaque partie, et des liens entre articles proches. Un moteur qui arrive sur une page doit pouvoir rejoindre toutes les autres en quelques clics.</p>
+<h2 id="la-liste-de-controle-du-lancement">La liste de contrôle du lancement</h2>
+<p>Voici la courte liste que nous passons en revue sur chaque nouveau site avant de considérer le travail d'indexation comme fait :</p>
+<ul>
+<li>L'accueil et les pages clés s'ouvrent en https, sans erreur, et affichent leur contenu sans aucun clic.</li>
+<li>Aucune balise <code>noindex</code> sur les pages à trouver, et une balise canonique qui pointe vers la page elle-même.</li>
+<li>Un <code>robots.txt</code> qui autorise l'exploration et cite le sitemap.</li>
+<li>Un sitemap, ou un index de sitemaps, envoyé avec son adresse complète dans une propriété Domaine.</li>
+<li>L'accueil et deux ou trois pages clés inspectés, avec une demande d'indexation.</li>
+<li>Le site importé dans Bing Webmaster Tools, et IndexNow en place si vos outils le permettent.</li>
+<li>Un rappel pour revoir le rapport « Pages » deux semaines plus tard.</li>
+</ul>
+<h2 id="combien-de-temps-faut-il-attendre">Combien de temps faut-il attendre ?</h2>
+<p>Pour un site neuf, sans liens venant d'autres sites, comptez souvent de quelques jours à quelques semaines pour voir les premières pages dans les résultats, et plusieurs mois pour un trafic régulier. Les pages importantes, bien reliées depuis l'accueil, passent en général les premières.</p>
+<p>Ce qui accélère vraiment les choses ne se règle pas dans la Search Console : des pages qui répondent mieux que les autres à une question précise, un maillage interne qui relie chaque page aux pages proches, et quelques liens depuis des sites déjà connus des moteurs (un annuaire sérieux, un partenaire, un article invité). La technique ouvre la porte ; c'est le contenu qui fait entrer.</p>
+<h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Peut-on payer Google pour être indexé plus vite ?</summary><p>Non. L'indexation dans les résultats naturels ne s'achète pas. La publicité Google Ads affiche des annonces, mais n'a aucun effet sur l'indexation ni sur le classement naturel.</p></details><details><summary>Faut-il envoyer à nouveau le sitemap à chaque nouvelle page ?</summary><p>Non. Une fois le sitemap envoyé, Google le relit régulièrement. Il suffit de le tenir à jour, avec des dates de modification exactes.</p></details><details><summary>IndexNow fonctionne-t-il avec Google ?</summary><p>Non. IndexNow est pris en charge par Bing, Yandex, Naver, Seznam et Yep, mais pas par Google.</p></details><details><summary>Pourquoi ma page est-elle explorée mais pas indexée ?</summary><p>Le plus souvent parce que Google la juge trop proche d'autres pages ou pas assez utile pour l'instant. Enrichissez-la, différenciez-la et reliez-la depuis vos pages importantes.</p></details></div><h2 id="sources">Sources</h2><ul class="sources"><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=fr" rel="noopener" target="_blank">Google Search Central : créer et envoyer un sitemap</a></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/large-sitemaps?hl=fr" rel="noopener" target="_blank">Google Search Central : gérer les sitemaps avec un fichier d&#x27;index</a></li><li><a href="https://support.google.com/webmasters/answer/34592?hl=fr" rel="noopener" target="_blank">Aide Search Console : ajouter une propriété de site</a></li><li><a href="https://www.indexnow.org/faq" rel="noopener" target="_blank">IndexNow : questions fréquentes</a></li></ul><p class="alt">Cet article existe aussi <a href="https://jdjweb.app/en/blog/get-new-website-indexed-google-bing/" hreflang="en">en anglais 🇬🇧</a></p></article><aside class="toc"><b>Dans cet article</b><a href="#comment-google-decouvre-une-page">Comment Google découvre une page</a><a href="#etape-1-la-search-console-en-propriete-domaine">Étape 1 : la Search Console, en propriété « Domaine »</a><a href="#etape-2-un-sitemap-propre-ou-un-index-de-sitemaps">Étape 2 : un sitemap propre (ou un index de sitemaps)</a><a href="#etape-3-l-inspection-d-url-pour-les-pages-importantes">Étape 3 : l&#x27;inspection d&#x27;URL, pour les pages importantes</a><a href="#etape-4-bing-webmaster-tools-et-indexnow">Étape 4 : Bing Webmaster Tools et IndexNow</a><a href="#lire-les-statuts-de-la-search-console-sans-paniquer">Lire les statuts de la Search Console sans paniquer</a><a href="#les-erreurs-techniques-qui-bloquent-tout">Les erreurs techniques qui bloquent tout</a><a href="#un-site-sur-plusieurs-sous-dossiers-ou-sous-domaines">Un site sur plusieurs sous-dossiers ou sous-domaines</a><a href="#la-liste-de-controle-du-lancement">La liste de contrôle du lancement</a><a href="#combien-de-temps-faut-il-attendre">Combien de temps faut-il attendre ?</a><a href="#faq">Questions fréquentes</a></aside></div><section class="rel"><h2>À lire aussi</h2><div class="cards"><a class="card" href="https://jdjweb.app/blog/publier-appli-iphone-sans-mac/"><img src="https://jdjweb.app/blog/og/01-appli-iphone-sans-mac-fr.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#2F5BEA;font-style:normal">Applis iPhone</i><b>Publier une appli iPhone sans Mac : la méthode complète</b><em>28 décembre 2026 · 8 min</em></span></a><a class="card" href="https://jdjweb.app/blog/heberger-site-gratuit-github-pages-cloudflare/"><img src="https://jdjweb.app/blog/og/02-site-gratuit-github-pages-fr.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#1F8A4C;font-style:normal">Sites web</i><b>Héberger un site gratuitement avec GitHub Pages et un domaine Cloudflare</b><em>27 décembre 2026 · 7 min</em></span></a><a class="card" href="https://jdjweb.app/blog/mentions-legales-site-internet/"><img src="https://jdjweb.app/blog/og/03-mentions-legales-fr.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#C2412D;font-style:normal">Business</i><b>Mentions légales d&#x27;un site internet : ce que la loi impose vraiment</b><em>26 décembre 2026 · 7 min</em></span></a></div></section><footer><span>JDJWeb, applis et sites indépendants faits en France.</span><span><a href="https://jdjweb.app/blog/">Tous les articles</a> · <a href="https://jeremstyke.github.io/apps/legal/">Mentions légales</a></span></footer></div><script>(function(){var p=document.querySelector('.prog');if(p){var f=function(){var a=document.querySelector('article');if(!a)return;var r=a.getBoundingClientRect(),h=a.offsetHeight-innerHeight;p.style.width=Math.max(0,Math.min(100,(-r.top)/Math.max(1,h)*100))+'%'};addEventListener('scroll',f,{passive:true});f()}
+var L=[].slice.call(document.querySelectorAll('.toc a'));if(L.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});L.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)io.observe(t)})}})();</script></body></html>

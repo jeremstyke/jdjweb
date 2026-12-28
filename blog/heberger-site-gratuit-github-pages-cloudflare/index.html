@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Héberger un site gratuitement : GitHub Pages et un domaine Cloudflare</title><meta name="description" content="Mettre un site en ligne gratuitement avec GitHub Pages, le relier à un nom de domaine acheté chez Cloudflare, activer le HTTPS et éviter les pièges du DNS."><link rel="canonical" href="https://jdjweb.app/blog/heberger-site-gratuit-github-pages-cloudflare/"><link rel="alternate" hreflang="fr" href="https://jdjweb.app/blog/heberger-site-gratuit-github-pages-cloudflare/"><link rel="alternate" hreflang="en" href="https://jdjweb.app/en/blog/free-website-hosting-github-pages-cloudflare/"><meta property="og:type" content="article"><meta property="og:title" content="Héberger un site gratuitement : GitHub Pages et un domaine Cloudflare"><meta property="og:description" content="Mettre un site en ligne gratuitement avec GitHub Pages, le relier à un nom de domaine acheté chez Cloudflare, activer le HTTPS et éviter les pièges du DNS."><meta property="og:url" content="https://jdjweb.app/blog/heberger-site-gratuit-github-pages-cloudflare/"><meta property="og:image" content="https://jdjweb.app/blog/og/02-site-gratuit-github-pages-fr.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2F5BEA"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F2;--ink:#14161B;--mu:#5D6270;--card:#fff;--line:#E5E2DA;--b:#2F5BEA;--soft:#EEF2FF}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--ink:#EEF0F4;--mu:#A3A8B4;--card:#1B1D24;--line:#2A2D36;--soft:#1C2340}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--b)}h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);text-decoration:none}
+.brand b{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--b);color:#fff;font-size:19px}
+.brand b i{position:absolute;right:5px;bottom:5px;width:6px;height:6px;border-radius:50%;background:#FFC93C}
+.nav nav{display:flex;gap:8px}.nav nav a{font-size:15px;color:var(--mu);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.nav nav a:hover{color:var(--ink)}.nav nav a{white-space:nowrap}
+@media (max-width:520px){.nav nav{gap:6px}.nav nav a{font-size:13.5px;padding:5px 10px}.brand{font-size:18px}}
+body{overflow-x:hidden}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#2F5BEA,#FFC93C);z-index:50}
+.hero{padding:28px 0 18px;max-width:820px}
+.chip{display:inline-block;font:700 13px/1 Figtree,sans-serif;letter-spacing:.02em;color:#fff;background:var(--c);border-radius:999px;padding:7px 12px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin:16px 0 14px}
+.lede{font-size:21px;line-height:1.55;color:var(--mu);margin:0 0 16px}
+.meta{font-size:14.5px;color:var(--mu)}
+.cover{display:block;width:100%;height:auto;max-width:1100px;aspect-ratio:1200/630;object-fit:cover;border-radius:24px;margin:10px 0 34px;box-shadow:0 20px 50px rgba(20,22,27,.14)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:start}
+.toc{position:sticky;top:20px;font-size:14.5px;border-left:2px solid var(--line);padding-left:16px}
+.toc b{display:block;font-size:12.5px;color:var(--mu);margin-bottom:8px}.toc a{display:block;color:var(--mu);text-decoration:none;padding:4px 0;line-height:1.35}.toc a.on,.toc a:hover{color:var(--ink)}
+article{max-width:720px}
+article h2{font-size:clamp(26px,3.2vw,32px);margin:46px 0 12px;scroll-margin-top:20px}
+article h3{font-size:21px;margin:30px 0 8px}
+article p,article li{margin:0 0 16px}article ul,article ol{padding-left:22px}
+article strong{font-weight:700}
+.retenir{background:var(--soft);border-radius:20px;padding:20px 22px 8px;margin:0 0 30px}
+.retenir h2{font-size:19px;margin:0 0 10px}.retenir li{margin-bottom:8px}
+.astuce,.attention{border-radius:16px;padding:16px 18px;margin:24px 0;font-size:17px}
+.astuce{background:color-mix(in srgb,#1F8A4C 10%,var(--card));border:1px solid color-mix(in srgb,#1F8A4C 30%,transparent)}
+.attention{background:color-mix(in srgb,#E8A53A 14%,var(--card));border:1px solid color-mix(in srgb,#E8A53A 40%,transparent)}
+.astuce p:last-child,.attention p:last-child{margin:0}
+.etapes{counter-reset:e;list-style:none;padding:0}.etapes>li{counter-increment:e;position:relative;padding-left:48px;margin-bottom:20px}
+.etapes>li:before{content:counter(e);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--b);color:#fff;font:800 16px/32px 'Bricolage Grotesque',sans-serif;text-align:center}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:color-mix(in srgb,var(--line) 50%,var(--card));font-size:14px}
+tr:last-child td{border-bottom:0}.tw{overflow-x:auto}
+code{font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--line) 60%,transparent);padding:2px 6px;border-radius:6px}
+pre{background:#14161B;color:#E8EAF0;border-radius:14px;padding:16px 18px;overflow-x:auto;margin:20px 0}pre code{background:none;padding:0;color:inherit}
+.faq details{border-top:1px solid var(--line);padding:4px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:" +";color:var(--b)}
+.sources{font-size:15px;color:var(--mu)}.sources a{color:var(--mu)}
+.rel{margin:50px 0 20px}.rel h2{font-size:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,22,27,.12)}
+.card img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}.card span{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.card b{font:800 19px/1.25 'Bricolage Grotesque',sans-serif}.card em{font-style:normal;font-size:14px;color:var(--mu)}
+.card .chip{align-self:flex-start;font-size:11.5px;padding:5px 9px}
+.alt{font-size:14.5px;color:var(--mu);margin:8px 0 0}
+footer{border-top:1px solid var(--line);color:var(--mu);font-size:14px;padding:24px 0 44px;margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}footer a{color:var(--mu)}
+.bhero{padding:30px 0 10px}.bhero h1{font-size:clamp(38px,6vw,64px);margin:0 0 10px}.bhero p{font-size:20px;color:var(--mu);max-width:640px;margin:0 0 26px}
+.une{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;color:var(--ink);margin-bottom:26px}
+.une img{width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;display:block}.une div{padding:22px 26px 22px 0}.une h2{font-size:clamp(24px,3vw,34px);margin:12px 0 10px}.une p{color:var(--mu);margin:0 0 12px}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.une{grid-template-columns:1fr}.une div{padding:0 20px 22px}}
+@media (prefers-reduced-motion:no-preference){.hero,.cover,.bhero{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.cover{animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Héberger un site gratuitement avec GitHub Pages et un domaine Cloudflare", "description": "Mettre un site en ligne gratuitement avec GitHub Pages, le relier à un nom de domaine acheté chez Cloudflare, activer le HTTPS et éviter les pièges du DNS.", "inLanguage": "fr", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "image": "https://jdjweb.app/blog/og/02-site-gratuit-github-pages-fr.jpg", "mainEntityOfPage": "https://jdjweb.app/blog/heberger-site-gratuit-github-pages-cloudflare/", "wordCount": 1642, "author": {"@type": "Organization", "name": "JDJWeb", "url": "https://jdjweb.app/"}, "publisher": {"@type": "Organization", "name": "JDJWeb", "logo": {"@type": "ImageObject", "url": "https://jdjweb.app/icon-512.png"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GitHub Pages est-il vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, pour les dépôts publics avec un compte gratuit. Pour publier depuis un dépôt privé, il faut une offre payante de GitHub."}}, {"@type": "Question", "name": "Combien de temps pour que le domaine fonctionne ?", "acceptedAnswer": {"@type": "Answer", "text": "Souvent quelques minutes chez Cloudflare, qui propage vite. Le certificat HTTPS de GitHub peut demander un peu plus de temps après que le DNS est correct."}}, {"@type": "Question", "name": "Peut-on mettre de la publicité sur un site GitHub Pages ?", "acceptedAnswer": {"@type": "Answer", "text": "Un site de contenu avec de la publicité n'est pas interdit en soi, mais GitHub exclut l'usage de Pages comme hébergement d'une boutique ou d'un service commercial. Lisez les conditions et restez dans l'esprit : un site de contenu, pas une plateforme de vente."}}, {"@type": "Question", "name": "Faut-il activer le proxy Cloudflare ?", "acceptedAnswer": {"@type": "Answer", "text": "Ce n'est pas nécessaire. Laissez les enregistrements en « DNS only » le temps que GitHub délivre le certificat ; activez le proxy seulement si vous en avez un vrai besoin, avec le mode SSL « Full (strict) »."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JDJWeb", "item": "https://jdjweb.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://jdjweb.app/blog/"}, {"@type": "ListItem", "position": 3, "name": "Héberger un site gratuitement avec GitHub Pages et un domaine Cloudflare", "item": "https://jdjweb.app/blog/heberger-site-gratuit-github-pages-cloudflare/"}]}]</script></head><body><div class="prog"></div><div class="wrap"><header class="nav"><a class="brand" href="https://jdjweb.app/"><b>J<i></i></b>JDJWeb</a><nav><a href="https://jdjweb.app/blog/">Blog</a><a href="https://jdjweb.app/#applis">Applis</a><a href="https://jdjweb.app/en/blog/free-website-hosting-github-pages-cloudflare/" hreflang="en">🇬🇧 English</a></nav></header><div class="hero"><span class="chip" style="--c:#1F8A4C">Sites web</span><h1>Héberger un site gratuitement avec GitHub Pages et un domaine Cloudflare</h1><p class="lede">Un site rapide, en HTTPS, avec votre propre nom de domaine, pour le seul prix du domaine : c'est possible avec GitHub Pages et Cloudflare. Voici comment tout brancher proprement, ce que ces services autorisent vraiment, et les erreurs de DNS qui font perdre une soirée.</p><p class="meta">27 décembre 2026 · 7 min de lecture · JDJWeb</p></div><img class="cover" src="https://jdjweb.app/blog/og/02-site-gratuit-github-pages-fr.jpg" alt="Héberger un site gratuitement avec GitHub Pages et un domaine Cloudflare" width="1200" height="630"><div class="grid"><article><div class="retenir"><h2>À retenir</h2><ul><li>GitHub Pages héberge gratuitement des sites statiques (HTML, CSS, JavaScript), jusqu'à 1 Go publié.</li><li>Cloudflare vend les domaines à prix coûtant, sans marge à l'achat ni au renouvellement.</li><li>Domaine nu : 4 enregistrements A vers GitHub ; sous-domaine www : un CNAME vers votre-compte.github.io.</li><li>Laissez Cloudflare en « DNS only » (nuage gris) au moins le temps que GitHub délivre le certificat HTTPS.</li></ul></div>
+<p>Payer un hébergement chaque mois pour un site de quelques pages, c'est souvent de l'argent jeté. Pour un site vitrine, un blog, une documentation ou un petit outil qui tourne dans le navigateur, un hébergement statique gratuit fait parfaitement l'affaire. GitHub Pages est l'un des plus solides, et il se marie très bien avec un nom de domaine acheté chez Cloudflare.</p>
+<p>Tous les sites de JDJWeb, y compris celui que vous lisez, sont servis de cette façon. Ce guide reprend la configuration complète, avec les réglages exacts et les limites à connaître avant de vous lancer.</p>
+
+<h2 id="github-pages-en-deux-mots">GitHub Pages en deux mots</h2>
+<p>GitHub Pages publie le contenu d'un dépôt GitHub sous forme de site web. Vous poussez vos fichiers, GitHub les sert sur son réseau, avec un certificat HTTPS gratuit. Il existe deux types de sites :</p>
+<ul>
+<li><strong>Le site de compte</strong>, dans un dépôt nommé <code>votre-compte.github.io</code>, servi à l'adresse du même nom. Un seul par compte.</li>
+<li><strong>Les sites de projet</strong>, un par dépôt, servis à l'adresse <code>votre-compte.github.io/nom-du-depot</code>. Chacun peut recevoir son propre nom de domaine.</li>
+</ul>
+<p>C'est ce second type qui permet de lancer plusieurs sites indépendants depuis un seul compte gratuit, chacun avec son domaine.</p>
+
+<h2 id="ce-que-github-pages-permet-et-ce-qu-il-interdit">Ce que GitHub Pages permet, et ce qu'il interdit</h2>
+<p>Avant de bâtir un projet dessus, lisez les limites officielles. Elles sont généreuses, mais réelles :</p>
+<div class="tw"><table>
+<tr><th>Limite</th><th>Valeur</th><th>Type</th></tr>
+<tr><td>Taille du site publié</td><td>1 Go</td><td>Stricte</td></tr>
+<tr><td>Taille du dépôt source</td><td>1 Go</td><td>Recommandée</td></tr>
+<tr><td>Bande passante</td><td>100 Go par mois</td><td>Souple</td></tr>
+<tr><td>Compilations</td><td>10 par heure</td><td>Souple, sauf publication par GitHub Actions</td></tr>
+<tr><td>Durée d'un déploiement</td><td>10 minutes</td><td>Stricte</td></tr>
+</table></div>
+<p>Surtout, GitHub précise que Pages n'est pas fait pour servir d'hébergement gratuit à une boutique en ligne, à un service logiciel payant (SaaS) ou à un site dont le but principal est de faciliter des transactions commerciales. Un site de contenu qui affiche de la publicité ou des liens d'affiliation reste une zone à apprécier au cas par cas ; un site qui encaisse des paiements devrait plutôt passer par un hébergement adapté. Et, bien sûr, aucune page ne doit servir à faire transiter des mots de passe ou des numéros de carte.</p>
+<div class="attention"><p><strong>Statique veut dire statique.</strong> GitHub Pages ne fait tourner aucun code serveur : pas de PHP, pas de base de données. Pour un formulaire, un compte utilisateur ou un compteur, il faut un service à côté (une base comme Supabase, une fonction Cloudflare Workers, un outil de formulaire). C'est une architecture très efficace, mais elle se prévoit dès le départ.</p></div>
+
+<h2 id="pourquoi-acheter-le-domaine-chez-cloudflare">Pourquoi acheter le domaine chez Cloudflare</h2>
+<p>Cloudflare Registrar vend les noms de domaine à prix coûtant : vous payez ce que facturent le registre (l'organisme qui gère l'extension, comme <code>.com</code> ou <code>.fr</code>) et l'ICANN, sans marge ajoutée, à l'achat comme au renouvellement. Le masquage des coordonnées dans le WHOIS est inclus, de même que le DNS, le HTTPS et le DNSSEC.</p>
+<p>Deux points à connaître avant d'acheter :</p>
+<ul>
+<li><strong>Le DNS reste chez Cloudflare.</strong> Un domaine enregistré chez Cloudflare utilise obligatoirement leurs serveurs de noms. Ce n'est pas gênant, leur DNS est excellent, mais vous ne pourrez pas pointer le domaine vers les serveurs de noms d'un autre fournisseur sans transférer le domaine.</li>
+<li><strong>Toutes les extensions ne sont pas disponibles.</strong> Les plus courantes le sont ; pour certaines extensions nationales, il faudra passer par un autre registraire.</li>
+</ul>
+<p>Le bonus appréciable : le routage des e-mails de Cloudflare permet de créer gratuitement des adresses comme <code>contact@votredomaine.com</code> qui renvoient vers votre boîte habituelle.</p>
+
+<h2 id="la-mise-en-place-etape-par-etape">La mise en place, étape par étape</h2>
+<ol class="etapes">
+<li><strong>Créer le dépôt et publier.</strong> Dans les réglages du dépôt, section Pages, choisissez la source : une branche (par exemple <code>main</code>, dossier racine ou <code>/docs</code>) ou un workflow GitHub Actions. Votre site apparaît à l'adresse en <code>github.io</code> après quelques secondes.</li>
+<li><strong>Vérifier votre domaine sur GitHub.</strong> Dans les réglages de votre compte (Pages), ajoutez le domaine à vérifier. GitHub vous donne un enregistrement TXT à créer chez Cloudflare. Cette étape empêche quelqu'un d'autre de rattacher votre domaine à son propre site si votre configuration change un jour.</li>
+<li><strong>Créer les enregistrements DNS chez Cloudflare.</strong> Pour le domaine nu (<code>votredomaine.com</code>), quatre enregistrements A vers les adresses de GitHub Pages : <code>185.199.108.153</code>, <code>185.199.109.153</code>, <code>185.199.110.153</code> et <code>185.199.111.153</code>. Pour <code>www</code>, un enregistrement CNAME vers <code>votre-compte.github.io</code> (sans le nom du dépôt).</li>
+<li><strong>Indiquer le domaine dans le dépôt.</strong> Dans Settings &gt; Pages &gt; Custom domain, saisissez le domaine. Si vous publiez depuis une branche, GitHub crée un fichier <code>CNAME</code> dans le dépôt ; avec GitHub Actions, c'est le réglage qui compte.</li>
+<li><strong>Attendre le certificat, puis forcer le HTTPS.</strong> GitHub délivre un certificat gratuit quand il voit que le DNS pointe bien vers lui. Une fois la case « Enforce HTTPS » disponible, cochez-la.</li>
+</ol>
+
+<h2 id="le-piege-du-nuage-orange">Le piège du nuage orange</h2>
+<p>Dans Cloudflare, chaque enregistrement DNS a une icône de nuage. Orange, le trafic passe par le proxy de Cloudflare ; gris (« DNS only »), Cloudflare se contente de répondre à la question « où est ce site ? ».</p>
+<p>Avec GitHub Pages, le nuage orange provoque deux soucis classiques. D'abord, GitHub ne voit pas que le domaine pointe vers lui, et ne délivre pas le certificat. Ensuite, des redirections en boucle peuvent apparaître si le réglage SSL de Cloudflare n'est pas cohérent avec le HTTPS de GitHub.</p>
+<div class="astuce"><p><strong>Notre réglage :</strong> nuage gris sur les enregistrements A et CNAME qui pointent vers GitHub. Le site profite déjà du réseau de diffusion de GitHub. Si vous tenez au proxy de Cloudflare plus tard, activez-le seulement une fois le certificat GitHub en place, et réglez le chiffrement SSL/TLS de Cloudflare sur « Full (strict) ».</p></div>
+
+<h2 id="plusieurs-sites-un-seul-compte">Plusieurs sites, un seul compte</h2>
+<p>Chaque dépôt de projet peut avoir son propre domaine personnalisé. Concrètement, vous pouvez avoir <code>monblog.com</code> dans un dépôt, <code>monoutil.fr</code> dans un autre, et votre site de compte sur un troisième domaine. Chaque domaine a ses propres enregistrements DNS, tous pointés vers les mêmes adresses GitHub : c'est le fichier <code>CNAME</code> (ou le réglage Pages) de chaque dépôt qui dit à GitHub quel site servir.</p>
+<p>Une particularité utile : quand un site de projet reçoit un domaine personnalisé, l'ancienne adresse en <code>github.io/nom-du-depot</code> redirige automatiquement vers le nouveau domaine. Les liens déjà partagés continuent donc de fonctionner.</p>
+
+<h2 id="rendre-le-site-vraiment-bon">Rendre le site vraiment bon</h2>
+<p>Un hébergement gratuit ne dispense pas des bases. Quelques points que nous appliquons sur tous nos sites :</p>
+<ul>
+<li><strong>Une page 404 personnalisée</strong> : un fichier <code>404.html</code> à la racine est servi pour toutes les adresses introuvables. Mettez-y un lien vers l'accueil et vos pages principales.</li>
+<li><strong>Un sitemap et un robots.txt</strong> à la racine, pour aider les moteurs de recherche à découvrir toutes les pages.</li>
+<li><strong>Des adresses propres</strong> : un dossier par page avec un <code>index.html</code> dedans donne des adresses comme <code>/guide/</code> plutôt que <code>/guide.html</code>.</li>
+<li><strong>Des images légères</strong> : au format WebP ou JPEG bien compressé. La limite de 1 Go arrive vite avec des photos non optimisées.</li>
+<li><strong>Un fichier <code>.nojekyll</code></strong> si vous publiez des fichiers générés par vos soins : sans lui, GitHub passe le contenu dans Jekyll, qui ignore par exemple les dossiers commençant par un tiret bas.</li>
+</ul>
+
+<h2 id="publier-automatiquement-avec-github-actions">Publier automatiquement avec GitHub Actions</h2>
+<p>Si votre site est généré par un script ou un outil (Astro, Eleventy, Hugo, un simple script Python), le plus propre est de laisser GitHub le construire à chaque modification. Dans les réglages Pages, choisissez « GitHub Actions » comme source, puis ajoutez un fichier de workflow dans <code>.github/workflows/</code>.</p>
+<p>Le principe tient en trois actions officielles : <code>actions/configure-pages</code> prépare la publication, <code>actions/upload-pages-artifact</code> envoie le dossier construit, et <code>actions/deploy-pages</code> le met en ligne. Entre les deux, vos propres commandes de construction.</p>
+<pre><code>on:
+  push:
+    branches: [main]
+permissions:
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+      - uses: actions/deploy-pages@v4</code></pre>
+<p>Deux avantages concrets : la limite souple de 10 compilations par heure ne s'applique pas aux publications faites par un workflow, et vous pouvez programmer une reconstruction régulière (par exemple toutes les heures avec un déclencheur <code>schedule</code>) pour un site qui affiche du contenu frais. Vérifiez simplement les versions des actions dans la documentation de GitHub au moment où vous l'écrivez.</p>
+
+<h2 id="ce-que-coute-vraiment-un-site-comme-celui-ci">Ce que coûte vraiment un site comme celui-ci</h2>
+<div class="tw"><table>
+<tr><th>Poste</th><th>Coût annuel</th><th>Avec quoi</th></tr>
+<tr><td>Hébergement</td><td>0 €</td><td>GitHub Pages (dépôt public)</td></tr>
+<tr><td>Certificat HTTPS</td><td>0 €</td><td>Délivré automatiquement par GitHub</td></tr>
+<tr><td>Nom de domaine</td><td>Prix du registre</td><td>Cloudflare Registrar, sans marge</td></tr>
+<tr><td>Adresse e-mail sur le domaine</td><td>0 €</td><td>Routage des e-mails Cloudflare (réception et renvoi)</td></tr>
+<tr><td>DNS et DNSSEC</td><td>0 €</td><td>Inclus chez Cloudflare</td></tr>
+</table></div>
+<p>Le routage des e-mails de Cloudflare ne fait que recevoir et renvoyer les messages vers votre boîte existante. Pour répondre depuis l'adresse de votre domaine, il faut un service d'envoi en plus, souvent gratuit pour de petits volumes.</p>
+<h2 id="quand-faut-il-passer-a-autre-chose">Quand faut-il passer à autre chose ?</h2>
+<p>GitHub Pages devient limité quand vous avez besoin de code côté serveur à chaque requête, de règles de redirection fines (GitHub ne gère pas les vraies redirections 301 entre domaines : il faut ruser avec des pages de renvoi), d'en-têtes HTTP personnalisés, ou d'un trafic très élevé et régulier. Dans ces cas, des services comme Cloudflare Pages, Netlify ou un serveur classique prennent le relais.</p>
+<p>Il existe aussi une voie intermédiaire, que nous utilisons beaucoup : garder les pages sur GitHub Pages et déplacer seulement les parties dynamiques. Une petite fonction serverless gère un formulaire ou un compte, une base de données hébergée garde ce qui doit l'être, et les pages statiques restent gratuites, rapides et presque impossibles à casser. Vous ne payez et n'entretenez que le petit morceau qui a vraiment besoin d'un serveur.</p>
+<p>Mais pour la grande majorité des sites de contenu et des petits outils, c'est une base solide, rapide et gratuite. Le seul coût, c'est le domaine : une dizaine d'euros par an pour une extension courante, selon le registre.</p>
+<h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>GitHub Pages est-il vraiment gratuit ?</summary><p>Oui, pour les dépôts publics avec un compte gratuit. Pour publier depuis un dépôt privé, il faut une offre payante de GitHub.</p></details><details><summary>Combien de temps pour que le domaine fonctionne ?</summary><p>Souvent quelques minutes chez Cloudflare, qui propage vite. Le certificat HTTPS de GitHub peut demander un peu plus de temps après que le DNS est correct.</p></details><details><summary>Peut-on mettre de la publicité sur un site GitHub Pages ?</summary><p>Un site de contenu avec de la publicité n'est pas interdit en soi, mais GitHub exclut l'usage de Pages comme hébergement d'une boutique ou d'un service commercial. Lisez les conditions et restez dans l'esprit : un site de contenu, pas une plateforme de vente.</p></details><details><summary>Faut-il activer le proxy Cloudflare ?</summary><p>Ce n'est pas nécessaire. Laissez les enregistrements en « DNS only » le temps que GitHub délivre le certificat ; activez le proxy seulement si vous en avez un vrai besoin, avec le mode SSL « Full (strict) ».</p></details></div><h2 id="sources">Sources</h2><ul class="sources"><li><a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/github-pages-limits" rel="noopener" target="_blank">GitHub : limites de GitHub Pages</a></li><li><a href="https://docs.github.com/fr/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site" rel="noopener" target="_blank">GitHub : gérer un domaine personnalisé</a></li><li><a href="https://docs.github.com/fr/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages" rel="noopener" target="_blank">GitHub : vérifier un domaine personnalisé</a></li><li><a href="https://developers.cloudflare.com/registrar/" rel="noopener" target="_blank">Cloudflare Registrar</a></li></ul><p class="alt">Cet article existe aussi <a href="https://jdjweb.app/en/blog/free-website-hosting-github-pages-cloudflare/" hreflang="en">en anglais 🇬🇧</a></p></article><aside class="toc"><b>Dans cet article</b><a href="#github-pages-en-deux-mots">GitHub Pages en deux mots</a><a href="#ce-que-github-pages-permet-et-ce-qu-il-interdit">Ce que GitHub Pages permet, et ce qu&#x27;il interdit</a><a href="#pourquoi-acheter-le-domaine-chez-cloudflare">Pourquoi acheter le domaine chez Cloudflare</a><a href="#la-mise-en-place-etape-par-etape">La mise en place, étape par étape</a><a href="#le-piege-du-nuage-orange">Le piège du nuage orange</a><a href="#plusieurs-sites-un-seul-compte">Plusieurs sites, un seul compte</a><a href="#rendre-le-site-vraiment-bon">Rendre le site vraiment bon</a><a href="#publier-automatiquement-avec-github-actions">Publier automatiquement avec GitHub Actions</a><a href="#ce-que-coute-vraiment-un-site-comme-celui-ci">Ce que coûte vraiment un site comme celui-ci</a><a href="#quand-faut-il-passer-a-autre-chose">Quand faut-il passer à autre chose ?</a><a href="#faq">Questions fréquentes</a></aside></div><section class="rel"><h2>À lire aussi</h2><div class="cards"><a class="card" href="https://jdjweb.app/blog/publier-appli-iphone-sans-mac/"><img src="https://jdjweb.app/blog/og/01-appli-iphone-sans-mac-fr.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#2F5BEA;font-style:normal">Applis iPhone</i><b>Publier une appli iPhone sans Mac : la méthode complète</b><em>28 décembre 2026 · 8 min</em></span></a><a class="card" href="https://jdjweb.app/blog/mentions-legales-site-internet/"><img src="https://jdjweb.app/blog/og/03-mentions-legales-fr.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#C2412D;font-style:normal">Business</i><b>Mentions légales d&#x27;un site internet : ce que la loi impose vraiment</b><em>26 décembre 2026 · 7 min</em></span></a><a class="card" href="https://jdjweb.app/blog/gagner-argent-appli-iphone-gratuite/"><img src="https://jdjweb.app/blog/og/04-monetiser-appli-iphone-fr.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#2F5BEA;font-style:normal">Applis iPhone</i><b>Gagner de l&#x27;argent avec une appli iPhone gratuite</b><em>25 décembre 2026 · 7 min</em></span></a></div></section><footer><span>JDJWeb, applis et sites indépendants faits en France.</span><span><a href="https://jdjweb.app/blog/">Tous les articles</a> · <a href="https://jeremstyke.github.io/apps/legal/">Mentions légales</a></span></footer></div><script>(function(){var p=document.querySelector('.prog');if(p){var f=function(){var a=document.querySelector('article');if(!a)return;var r=a.getBoundingClientRect(),h=a.offsetHeight-innerHeight;p.style.width=Math.max(0,Math.min(100,(-r.top)/Math.max(1,h)*100))+'%'};addEventListener('scroll',f,{passive:true});f()}
+var L=[].slice.call(document.querySelectorAll('.toc a'));if(L.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});L.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)io.observe(t)})}})();</script></body></html>

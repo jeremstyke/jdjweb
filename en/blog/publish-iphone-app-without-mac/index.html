@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to publish an iPhone app without a Mac in 2026</title><meta name="description" content="Build, sign and publish an iPhone app on the App Store without a Mac, using Expo, EAS Build, EAS Submit and App Store Connect. Steps, costs and pitfalls."><link rel="canonical" href="https://jdjweb.app/en/blog/publish-iphone-app-without-mac/"><link rel="alternate" hreflang="en" href="https://jdjweb.app/en/blog/publish-iphone-app-without-mac/"><link rel="alternate" hreflang="fr" href="https://jdjweb.app/blog/publier-appli-iphone-sans-mac/"><meta property="og:type" content="article"><meta property="og:title" content="How to publish an iPhone app without a Mac in 2026"><meta property="og:description" content="Build, sign and publish an iPhone app on the App Store without a Mac, using Expo, EAS Build, EAS Submit and App Store Connect. Steps, costs and pitfalls."><meta property="og:url" content="https://jdjweb.app/en/blog/publish-iphone-app-without-mac/"><meta property="og:image" content="https://jdjweb.app/blog/og/01-appli-iphone-sans-mac-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2F5BEA"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F2;--ink:#14161B;--mu:#5D6270;--card:#fff;--line:#E5E2DA;--b:#2F5BEA;--soft:#EEF2FF}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--ink:#EEF0F4;--mu:#A3A8B4;--card:#1B1D24;--line:#2A2D36;--soft:#1C2340}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--b)}h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);text-decoration:none}
+.brand b{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--b);color:#fff;font-size:19px}
+.brand b i{position:absolute;right:5px;bottom:5px;width:6px;height:6px;border-radius:50%;background:#FFC93C}
+.nav nav{display:flex;gap:8px}.nav nav a{font-size:15px;color:var(--mu);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.nav nav a:hover{color:var(--ink)}.nav nav a{white-space:nowrap}
+@media (max-width:520px){.nav nav{gap:6px}.nav nav a{font-size:13.5px;padding:5px 10px}.brand{font-size:18px}}
+body{overflow-x:hidden}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#2F5BEA,#FFC93C);z-index:50}
+.hero{padding:28px 0 18px;max-width:820px}
+.chip{display:inline-block;font:700 13px/1 Figtree,sans-serif;letter-spacing:.02em;color:#fff;background:var(--c);border-radius:999px;padding:7px 12px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin:16px 0 14px}
+.lede{font-size:21px;line-height:1.55;color:var(--mu);margin:0 0 16px}
+.meta{font-size:14.5px;color:var(--mu)}
+.cover{display:block;width:100%;height:auto;max-width:1100px;aspect-ratio:1200/630;object-fit:cover;border-radius:24px;margin:10px 0 34px;box-shadow:0 20px 50px rgba(20,22,27,.14)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:start}
+.toc{position:sticky;top:20px;font-size:14.5px;border-left:2px solid var(--line);padding-left:16px}
+.toc b{display:block;font-size:12.5px;color:var(--mu);margin-bottom:8px}.toc a{display:block;color:var(--mu);text-decoration:none;padding:4px 0;line-height:1.35}.toc a.on,.toc a:hover{color:var(--ink)}
+article{max-width:720px}
+article h2{font-size:clamp(26px,3.2vw,32px);margin:46px 0 12px;scroll-margin-top:20px}
+article h3{font-size:21px;margin:30px 0 8px}
+article p,article li{margin:0 0 16px}article ul,article ol{padding-left:22px}
+article strong{font-weight:700}
+.retenir{background:var(--soft);border-radius:20px;padding:20px 22px 8px;margin:0 0 30px}
+.retenir h2{font-size:19px;margin:0 0 10px}.retenir li{margin-bottom:8px}
+.astuce,.attention{border-radius:16px;padding:16px 18px;margin:24px 0;font-size:17px}
+.astuce{background:color-mix(in srgb,#1F8A4C 10%,var(--card));border:1px solid color-mix(in srgb,#1F8A4C 30%,transparent)}
+.attention{background:color-mix(in srgb,#E8A53A 14%,var(--card));border:1px solid color-mix(in srgb,#E8A53A 40%,transparent)}
+.astuce p:last-child,.attention p:last-child{margin:0}
+.etapes{counter-reset:e;list-style:none;padding:0}.etapes>li{counter-increment:e;position:relative;padding-left:48px;margin-bottom:20px}
+.etapes>li:before{content:counter(e);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--b);color:#fff;font:800 16px/32px 'Bricolage Grotesque',sans-serif;text-align:center}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:color-mix(in srgb,var(--line) 50%,var(--card));font-size:14px}
+tr:last-child td{border-bottom:0}.tw{overflow-x:auto}
+code{font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--line) 60%,transparent);padding:2px 6px;border-radius:6px}
+pre{background:#14161B;color:#E8EAF0;border-radius:14px;padding:16px 18px;overflow-x:auto;margin:20px 0}pre code{background:none;padding:0;color:inherit}
+.faq details{border-top:1px solid var(--line);padding:4px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:" +";color:var(--b)}
+.sources{font-size:15px;color:var(--mu)}.sources a{color:var(--mu)}
+.rel{margin:50px 0 20px}.rel h2{font-size:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,22,27,.12)}
+.card img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}.card span{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.card b{font:800 19px/1.25 'Bricolage Grotesque',sans-serif}.card em{font-style:normal;font-size:14px;color:var(--mu)}
+.card .chip{align-self:flex-start;font-size:11.5px;padding:5px 9px}
+.alt{font-size:14.5px;color:var(--mu);margin:8px 0 0}
+footer{border-top:1px solid var(--line);color:var(--mu);font-size:14px;padding:24px 0 44px;margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}footer a{color:var(--mu)}
+.bhero{padding:30px 0 10px}.bhero h1{font-size:clamp(38px,6vw,64px);margin:0 0 10px}.bhero p{font-size:20px;color:var(--mu);max-width:640px;margin:0 0 26px}
+.une{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;color:var(--ink);margin-bottom:26px}
+.une img{width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;display:block}.une div{padding:22px 26px 22px 0}.une h2{font-size:clamp(24px,3vw,34px);margin:12px 0 10px}.une p{color:var(--mu);margin:0 0 12px}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.une{grid-template-columns:1fr}.une div{padding:0 20px 22px}}
+@media (prefers-reduced-motion:no-preference){.hero,.cover,.bhero{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.cover{animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to publish an iPhone app without a Mac", "description": "Build, sign and publish an iPhone app on the App Store without a Mac, using Expo, EAS Build, EAS Submit and App Store Connect. Steps, costs and pitfalls.", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://jdjweb.app/blog/og/01-appli-iphone-sans-mac-en.jpg", "mainEntityOfPage": "https://jdjweb.app/en/blog/publish-iphone-app-without-mac/", "wordCount": 1566, "author": {"@type": "Organization", "name": "JDJWeb", "url": "https://jdjweb.app/"}, "publisher": {"@type": "Organization", "name": "JDJWeb", "logo": {"@type": "ImageObject", "url": "https://jdjweb.app/icon-512.png"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I publish an iPhone app for free?", "acceptedAnswer": {"@type": "Answer", "text": "No. The app itself can be free for your users, but the Apple Developer Program membership is paid (99 USD a year) and required to publish on the App Store."}}, {"@type": "Question", "name": "Is Expo Go enough to publish?", "acceptedAnswer": {"@type": "Answer", "text": "No. Expo Go is for testing during development. The App Store needs a real compiled and signed build, made with EAS Build."}}, {"@type": "Question", "name": "How long does App Review take?", "acceptedAnswer": {"@type": "Answer", "text": "Often under 48 hours for a simple app, but it varies. Leave some margin before an important launch date."}}, {"@type": "Question", "name": "Can I make an iPad app the same way?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enable tablet support in the project's iOS config, then provide iPad screenshots in App Store Connect."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JDJWeb", "item": "https://jdjweb.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://jdjweb.app/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to publish an iPhone app without a Mac", "item": "https://jdjweb.app/en/blog/publish-iphone-app-without-mac/"}]}]</script></head><body><div class="prog"></div><div class="wrap"><header class="nav"><a class="brand" href="https://jdjweb.app/en/"><b>J<i></i></b>JDJWeb</a><nav><a href="https://jdjweb.app/en/blog/">Blog</a><a href="https://jdjweb.app/en/#applis">Apps</a><a href="https://jdjweb.app/blog/publier-appli-iphone-sans-mac/" hreflang="fr">🇫🇷 Français</a></nav></header><div class="hero"><span class="chip" style="--c:#2F5BEA">iPhone apps</span><h1>How to publish an iPhone app without a Mac</h1><p class="lede">No Mac? That is no longer a blocker. With Expo and its cloud services, you can build, sign and ship an app to the App Store from a Windows PC, a Linux machine or even a Chromebook. Here is the full path, including what costs money and what wastes time.</p><p class="meta">December 28, 2026 · 7 min read · JDJWeb</p></div><img class="cover" src="https://jdjweb.app/blog/og/01-appli-iphone-sans-mac-en.jpg" alt="How to publish an iPhone app without a Mac" width="1200" height="630"><div class="grid"><article><div class="retenir"><h2>Key takeaways</h2><ul><li>You need an Apple Developer account (99 USD a year, shown in local currency at enrollment), but no Mac.</li><li>EAS Build compiles and signs the app on Expo's servers; EAS Submit uploads it to App Store Connect.</li><li>The iOS Simulator only runs on macOS: you test on a real iPhone, through TestFlight.</li><li>The slow part is not technical: the store listing, screenshots, privacy details and Apple's review.</li></ul></div>
+<p>For years the rule was simple: to publish on the App Store you needed Xcode, and Xcode only runs on macOS. That rule has not disappeared, it has moved. Compiling still happens on a Mac, but that Mac can belong to someone else, rented by the minute or provided by a service. That is exactly what Expo offers with EAS (Expo Application Services).</p>
+<p>It is the method we use at JDJWeb for our iPhone apps, such as CVLibre and QR Code Panda. This guide covers the whole journey, from the first line of code to an app live on the App Store, and flags the steps where most people get stuck.</p>
+
+<h2 id="what-you-actually-need">What you actually need</h2>
+<p>The list is shorter than you might think:</p>
+<ul>
+<li><strong>A computer running Windows, Linux or macOS</strong>, with Node.js installed. You use it to write code and run commands.</li>
+<li><strong>A paid Apple Developer account.</strong> Apple lists it at 99 USD a year, converted to your local currency at enrollment. Without it, you cannot publish on the App Store.</li>
+<li><strong>An Expo account</strong>, free to start.</li>
+<li><strong>An iPhone</strong> for testing. People often forget this one, and it matters: more on that below.</li>
+</ul>
+<div class="attention"><p><strong>Before you pay Apple:</strong> enrollment can take a few days, especially if you enroll as a company (Apple then verifies the business with a D-U-N-S number). As an individual it is usually faster. Start this at the beginning of the project, not the day before launch.</p></div>
+
+<h2 id="why-a-mac-is-no-longer-required">Why a Mac is no longer required</h2>
+<p>An iPhone app has to be compiled with Apple's tools, then signed with a certificate tied to your developer account. Both steps need macOS. EAS Build does them for you on macOS machines hosted by Expo: you send your project and get back a signed <code>.ipa</code> file, ready for the App Store.</p>
+<p>EAS Submit then uploads that file to App Store Connect, Apple's website for managing your apps. Expo's documentation is blunt about it: EAS Submit works on macOS, Linux and Windows, so you do not need a Mac to ship iOS builds.</p>
+<p>There are other routes, such as renting a cloud Mac or using a CI service with macOS runners. For a React Native or Expo project, EAS is by far the simplest, because it also manages certificates for you.</p>
+
+<h2 id="step-by-step-from-zero-to-the-app-store">Step by step, from zero to the App Store</h2>
+<ol class="etapes">
+<li><strong>Create the Expo project.</strong> <code>npx create-expo-app</code> generates a ready-to-use project. You then build in JavaScript or TypeScript with React Native.</li>
+<li><strong>Test while you build.</strong> The Expo Go app on your iPhone shows your project live when you scan the QR code from the development server. Handy at first, but limited once you add native code or modules it does not include.</li>
+<li><strong>Install the EAS tool.</strong> <code>npm install -g eas-cli</code>, then <code>eas login</code> with your Expo account, and <code>eas build:configure</code> to create <code>eas.json</code>.</li>
+<li><strong>Fill in the app's identity.</strong> In <code>app.json</code> (or <code>app.config.js</code>): name, icon, splash screen and above all the unique iOS identifier (<code>ios.bundleIdentifier</code>, for example <code>com.yourname.myapp</code>). It cannot change once the app is published.</li>
+<li><strong>Run the build.</strong> <code>eas build --platform ios --profile production</code>. The first time, EAS asks you to sign in to your Apple account and offers to create the distribution certificate and provisioning profile itself. Say yes: that is what spares you from doing it on a Mac.</li>
+<li><strong>Create the listing on App Store Connect.</strong> On appstoreconnect.apple.com, add a new app with the same identifier as your project.</li>
+<li><strong>Upload the build.</strong> <code>eas submit --platform ios</code>, picking the build from step 5. You can also chain everything with <code>eas build --platform ios --auto-submit</code>.</li>
+<li><strong>Test in TestFlight, then submit.</strong> The build shows up in TestFlight once Apple has processed it. Test it on your iPhone, complete the listing, then click "Add for Review".</li>
+</ol>
+<div class="astuce"><p><strong>Tip:</strong> auto-submit puts the build into TestFlight, but does not submit it for App Review. That is by design: you stay in control of the release date.</p></div>
+
+<h2 id="testing-without-a-simulator">Testing without a simulator</h2>
+<p>This is the real limit of the method. The iOS Simulator is a macOS app: without a Mac, you do not have it. So you test on a real device, in one of two ways:</p>
+<ul>
+<li><strong>TestFlight</strong>, Apple's official testing tool. Install the TestFlight app on your iPhone and every new build appears there. You can also invite external testers after a quick review by Apple.</li>
+<li><strong>A development build</strong> (EAS "development" profile), installed directly on iPhones registered in your account. Faster to iterate with, slightly more technical to set up.</li>
+</ul>
+<p>In practice, testing on a real phone is even an advantage: you see real performance, real button sizes under your thumb and real keyboard behavior. Things a simulator often hides.</p>
+
+<h2 id="what-it-really-costs">What it really costs</h2>
+<div class="tw"><table>
+<tr><th>Item</th><th>Cost</th><th>Note</th></tr>
+<tr><td>Apple Developer Program</td><td>99 USD a year</td><td>Converted to local currency at enrollment. Required to publish.</td></tr>
+<tr><td>Expo (free plan)</td><td>0</td><td>A limited number of iOS builds per month and a shared queue.</td></tr>
+<tr><td>Expo (paid plans)</td><td>Varies</td><td>More builds, priority in the queue, faster machines.</td></tr>
+<tr><td>A test iPhone</td><td>The one you own</td><td>A recent model is enough to test the essentials.</td></tr>
+</table></div>
+<p>For a first app, Expo's free plan is plenty: you will not ship a production build every day. The only unavoidable cost is Apple's membership.</p>
+
+<h2 id="the-app-store-listing-where-beginners-lose-days">The App Store listing: where beginners lose days</h2>
+<p>The technical part takes an afternoon. The listing needs preparation. App Store Connect requires, among other things:</p>
+<ul>
+<li><strong>Screenshots</strong> in the sizes required for iPhone, and for iPad if your app supports it. Without a Mac, the easiest way is to take screenshots on your own iPhone and resize them.</li>
+<li><strong>A privacy policy URL</strong> that is publicly reachable. A simple page on your website works, as long as it describes what the app really does.</li>
+<li><strong>Privacy "nutrition labels"</strong> (App Privacy section): what data the app collects and why. If you add ads or analytics, third-party SDKs count too.</li>
+<li><strong>An age rating</strong>, through a questionnaire.</li>
+<li><strong>The encryption question</strong> (export compliance). Most apps that only use standard HTTPS can claim the exemption; with Expo you can set it once in the iOS config (<code>ITSAppUsesNonExemptEncryption</code>).</li>
+</ul>
+
+<h2 id="passing-app-review-the-first-time">Passing App Review the first time</h2>
+<p>Every version is checked by Apple's review team before release. The most common rejections for a first app are rarely technical. They usually come from:</p>
+<ul>
+<li>an app that is <strong>too thin</strong>, basically a website wrapped in an app;</li>
+<li><strong>broken links</strong> or a blank screen when the network is off;</li>
+<li>a <strong>mandatory sign-in</strong> with no demo account given to the reviewer;</li>
+<li><strong>misleading metadata</strong>: screenshots that do not show the real app, off-topic keywords;</li>
+<li><strong>payments for digital content</strong> that do not go through Apple's in-app purchase.</li>
+</ul>
+<p>Take the time to fill in the "Notes for Review" box: explain in two sentences what the app does and how to test its main feature. A reviewer who understands quickly approves quickly.</p>
+<div class="astuce"><p><strong>If the app is rejected:</strong> no drama. Apple's message cites the guideline involved. Fix it, reply in the Resolution Center and resubmit. You only need a new build if the code has to change.</p></div>
+
+<h2 id="the-most-common-build-errors">The most common build errors</h2>
+<p>When an EAS build fails, the detailed log is available on the build's page at expo.dev. In the vast majority of cases, the cause is one of these:</p>
+<ul>
+<li><strong>A mismatched identifier.</strong> The project's <code>bundleIdentifier</code> must be exactly the one on the App Store Connect listing. One letter off and the upload is rejected.</li>
+<li><strong>A build number already used.</strong> Apple refuses two builds with the same number. EAS auto-increment solves this once and for all.</li>
+<li><strong>An icon with transparency.</strong> The App Store icon must be a 1024 × 1024 pixel square with no alpha channel. A PNG exported with a transparent background gets rejected at upload.</li>
+<li><strong>An incompatible dependency.</strong> A module installed without <code>npx expo install</code> may not match your Expo SDK version. <code>npx expo-doctor</code> catches these mismatches before you even start a build.</li>
+<li><strong>Apple's two-factor authentication.</strong> On the first run, EAS asks for the code sent to your Apple devices. To automate uploads afterwards, create an App Store Connect API key: no more signing in every time.</li>
+</ul>
+<p>Most of these problems happen once. After the first successful build, the whole chain usually runs without a hitch for months.</p>
+<h2 id="updates-afterwards">Updates afterwards</h2>
+<p>Once the app is live, the cycle gets very short. For a new version: bump the version number, run <code>eas build</code> then <code>eas submit</code>, and submit the new version in App Store Connect. EAS can increment the build number automatically (<code>autoIncrement</code> in <code>eas.json</code>), which avoids upload errors for a number already used.</p>
+<p>For fixes that only touch JavaScript, Expo also offers over-the-air updates (EAS Update), without going back through the App Store. They are handy for fixing a label or a small bug, but they do not replace a real release: anything that significantly changes how the app behaves should go through review again.</p>
+
+<h2 id="should-you-buy-a-mac-someday">Should you buy a Mac someday?</h2>
+<p>Not necessarily. For an Expo app, you can go for years without one. A Mac becomes useful if you want to write native Swift code, dig into performance issues, or use Xcode Cloud, Apple's own service, which needs an initial setup in Xcode.</p>
+<p>Our advice: start without one. Ship a first version, see whether the app finds an audience, and only invest in hardware if the project justifies it. That is the spirit of an independent project: spend money where it makes a difference.</p>
+<h2 id="faq">FAQ</h2><div class="faq"><details><summary>Can I publish an iPhone app for free?</summary><p>No. The app itself can be free for your users, but the Apple Developer Program membership is paid (99 USD a year) and required to publish on the App Store.</p></details><details><summary>Is Expo Go enough to publish?</summary><p>No. Expo Go is for testing during development. The App Store needs a real compiled and signed build, made with EAS Build.</p></details><details><summary>How long does App Review take?</summary><p>Often under 48 hours for a simple app, but it varies. Leave some margin before an important launch date.</p></details><details><summary>Can I make an iPad app the same way?</summary><p>Yes. Enable tablet support in the project's iOS config, then provide iPad screenshots in App Store Connect.</p></details></div><h2 id="sources">Sources</h2><ul class="sources"><li><a href="https://docs.expo.dev/submit/ios/" rel="noopener" target="_blank">Expo: submit to the Apple App Store (EAS Submit)</a></li><li><a href="https://docs.expo.dev/tutorial/eas/ios-production-build/" rel="noopener" target="_blank">Expo: create a production build for iOS</a></li><li><a href="https://developer.apple.com/support/compare-memberships/" rel="noopener" target="_blank">Apple: choosing a membership</a></li><li><a href="https://developer.apple.com/app-store/review/guidelines/" rel="noopener" target="_blank">Apple: App Store Review Guidelines</a></li></ul><p class="alt">This article is also available <a href="https://jdjweb.app/blog/publier-appli-iphone-sans-mac/" hreflang="fr">in French 🇫🇷</a></p></article><aside class="toc"><b>In this article</b><a href="#what-you-actually-need">What you actually need</a><a href="#why-a-mac-is-no-longer-required">Why a Mac is no longer required</a><a href="#step-by-step-from-zero-to-the-app-store">Step by step, from zero to the App Store</a><a href="#testing-without-a-simulator">Testing without a simulator</a><a href="#what-it-really-costs">What it really costs</a><a href="#the-app-store-listing-where-beginners-lose-days">The App Store listing: where beginners lose days</a><a href="#passing-app-review-the-first-time">Passing App Review the first time</a><a href="#the-most-common-build-errors">The most common build errors</a><a href="#updates-afterwards">Updates afterwards</a><a href="#should-you-buy-a-mac-someday">Should you buy a Mac someday?</a><a href="#faq">FAQ</a></aside></div><section class="rel"><h2>Keep reading</h2><div class="cards"><a class="card" href="https://jdjweb.app/en/blog/free-website-hosting-github-pages-cloudflare/"><img src="https://jdjweb.app/blog/og/02-site-gratuit-github-pages-en.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#1F8A4C;font-style:normal">Websites</i><b>Free website hosting with GitHub Pages and a Cloudflare domain</b><em>December 27, 2026 · 7 min</em></span></a><a class="card" href="https://jdjweb.app/en/blog/legal-notice-website-france/"><img src="https://jdjweb.app/blog/og/03-mentions-legales-en.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#C2412D;font-style:normal">Business</i><b>Legal notice for websites in France: what the law really requires</b><em>December 26, 2026 · 7 min</em></span></a><a class="card" href="https://jdjweb.app/en/blog/make-money-free-iphone-app/"><img src="https://jdjweb.app/blog/og/04-monetiser-appli-iphone-en.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#2F5BEA;font-style:normal">iPhone apps</i><b>How to make money with a free iPhone app</b><em>December 25, 2026 · 7 min</em></span></a></div></section><footer><span>JDJWeb, independent apps and websites made in France.</span><span><a href="https://jdjweb.app/en/blog/">All articles</a> · <a href="https://jeremstyke.github.io/apps/legal/">Legal notice</a></span></footer></div><script>(function(){var p=document.querySelector('.prog');if(p){var f=function(){var a=document.querySelector('article');if(!a)return;var r=a.getBoundingClientRect(),h=a.offsetHeight-innerHeight;p.style.width=Math.max(0,Math.min(100,(-r.top)/Math.max(1,h)*100))+'%'};addEventListener('scroll',f,{passive:true});f()}
+var L=[].slice.call(document.querySelectorAll('.toc a'));if(L.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});L.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)io.observe(t)})}})();</script></body></html>

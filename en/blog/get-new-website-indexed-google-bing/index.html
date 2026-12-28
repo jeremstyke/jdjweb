@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to get a new website indexed on Google and Bing</title><meta name="description" content="Get a new site indexed: Search Console domain property, sitemaps and sitemap index, URL inspection, Bing Webmaster Tools and IndexNow, without the usual traps."><link rel="canonical" href="https://jdjweb.app/en/blog/get-new-website-indexed-google-bing/"><link rel="alternate" hreflang="en" href="https://jdjweb.app/en/blog/get-new-website-indexed-google-bing/"><link rel="alternate" hreflang="fr" href="https://jdjweb.app/blog/indexer-nouveau-site-google-bing/"><meta property="og:type" content="article"><meta property="og:title" content="How to get a new website indexed on Google and Bing"><meta property="og:description" content="Get a new site indexed: Search Console domain property, sitemaps and sitemap index, URL inspection, Bing Webmaster Tools and IndexNow, without the usual traps."><meta property="og:url" content="https://jdjweb.app/en/blog/get-new-website-indexed-google-bing/"><meta property="og:image" content="https://jdjweb.app/blog/og/05-indexer-nouveau-site-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2F5BEA"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F2;--ink:#14161B;--mu:#5D6270;--card:#fff;--line:#E5E2DA;--b:#2F5BEA;--soft:#EEF2FF}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--ink:#EEF0F4;--mu:#A3A8B4;--card:#1B1D24;--line:#2A2D36;--soft:#1C2340}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--b)}h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);text-decoration:none}
+.brand b{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--b);color:#fff;font-size:19px}
+.brand b i{position:absolute;right:5px;bottom:5px;width:6px;height:6px;border-radius:50%;background:#FFC93C}
+.nav nav{display:flex;gap:8px}.nav nav a{font-size:15px;color:var(--mu);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.nav nav a:hover{color:var(--ink)}.nav nav a{white-space:nowrap}
+@media (max-width:520px){.nav nav{gap:6px}.nav nav a{font-size:13.5px;padding:5px 10px}.brand{font-size:18px}}
+body{overflow-x:hidden}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#2F5BEA,#FFC93C);z-index:50}
+.hero{padding:28px 0 18px;max-width:820px}
+.chip{display:inline-block;font:700 13px/1 Figtree,sans-serif;letter-spacing:.02em;color:#fff;background:var(--c);border-radius:999px;padding:7px 12px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin:16px 0 14px}
+.lede{font-size:21px;line-height:1.55;color:var(--mu);margin:0 0 16px}
+.meta{font-size:14.5px;color:var(--mu)}
+.cover{display:block;width:100%;height:auto;max-width:1100px;aspect-ratio:1200/630;object-fit:cover;border-radius:24px;margin:10px 0 34px;box-shadow:0 20px 50px rgba(20,22,27,.14)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:start}
+.toc{position:sticky;top:20px;font-size:14.5px;border-left:2px solid var(--line);padding-left:16px}
+.toc b{display:block;font-size:12.5px;color:var(--mu);margin-bottom:8px}.toc a{display:block;color:var(--mu);text-decoration:none;padding:4px 0;line-height:1.35}.toc a.on,.toc a:hover{color:var(--ink)}
+article{max-width:720px}
+article h2{font-size:clamp(26px,3.2vw,32px);margin:46px 0 12px;scroll-margin-top:20px}
+article h3{font-size:21px;margin:30px 0 8px}
+article p,article li{margin:0 0 16px}article ul,article ol{padding-left:22px}
+article strong{font-weight:700}
+.retenir{background:var(--soft);border-radius:20px;padding:20px 22px 8px;margin:0 0 30px}
+.retenir h2{font-size:19px;margin:0 0 10px}.retenir li{margin-bottom:8px}
+.astuce,.attention{border-radius:16px;padding:16px 18px;margin:24px 0;font-size:17px}
+.astuce{background:color-mix(in srgb,#1F8A4C 10%,var(--card));border:1px solid color-mix(in srgb,#1F8A4C 30%,transparent)}
+.attention{background:color-mix(in srgb,#E8A53A 14%,var(--card));border:1px solid color-mix(in srgb,#E8A53A 40%,transparent)}
+.astuce p:last-child,.attention p:last-child{margin:0}
+.etapes{counter-reset:e;list-style:none;padding:0}.etapes>li{counter-increment:e;position:relative;padding-left:48px;margin-bottom:20px}
+.etapes>li:before{content:counter(e);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--b);color:#fff;font:800 16px/32px 'Bricolage Grotesque',sans-serif;text-align:center}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:color-mix(in srgb,var(--line) 50%,var(--card));font-size:14px}
+tr:last-child td{border-bottom:0}.tw{overflow-x:auto}
+code{font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--line) 60%,transparent);padding:2px 6px;border-radius:6px}
+pre{background:#14161B;color:#E8EAF0;border-radius:14px;padding:16px 18px;overflow-x:auto;margin:20px 0}pre code{background:none;padding:0;color:inherit}
+.faq details{border-top:1px solid var(--line);padding:4px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:" +";color:var(--b)}
+.sources{font-size:15px;color:var(--mu)}.sources a{color:var(--mu)}
+.rel{margin:50px 0 20px}.rel h2{font-size:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,22,27,.12)}
+.card img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}.card span{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.card b{font:800 19px/1.25 'Bricolage Grotesque',sans-serif}.card em{font-style:normal;font-size:14px;color:var(--mu)}
+.card .chip{align-self:flex-start;font-size:11.5px;padding:5px 9px}
+.alt{font-size:14.5px;color:var(--mu);margin:8px 0 0}
+footer{border-top:1px solid var(--line);color:var(--mu);font-size:14px;padding:24px 0 44px;margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}footer a{color:var(--mu)}
+.bhero{padding:30px 0 10px}.bhero h1{font-size:clamp(38px,6vw,64px);margin:0 0 10px}.bhero p{font-size:20px;color:var(--mu);max-width:640px;margin:0 0 26px}
+.une{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;color:var(--ink);margin-bottom:26px}
+.une img{width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;display:block}.une div{padding:22px 26px 22px 0}.une h2{font-size:clamp(24px,3vw,34px);margin:12px 0 10px}.une p{color:var(--mu);margin:0 0 12px}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.une{grid-template-columns:1fr}.une div{padding:0 20px 22px}}
+@media (prefers-reduced-motion:no-preference){.hero,.cover,.bhero{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.cover{animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to get a new website indexed on Google and Bing", "description": "Get a new site indexed: Search Console domain property, sitemaps and sitemap index, URL inspection, Bing Webmaster Tools and IndexNow, without the usual traps.", "inLanguage": "en", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://jdjweb.app/blog/og/05-indexer-nouveau-site-en.jpg", "mainEntityOfPage": "https://jdjweb.app/en/blog/get-new-website-indexed-google-bing/", "wordCount": 1529, "author": {"@type": "Organization", "name": "JDJWeb", "url": "https://jdjweb.app/"}, "publisher": {"@type": "Organization", "name": "JDJWeb", "logo": {"@type": "ImageObject", "url": "https://jdjweb.app/icon-512.png"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I pay Google to get indexed faster?", "acceptedAnswer": {"@type": "Answer", "text": "No. Indexing in organic results cannot be bought. Google Ads shows ads, but has no effect on indexing or organic ranking."}}, {"@type": "Question", "name": "Do I need to resubmit the sitemap for every new page?", "acceptedAnswer": {"@type": "Answer", "text": "No. Once submitted, Google rereads the sitemap regularly. Just keep it up to date, with accurate modification dates."}}, {"@type": "Question", "name": "Does IndexNow work with Google?", "acceptedAnswer": {"@type": "Answer", "text": "No. IndexNow is supported by Bing, Yandex, Naver, Seznam and Yep, but not by Google."}}, {"@type": "Question", "name": "Why is my page crawled but not indexed?", "acceptedAnswer": {"@type": "Answer", "text": "Most often because Google finds it too similar to other pages or not useful enough for now. Enrich it, make it distinct and link to it from your important pages."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JDJWeb", "item": "https://jdjweb.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://jdjweb.app/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to get a new website indexed on Google and Bing", "item": "https://jdjweb.app/en/blog/get-new-website-indexed-google-bing/"}]}]</script></head><body><div class="prog"></div><div class="wrap"><header class="nav"><a class="brand" href="https://jdjweb.app/en/"><b>J<i></i></b>JDJWeb</a><nav><a href="https://jdjweb.app/en/blog/">Blog</a><a href="https://jdjweb.app/en/#applis">Apps</a><a href="https://jdjweb.app/blog/indexer-nouveau-site-google-bing/" hreflang="fr">🇫🇷 Français</a></nav></header><div class="hero"><span class="chip" style="--c:#8A4FD6">SEO</span><h1>How to get a new website indexed on Google and Bing</h1><p class="lede">A brand new site does not exist for Google until Google has found it, crawled it and judged it useful. You cannot force that decision, but you can make the job much easier. Here are the steps, in order, along with the Search Console messages that cause needless worry, and the ones that should really get your attention.</p><p class="meta">December 24, 2026 · 7 min read · JDJWeb</p></div><img class="cover" src="https://jdjweb.app/blog/og/05-indexer-nouveau-site-en.jpg" alt="How to get a new website indexed on Google and Bing" width="1200" height="630"><div class="grid"><article><div class="retenir"><h2>Key takeaways</h2><ul><li>Create a "Domain" property in Search Console: it covers every address on the site (http, https, www, subdomains).</li><li>Submit a sitemap, or a sitemap index for several sections; in a Domain property, enter its full URL.</li><li>IndexNow speeds things up on Bing (and a few other engines), but Google does not use it.</li><li>"Crawled - currently not indexed" is not a technical error: it often means the content is judged too thin.</li></ul></div>
+<p>There is a difference between being online and being findable. Your site can work perfectly and stay invisible in search results for weeks, simply because search engines do not know it exists yet, or do not yet see a reason to show it.</p>
+<p>We have launched many sites over the past months, and the method below is the one we apply every time. It does not promise a first-page ranking: nobody can honestly promise that. What it does guarantee is that nothing technical is holding your site back.</p>
+
+<h2 id="how-google-discovers-a-page">How Google discovers a page</h2>
+<p>It happens in three stages:</p>
+<ol class="etapes">
+<li><strong>Discovery</strong>: Google learns that an address exists, through a link from another page, a sitemap, or a request in Search Console.</li>
+<li><strong>Crawling</strong>: its robot, Googlebot, downloads the page, then renders it like a browser to read the content, including content added by JavaScript.</li>
+<li><strong>Indexing</strong>: Google decides to keep the page in its index, and therefore to be able to show it in results. This step is never guaranteed.</li>
+</ol>
+<p>Everything that follows is about making the first two stages fast and smooth, so that the third depends only on the quality of your pages.</p>
+
+<h2 id="step-1-search-console-with-a-domain-property">Step 1: Search Console, with a "Domain" property</h2>
+<p>Google Search Console is free and essential. When you add your site, it offers two property types:</p>
+<div class="tw"><table>
+<tr><th></th><th>Domain property</th><th>URL-prefix property</th></tr>
+<tr><td>What it covers</td><td>The whole domain: http and https, with or without www, every subdomain</td><td>One exact starting address (for example https://www.site.com/)</td></tr>
+<tr><td>Verification</td><td>A TXT record in DNS</td><td>HTML file, meta tag, Google Analytics, Tag Manager or DNS</td></tr>
+<tr><td>Submitting a sitemap</td><td>Full URL required</td><td>Relative path possible</td></tr>
+</table></div>
+<p>The Domain property is the most complete. Verifying it means adding a TXT record at your DNS provider: a two-minute job at Cloudflare, for example.</p>
+<div class="attention"><p><strong>The trap we hit ourselves:</strong> in a Domain property, the "Add a sitemap" field has no prefix. If you type just <code>sitemap.xml</code>, Search Console answers "invalid sitemap address". You have to enter the full URL, for example <code>https://www.mysite.com/sitemap.xml</code>.</p></div>
+
+<h2 id="step-2-a-clean-sitemap-or-a-sitemap-index">Step 2: a clean sitemap (or a sitemap index)</h2>
+<p>A sitemap is an XML file listing your page addresses with their last update date. It does not force indexing, but it prevents pages from staying unknown for lack of links.</p>
+<p>The rules to know:</p>
+<ul>
+<li>A sitemap is limited to <strong>50,000 URLs</strong> or <strong>50 MB</strong> uncompressed. Beyond that, split it.</li>
+<li>To group several sitemaps (one per section, language or sub-site), use a <strong>sitemap index</strong>: a file that lists other sitemaps. You then only submit the index.</li>
+<li>Sitemaps listed in an index must sit in the same folder as the index, or deeper in the tree. An index at the root of the site can therefore list every sitemap on the site.</li>
+<li>Addresses must be absolute and match the real pages exactly: same protocol, same www or not, same trailing slash.</li>
+<li>Only include pages you want indexed: no <code>noindex</code> pages, no redirects, no error pages.</li>
+</ul>
+<p>Also add a <code>Sitemap: https://www.mysite.com/sitemap.xml</code> line to your <code>robots.txt</code> file. Every search engine reads it, including those where you have no account.</p>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;sitemap&gt;
+    &lt;loc&gt;https://www.mysite.com/blog/sitemap.xml&lt;/loc&gt;
+    &lt;lastmod&gt;2026-12-24&lt;/lastmod&gt;
+  &lt;/sitemap&gt;
+  &lt;sitemap&gt;
+    &lt;loc&gt;https://www.mysite.com/tools/sitemap.xml&lt;/loc&gt;
+  &lt;/sitemap&gt;
+&lt;/sitemapindex&gt;</code></pre>
+
+<h2 id="step-3-url-inspection-for-your-key-pages">Step 3: URL Inspection, for your key pages</h2>
+<p>Search Console's "URL Inspection" tool shows how Google sees a specific page: whether it is indexed, which canonical version Google picked, when it was last crawled. The "Request indexing" button adds the page to the priority crawl queue.</p>
+<p>The tool also has a live test: it fetches the current version of the page and shows the rendered HTML and a screenshot. It is the quickest way to check that content loaded by JavaScript is really visible to Google.</p>
+<p>Use it for the homepage and your handful of most important pages, at launch or after a big update. Requests are limited each day, and repeating them achieves nothing: once the page is in the queue, Google takes it from there.</p>
+
+<h2 id="step-4-bing-webmaster-tools-and-indexnow">Step 4: Bing Webmaster Tools and IndexNow</h2>
+<p>Bing has a smaller share than Google, but its index feeds other services, including some search engines and assistants. It would be a shame to skip it, especially since it is quick:</p>
+<ul>
+<li><strong>Bing Webmaster Tools</strong> lets you import your sites straight from Search Console, without verifying them again.</li>
+<li><strong>IndexNow</strong> is a protocol launched by Microsoft and Yandex: you report a new or updated page with a simple request, and participating engines are notified immediately. A notification sent to one of them is shared with the others. Bing, Yandex, Naver, Seznam and Yep support it.</li>
+</ul>
+<p>To use it, you place a text file containing a key at the root of the site (for example <code>https://www.mysite.com/your-key.txt</code>), then send your URLs to <code>https://api.indexnow.org/indexnow</code>. Many tools and hosts do it automatically.</p>
+<div class="astuce"><p><strong>Keep in mind:</strong> Google does not take part in IndexNow. For Google, the sitemap, links and Search Console are what count.</p></div>
+
+<h2 id="reading-search-console-statuses-without-panicking">Reading Search Console statuses without panicking</h2>
+<p>The "Pages" report groups your addresses by status. Some statuses are normal, others call for action:</p>
+<div class="tw"><table>
+<tr><th>Status</th><th>What it means</th><th>What to do</th></tr>
+<tr><td>Discovered - currently not indexed</td><td>Google knows the address but has not crawled it yet.</td><td>Wait; strengthen internal links to the page.</td></tr>
+<tr><td>Crawled - currently not indexed</td><td>Google read the page and chose not to index it for now.</td><td>Improve the content: more useful, more original, less similar to other pages.</td></tr>
+<tr><td>Duplicate without user-selected canonical</td><td>Google sees several pages that are too similar.</td><td>Merge the pages, or set a canonical tag.</td></tr>
+<tr><td>Excluded by "noindex" tag</td><td>You asked for the page not to be indexed.</td><td>Normal if intended; otherwise, remove the tag.</td></tr>
+<tr><td>Page with redirect</td><td>The address sends visitors elsewhere.</td><td>Normal for old addresses; keep them out of the sitemap.</td></tr>
+</table></div>
+<p>On a new site, seeing lots of "discovered" or "crawled, not indexed" pages in the first weeks is common. What should worry you is important pages staying there for a long time, or the number of indexed pages going down.</p>
+
+<h2 id="technical-mistakes-that-block-everything">Technical mistakes that block everything</h2>
+<p>Before blaming content quality, check that none of these are lying around:</p>
+<ul>
+<li><strong>A forgotten <code>noindex</code> tag</strong>, often left by a site builder in "under construction" mode.</li>
+<li><strong>A <code>robots.txt</code> that blocks everything</strong> with <code>Disallow: /</code>. Note that <code>robots.txt</code> prevents crawling, not indexing: to remove a page from results, you need a <code>noindex</code> tag on a crawlable page.</li>
+<li><strong>Canonical tags pointing to another address</strong>, for example to the old domain after a move.</li>
+<li><strong>Content that only appears after a user action</strong> (click, scroll): Googlebot does not click.</li>
+<li><strong>Nearly empty pages</strong> or pages generated in bulk that all look alike.</li>
+</ul>
+
+<h2 id="a-site-spread-over-several-folders-or-subdomains">A site spread over several folders or subdomains</h2>
+<p>If you bring several projects together under one domain, as we did, the simplest approach is to give each section its own sitemap, then group them in a sitemap index at the root. A single Domain property in Search Console then covers the whole thing, and you only submit one address.</p>
+<p>When you move a site (an old domain redirecting to the new one), keep the redirects in place for the long term, each old address pointing to its exact equivalent, not everything to the homepage. Add the new domain to Search Console, and if the old one was a property, use Google's Change of Address tool. The old pages then gradually drop out of results in favor of the new ones.</p>
+<p>Finally, think about linking between sections: a link from the homepage to each part, and links between related articles. A search engine landing on any page should be able to reach every other one in a few clicks.</p>
+<h2 id="a-launch-checklist">A launch checklist</h2>
+<p>Here is the short list we run through on every new site before considering the indexing work done:</p>
+<ul>
+<li>The homepage and key pages load over https, without errors, and show real content without any click.</li>
+<li>No <code>noindex</code> tag on pages meant to be found, and a canonical tag pointing to the page itself.</li>
+<li>A <code>robots.txt</code> that allows crawling and names the sitemap.</li>
+<li>A sitemap, or a sitemap index, submitted with its full URL in a Domain property.</li>
+<li>The homepage and two or three key pages inspected, with indexing requested.</li>
+<li>The site imported into Bing Webmaster Tools, and IndexNow set up if your tools support it.</li>
+<li>A reminder to check the "Pages" report again two weeks later.</li>
+</ul>
+<h2 id="how-long-should-you-wait">How long should you wait?</h2>
+<p>For a new site with no links from other sites, expect anywhere from a few days to a few weeks to see the first pages in results, and several months for steady traffic. Important pages that are well linked from the homepage usually go first.</p>
+<p>What really speeds things up is not a Search Console setting: pages that answer a specific question better than the others, internal linking that connects every page to related pages, and a few links from sites search engines already know (a serious directory, a partner, a guest article). Technique opens the door; content is what gets you in.</p>
+<p>So publish regularly, keep each page focused on one question, and give the engines a few weeks. The sites that end up well indexed are rarely the ones with clever tricks; they are the ones that kept adding useful pages after launch day.</p>
+<h2 id="faq">FAQ</h2><div class="faq"><details><summary>Can I pay Google to get indexed faster?</summary><p>No. Indexing in organic results cannot be bought. Google Ads shows ads, but has no effect on indexing or organic ranking.</p></details><details><summary>Do I need to resubmit the sitemap for every new page?</summary><p>No. Once submitted, Google rereads the sitemap regularly. Just keep it up to date, with accurate modification dates.</p></details><details><summary>Does IndexNow work with Google?</summary><p>No. IndexNow is supported by Bing, Yandex, Naver, Seznam and Yep, but not by Google.</p></details><details><summary>Why is my page crawled but not indexed?</summary><p>Most often because Google finds it too similar to other pages or not useful enough for now. Enrich it, make it distinct and link to it from your important pages.</p></details></div><h2 id="sources">Sources</h2><ul class="sources"><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" rel="noopener" target="_blank">Google Search Central: build and submit a sitemap</a></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/large-sitemaps" rel="noopener" target="_blank">Google Search Central: manage sitemaps with a sitemap index file</a></li><li><a href="https://support.google.com/webmasters/answer/34592" rel="noopener" target="_blank">Search Console Help: add a website property</a></li><li><a href="https://www.indexnow.org/faq" rel="noopener" target="_blank">IndexNow: frequently asked questions</a></li></ul><p class="alt">This article is also available <a href="https://jdjweb.app/blog/indexer-nouveau-site-google-bing/" hreflang="fr">in French 🇫🇷</a></p></article><aside class="toc"><b>In this article</b><a href="#how-google-discovers-a-page">How Google discovers a page</a><a href="#step-1-search-console-with-a-domain-property">Step 1: Search Console, with a &quot;Domain&quot; property</a><a href="#step-2-a-clean-sitemap-or-a-sitemap-index">Step 2: a clean sitemap (or a sitemap index)</a><a href="#step-3-url-inspection-for-your-key-pages">Step 3: URL Inspection, for your key pages</a><a href="#step-4-bing-webmaster-tools-and-indexnow">Step 4: Bing Webmaster Tools and IndexNow</a><a href="#reading-search-console-statuses-without-panicking">Reading Search Console statuses without panicking</a><a href="#technical-mistakes-that-block-everything">Technical mistakes that block everything</a><a href="#a-site-spread-over-several-folders-or-subdomains">A site spread over several folders or subdomains</a><a href="#a-launch-checklist">A launch checklist</a><a href="#how-long-should-you-wait">How long should you wait?</a><a href="#faq">FAQ</a></aside></div><section class="rel"><h2>Keep reading</h2><div class="cards"><a class="card" href="https://jdjweb.app/en/blog/publish-iphone-app-without-mac/"><img src="https://jdjweb.app/blog/og/01-appli-iphone-sans-mac-en.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#2F5BEA;font-style:normal">iPhone apps</i><b>How to publish an iPhone app without a Mac</b><em>December 28, 2026 · 7 min</em></span></a><a class="card" href="https://jdjweb.app/en/blog/free-website-hosting-github-pages-cloudflare/"><img src="https://jdjweb.app/blog/og/02-site-gratuit-github-pages-en.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#1F8A4C;font-style:normal">Websites</i><b>Free website hosting with GitHub Pages and a Cloudflare domain</b><em>December 27, 2026 · 7 min</em></span></a><a class="card" href="https://jdjweb.app/en/blog/legal-notice-website-france/"><img src="https://jdjweb.app/blog/og/03-mentions-legales-en.jpg" alt="" loading="lazy" width="600" height="315"><span><i class="chip" style="--c:#C2412D;font-style:normal">Business</i><b>Legal notice for websites in France: what the law really requires</b><em>December 26, 2026 · 7 min</em></span></a></div></section><footer><span>JDJWeb, independent apps and websites made in France.</span><span><a href="https://jdjweb.app/en/blog/">All articles</a> · <a href="https://jeremstyke.github.io/apps/legal/">Legal notice</a></span></footer></div><script>(function(){var p=document.querySelector('.prog');if(p){var f=function(){var a=document.querySelector('article');if(!a)return;var r=a.getBoundingClientRect(),h=a.offsetHeight-innerHeight;p.style.width=Math.max(0,Math.min(100,(-r.top)/Math.max(1,h)*100))+'%'};addEventListener('scroll',f,{passive:true});f()}
+var L=[].slice.call(document.querySelectorAll('.toc a'));if(L.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});L.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)io.observe(t)})}})();</script></body></html>
