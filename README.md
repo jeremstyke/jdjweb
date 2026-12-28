@@ -32,6 +32,20 @@ C'est le cœur de JDJWeb : des applis légères, sans inscription obligatoire, q
 | <img src="https://jeremstyke.github.io/apps/jetboxmail/icon-96.png" width="44" alt=""> | **Jetbox Mail** | Adresse e-mail jetable pour garder sa vraie boîte à l'abri du spam | 🇬🇧 | Bientôt |
 | <img src="https://jeremstyke.github.io/apps/dailyblocks/icon-96.png" width="44" alt=""> | **Daily Blocks** | Puzzle de blocs avec un défi du jour à partager | 🇬🇧 🇫🇷 | Bientôt |
 
+## ✈️ Applis Telegram
+
+| | Appli | Ce qu'elle fait | Langues | |
+|:-:|---|---|:-:|:-:|
+| 🪙 | **Meme Coin Tycoon** | Jeu de trading de memecoins avec de l'argent virtuel : créer son coin, acheter, vendre, miner | 🇬🇧 🇫🇷 🇮🇩 | [Jouer](https://t.me/Memecointycoonbot/myapp) |
+| ✉️ | **Jetbox Mail** | Adresse e-mail jetable directement dans Telegram | 🇬🇧 🇫🇷 | [Ouvrir](https://t.me/JetboxMailBot) |
+
+## 🧩 Extensions de navigateur
+
+| | Extension | Ce qu'elle fait | Langues | |
+|:-:|---|---|:-:|:-:|
+| 🧹 | **CleanTab - Browser Cleaner** | Nettoie le navigateur : cookies, trackers, bannières de cookies | 🇬🇧 | [Chrome Web Store](https://chromewebstore.google.com/detail/eghdcennpmcmcdjkdnbggkeikkikdhod) |
+| ✉️ | **Jetbox Mail** | Adresse e-mail jetable en un clic depuis le navigateur | 🇬🇧 | [Chrome Web Store](https://chromewebstore.google.com/detail/adgoombmenkgkbgmiepihfhfepmkplok) |
+
 ## 🌐 Sites
 
 ### Outils
@@ -84,6 +98,20 @@ This is the heart of JDJWeb: lightweight apps, with no mandatory sign-up, that d
 | <img src="https://jeremstyke.github.io/apps/qrcodepanda/icon-96.png" width="44" alt=""> | **QR Code Panda** | Create and scan QR codes that never expire | 🇫🇷 🇬🇧 | [App Store](https://apps.apple.com/app/id6850423748) |
 | <img src="https://jeremstyke.github.io/apps/jetboxmail/icon-96.png" width="44" alt=""> | **Jetbox Mail** | Disposable email address to keep your real inbox safe from spam | 🇬🇧 | Coming soon |
 | <img src="https://jeremstyke.github.io/apps/dailyblocks/icon-96.png" width="44" alt=""> | **Daily Blocks** | Block puzzle with a daily challenge to share | 🇬🇧 🇫🇷 | Coming soon |
+
+## ✈️ Telegram apps
+
+| | App | What it does | Languages | |
+|:-:|---|---|:-:|:-:|
+| 🪙 | **Meme Coin Tycoon** | Memecoin trading game with virtual money: create your coin, buy, sell, mine | 🇬🇧 🇫🇷 🇮🇩 | [Play](https://t.me/Memecointycoonbot/myapp) |
+| ✉️ | **Jetbox Mail** | Disposable email address right inside Telegram | 🇬🇧 🇫🇷 | [Open](https://t.me/JetboxMailBot) |
+
+## 🧩 Browser extensions
+
+| | Extension | What it does | Languages | |
+|:-:|---|---|:-:|:-:|
+| 🧹 | **CleanTab - Browser Cleaner** | Cleans up your browser: cookies, trackers, cookie banners | 🇬🇧 | [Chrome Web Store](https://chromewebstore.google.com/detail/eghdcennpmcmcdjkdnbggkeikkikdhod) |
+| ✉️ | **Jetbox Mail** | One-click disposable email address from your browser | 🇬🇧 | [Chrome Web Store](https://chromewebstore.google.com/detail/adgoombmenkgkbgmiepihfhfepmkplok) |
 
 ## 🌐 Websites
 
