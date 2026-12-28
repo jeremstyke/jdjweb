@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 
 Sitemap: https://jdjweb.app/hoplien/sitemap.xml
+Sitemap: https://jdjweb.app/jetboxmail/sitemap.xml
 Sitemap: https://jdjweb.app/lesoiseauxdujardin/sitemap.xml
 Sitemap: https://jdjweb.app/malistebebe/sitemap.xml
 Sitemap: https://jdjweb.app/malistemariage/sitemap.xml
