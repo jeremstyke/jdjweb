@@ -1,13 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /stats/
 
-Sitemap: https://jdjweb.app/hoplien/sitemap.xml
-Sitemap: https://jdjweb.app/jetboxmail/sitemap.xml
-Sitemap: https://jdjweb.app/lesoiseauxdujardin/sitemap.xml
-Sitemap: https://jdjweb.app/malistebebe/sitemap.xml
-Sitemap: https://jdjweb.app/malistemariage/sitemap.xml
-Sitemap: https://jdjweb.app/notecork/sitemap.xml
-Sitemap: https://jdjweb.app/pdfdemarches/sitemap.xml
-Sitemap: https://jdjweb.app/qrcodepanda/sitemap.xml
-Sitemap: https://jdjweb.app/surfswap/sitemap.xml
-Sitemap: https://jdjweb.app/vieillirchezsoi/sitemap.xml
+Sitemap: https://jdjweb.app/sitemap.xml
