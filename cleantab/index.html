@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>window.dataLayer=[];function gtag(){}</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CleanTab - Free Browser Cleaner for Chrome & Edge | Clear Cache, Cookies & History</title>
+<meta name="description" content="CleanTab is a free, private and lightweight browser extension for Chrome and Microsoft Edge to clean your cache, cookies and history in one click or automatically. No tracking, 22 languages." />
+<meta name="keywords" content="browser cleaner, chrome extension, edge extension, clear cache, clear cookies, clear history, clean browser, auto clean, privacy, ccleaner alternative" />
+<meta name="author" content="Jeremstyke" />
+<link rel="canonical" href="https://jdjweb.app/cleantab/" />
+
+<!-- Favicon (shown in browser tabs and Google search results) -->
+<link rel="icon" type="image/png" sizes="128x128" href="https://jdjweb.app/cleantab/icon128.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="https://jdjweb.app/cleantab/icon48.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="https://jdjweb.app/cleantab/icon16.png" />
+<link rel="apple-touch-icon" href="https://jdjweb.app/cleantab/icon128.png" />
+<link rel="shortcut icon" href="https://jdjweb.app/cleantab/icon128.png" />
+
+
+<!-- Open Graph (Facebook, LinkedIn, etc.) -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="CleanTab - Free Browser Cleaner for Chrome & Edge" />
+<meta property="og:description" content="Clean your browser cache, cookies and history in one click or automatically. Free, private, no tracking. Available in 22 languages." />
+<meta property="og:url" content="https://jdjweb.app/cleantab/" />
+<meta property="og:image" content="https://jdjweb.app/cleantab/logo.png" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="CleanTab - Free Browser Cleaner for Chrome & Edge" />
+<meta name="twitter:description" content="Clean your browser in one click or automatically. Free, private, no tracking." />
+<meta name="twitter:image" content="https://jdjweb.app/cleantab/logo.png" />
+
+<!-- Structured data for Google -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CleanTab - Browser Cleaner",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome, Microsoft Edge",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "A free, private and lightweight Chrome extension to clean your browser cache, cookies and history in one click or automatically.",
+  "url": "https://jdjweb.app/cleantab/",
+  "author": { "@type": "Person", "name": "Jeremstyke" }
+}
+</script>
+<style>
+  :root {
+    --navy:#0b1f3a; --ink:#1a2b45; --blue:#2563eb; --blue-dark:#1a4fd6;
+    --sky:#eaf1ff; --muted:#66788f; --line:#e7edf6; --bg:#f6f8fc; --card:#ffffff;
+    --sans:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+    --serif:'Fraunces',Georgia,serif;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; font-family:var(--sans); color:var(--ink); background:var(--bg);
+    line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  a { color:inherit; }
+
+  /* Top bar */
+  .nav { position:sticky; top:0; z-index:40; background:rgba(246,248,252,0.85);
+    backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--line); }
+  .nav-in { max-width:1080px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .brand { font-family:var(--serif); font-weight:700; font-size:22px; color:var(--navy); letter-spacing:-0.5px; text-decoration:none; }
+  .brand .tab { color:var(--blue); }
+  .nav-right { display:flex; align-items:center; gap:10px; }
+  .lang-wrap select {
+    font-family:inherit; font-size:13px; color:var(--ink); background:#fff;
+    border:1px solid var(--line); border-radius:9px; padding:7px 10px; cursor:pointer; max-width:150px;
+  }
+  .nav-cta { display:none; }
+  @media (min-width:720px){ .nav-cta { display:inline-flex; background:var(--blue); color:#fff; text-decoration:none;
+    font-weight:600; font-size:13.5px; padding:9px 16px; border-radius:100px; align-items:center; gap:6px; transition:background .18s; }
+    .nav-cta:hover { background:var(--blue-dark); } }
+
+  /* Hero */
+  .hero { max-width:1080px; margin:0 auto; padding:64px 24px 30px; text-align:center; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:0 0 22px; }
+  .chip { font-size:12.5px; font-weight:600; color:#3f5470; background:#fff; border:1px solid var(--line);
+    padding:7px 13px; border-radius:100px; }
+  h1.hero-title { font-family:var(--serif); font-size:60px; line-height:1.02; letter-spacing:-2px;
+    font-weight:700; color:var(--navy); margin:0 0 16px; }
+  h1.hero-title .tab { color:var(--blue); }
+  .tagline { font-size:21px; color:#42566f; max-width:560px; margin:0 auto 34px; line-height:1.5; }
+
+  /* Install buttons - horizontal row on desktop */
+  .installs { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; max-width:760px; margin:0 auto; }
+  .btn-install, .btn-edge, .btn-opera {
+    display:flex; align-items:center; justify-content:center; gap:11px; text-decoration:none; color:#fff;
+    padding:16px 22px; border-radius:15px; font-size:16px; font-weight:700; flex:1 1 230px; min-width:220px;
+    transition:transform .18s, box-shadow .18s;
+  }
+  .btn-install { background:linear-gradient(135deg,#2f6bff,#1a4fd6); box-shadow:0 12px 30px rgba(37,99,235,0.34); }
+  .btn-edge { background:linear-gradient(135deg,#1b9de2,#0c67b8); box-shadow:0 12px 30px rgba(12,133,208,0.30); }
+  .btn-opera { background:linear-gradient(135deg,#ff1b2d,#ff5c39); box-shadow:0 12px 30px rgba(255,27,45,0.28); }
+  .btn-install:hover, .btn-edge:hover, .btn-opera:hover { transform:translateY(-3px); }
+  .btn-install .sub, .btn-edge .sub, .btn-opera .sub { display:block; font-size:11.5px; font-weight:600; opacity:0.85; margin-top:2px; }
+
+  .hints { max-width:760px; margin:14px auto 0; display:flex; flex-direction:column; gap:5px; }
+  .hint { font-size:12px; color:var(--muted); line-height:1.5; }
+
+  .kofi-wrap { text-align:center; margin:26px 0 0; }
+  .btn-kofi { display:inline-flex; align-items:center; gap:7px; text-decoration:none; color:#5a6b82;
+    background:#eef1f6; border:1px solid var(--line); font-size:13px; font-weight:600; padding:9px 18px; border-radius:10px; transition:background .18s, transform .18s; }
+  .btn-kofi:hover { background:#e6eaf1; transform:translateY(-2px); }
+
+  /* Features section */
+  .features-section { max-width:1080px; margin:0 auto; padding:40px 24px 20px; }
+  .section-label { text-align:center; font-family:var(--serif); font-size:28px; color:var(--navy); font-weight:700;
+    letter-spacing:-0.6px; margin:0 0 30px; }
+  .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .feature { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 20px;
+    display:flex; flex-direction:column; gap:11px; transition:transform .16s, box-shadow .16s, border-color .16s; }
+  .feature:hover { transform:translateY(-3px); box-shadow:0 14px 32px rgba(11,31,58,0.07); border-color:#d6e2f6; }
+  .feature .ico { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+  .feature .ico.i1{ background:#e5f6ec; } .feature .ico.i2{ background:#e4eefe; } .feature .ico.i3{ background:#efe9fd; }
+  .feature .ico.i4{ background:#fef5da; } .feature .ico.i5{ background:#fde7f0; } .feature .ico.i6{ background:#e2f5fb; }
+  .feature .ftxt { font-size:14.5px; font-weight:600; color:#2c3e57; line-height:1.4; }
+
+  /* Secondary links row */
+  .links-section { max-width:1080px; margin:0 auto; padding:22px 24px 10px; }
+  .secondary-grid { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .btn-secondary { display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:#33475f;
+    background:#fff; border:1px solid var(--line); border-radius:11px; padding:11px 18px; font-size:14px; font-weight:600;
+    transition:transform .15s, box-shadow .15s, border-color .15s; }
+  .btn-secondary:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(11,31,58,0.06); border-color:#d6e2f6; }
+  .btn-play { background:linear-gradient(135deg,#eef4ff,#e5eeff); border-color:#cfe0fb; color:#1d4fd8; font-weight:700; }
+  .btn-blog { background:linear-gradient(135deg,#fff8ec,#fff2d8); border-color:#f5e2b8; color:#8a6a1a; font-weight:700; }
+
+  /* Footer */
+  .footer { max-width:1080px; margin:30px auto 0; padding:26px 24px 46px; border-top:1px solid var(--line);
+    text-align:center; font-size:13px; color:var(--muted); }
+  #dmPartner { margin-bottom:16px; font-size:11.5px; line-height:1.6; }
+  .footer a { text-decoration:none; }
+  .foot-links { margin-bottom:8px; line-height:1.9; }
+  .foot-links a { color:#9aa8bd; border-bottom:1px dotted #c7cfda; }
+  .foot-links a.hl { color:var(--blue); font-weight:600; border-bottom-color:#9bbcf5; }
+
+  @media (max-width:860px){ .feature-grid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:620px){
+    h1.hero-title { font-size:40px; letter-spacing:-1.2px; }
+    .tagline { font-size:18px; }
+    .hero { padding:40px 16px 24px; }
+    .feature-grid { grid-template-columns:1fr; }
+    .installs { flex-direction:column; }
+    .btn-install, .btn-edge, .btn-opera { flex:1 1 100%; }
+    .features-section, .links-section { padding-left:16px; padding-right:16px; }
+  }
+</style>
+
+
+<link rel="manifest" href="/cleantab/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="/cleantab/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="CleanTab Tools">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+
+<body><!--jdj-top--><div class="jdj-top"><style>.jdj-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#14161B;padding:0 14px;height:30px;font:400 12.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:2147483000}.jdj-top a{color:#fff!important;text-decoration:none!important;display:inline-flex;align-items:center;gap:7px}.jdj-top a:hover span,.jdj-top a:focus-visible span{text-decoration:underline!important}.jdj-top a:focus-visible{outline:2px solid #8FA8FF;outline-offset:2px;border-radius:4px}.jdj-top b{display:grid;place-items:center;width:17px;height:17px;border-radius:5px;background:#2F5BEA;font-size:10px;font-weight:800}.jdj-top strong{font-weight:700;letter-spacing:.01em}.jdj-top .jdj-tous{color:#C9CEDA!important}@media(max-width:380px){.jdj-top .jdj-tous span{display:none}}@media print{.jdj-top{display:none}}</style><a href="https://jdjweb.app/en/" aria-label="JDJWeb"><b>J</b><strong>JDJWeb</strong></a><a class="jdj-tous" href="https://jdjweb.app/en/"><span>All our apps and sites</span></a></div><!--/jdj-top-->
+
+
+<div class="nav">
+    <div class="nav-in">
+      <a class="brand" href="index.html">Clean<span class="tab">Tab</span></a>
+      <div class="nav-right">
+        
+        <a class="nav-cta" href="https://chromewebstore.google.com/detail/eghdcennpmcmcdjkdnbggkeikkikdhod" target="_blank" rel="noopener">➕ <span id="txtInstall">Clean your browser</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="chips">
+      <span class="chip" id="chip1">🔒 Private</span>
+      <span class="chip" id="chip2">⚡ Lightweight</span>
+      <span class="chip" id="chip3">🆓 Free</span>
+      <span class="chip" id="chip4">🌍 22 languages</span>
+    </div>
+    <h1 class="hero-title">Clean<span class="tab">Tab</span></h1>
+    <p class="tagline" id="tagline">Your browser, clean. Automatically.</p>
+
+
+
+    <div class="installs">
+      <a class="btn-install" id="btnInstall2" href="https://chromewebstore.google.com/detail/eghdcennpmcmcdjkdnbggkeikkikdhod" target="_blank" rel="noopener">
+        <svg class="chrome-ico" width="26" height="26" viewBox="0 0 24 24" style="vertical-align:middle;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" fill="#fff"/><circle cx="12" cy="12" r="4" fill="#1a73e8"/><path fill="#ea4335" d="M12 8h8.5A11 11 0 0 0 3.2 6.4L7 12a5 5 0 0 1 5-4z"/><path fill="#4285f4" d="M15.5 12a3.5 3.5 0 0 1-3.5 3.5c-.6 0-1.2-.16-1.7-.43L6.5 21.8A11 11 0 0 0 20.5 8h-7.9a3.5 3.5 0 0 1 2.9 4z"/><path fill="#34a853" d="M7 12 3.2 6.4A11 11 0 0 0 6.5 21.8l3.8-6.73A3.5 3.5 0 0 1 7 12z"/><path fill="#fbbc04" d="M12 8.5a3.5 3.5 0 0 1 0 7 3.5 3.5 0 0 1 0-7z" opacity="0"/></svg>
+        <span><span id="txtInstall2">Clean your browser</span><span class="sub" id="txtInstallSub">Chrome Web Store</span></span>
+      </a>
+      <a class="btn-edge" id="btnEdge" href="https://microsoftedge.microsoft.com/addons/detail/maoagfgbdhopoelahkgncponaomjjfki" target="_blank" rel="noopener">
+        <svg class="edge-ico" width="26" height="26" viewBox="0 0 48 48" style="vertical-align:middle;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="edgeA" x1="8" y1="34" x2="40" y2="34" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0c59a4"/><stop offset="1" stop-color="#114a8b"/>
+          </linearGradient>
+          <linearGradient id="edgeB" x1="30" y1="20" x2="10" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#1b9de2"/><stop offset="0.6" stop-color="#1595df"/><stop offset="1" stop-color="#0680d7"/>
+          </linearGradient>
+          <linearGradient id="edgeC" x1="12" y1="6" x2="40" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#35c1f1"/><stop offset="0.5" stop-color="#34c1ed"/><stop offset="1" stop-color="#5eeb69"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#edgeA)" d="M40.7 32c-.5 2.6-1.8 5.4-3.9 7.6-3 3.2-7 4.4-10.2 4.4-8 0-13.9-5.6-13.9-13 0-3.4 2-6 4-6.9-1 3.5.2 6.7 2.3 8.7 3.6 3.5 10.5 3.9 15.9 1.9 2.4-.9 4.6-1.9 5.7-2.7z"/>
+        <path fill="url(#edgeB)" d="M20 43.3c-2.5-.5-4.7-1.6-6.5-3-6-4.8-5.6-13.4.7-17.4 1.7-1 3.3-1.2 4.5-1.2 1.3 0 2.7.4 3.7 1-2.4.1-4.6 1.5-5.7 3.6-1.6 3-.9 6.6 1.4 8.8 3 2.9 7.5 4.6 12.4 4.6-2.9 1-6.6 1.3-10 1z"/>
+        <path fill="url(#edgeC)" d="M24 4c5.5 0 10.5 2.2 14 5.9 2.6 2.7 4 6.2 4 9.6 0 3.4-2.2 5.7-5.4 5.7-2.6 0-5-1.5-5-4.4 0-.9.3-1.7.3-2.6 0-3.5-3-6.8-8.2-6.8-5.6 0-10.3 3.7-12.6 8.3C9.7 12 16.2 4 24 4z"/>
+      </svg>
+        <span><span id="txtEdgeInstall">Add to Edge - it's free</span><span class="sub" id="txtEdgeSub">Edge Add-ons</span></span>
+      </a>
+      <a class="btn-opera" id="btnOpera" href="https://chromewebstore.google.com/detail/eghdcennpmcmcdjkdnbggkeikkikdhod" target="_blank" rel="noopener">
+        <svg class="opera-ico" width="26" height="26" viewBox="0 0 48 48" style="vertical-align:middle;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="24" cy="24" rx="20" ry="22" fill="#fff"/>
+        <ellipse cx="24" cy="24" rx="11" ry="16" fill="#ff1b2d"/>
+      </svg>
+        <span><span id="txtOperaInstall">Add to Opera - it's free</span><span class="sub" id="txtOperaSub">Chrome Web Store</span></span>
+      </a>
+    </div>
+    <div class="hints">
+      <div class="hint">ℹ️ <span id="txtOperaHint">Opera works, but some features may not all function. Install from the Chrome Web Store.</span></div>
+    </div>
+
+    <div class="kofi-wrap">
+      <a class="btn-kofi" id="btnKofi" href="https://ko-fi.com/cleantab" target="_blank" rel="noopener">☕ <span id="txtKofi">Buy me a coffee</span></a>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <h2 class="section-label" id="featHeading">Everything CleanTab does</h2>
+    <div class="feature-grid">
+      <div class="feature"><div class="ico i1">🧹</div><div class="ftxt" id="feat1">One-click cleaning of cache, cookies & history</div></div>
+      <div class="feature"><div class="ico i2">⏰</div><div class="ftxt" id="feat2">Automatic scheduled cleaning</div></div>
+      <div class="feature"><div class="ico i3">🛡️</div><div class="ftxt" id="feat3">Protect your favorite sites (whitelist)</div></div>
+      <div class="feature"><div class="ico i4">📊</div><div class="ftxt" id="feat4">Statistics, badges & 7-day activity chart</div></div>
+      <div class="feature"><div class="ico i5">🎮</div><div class="ftxt" id="feat5">Exclusive Tab Rush mini-game</div></div>
+      <div class="feature"><div class="ico i6">🔒</div><div class="ftxt" id="feat6">100% private - no data leaves your browser</div></div>
+    </div>
+  </section>
+
+  <section class="tools-section" style="max-width:960px; margin:0 auto; padding:0 20px;">
+    <h2 class="section-label" id="toolsHeading">Free privacy tools</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:8px;">
+      <a href="my-ip.html" style="display:block; padding:18px 16px; border:1px solid #e3e9f2; border-radius:12px; text-decoration:none; background:#fff; text-align:center;">
+        <div style="font-size:26px; margin-bottom:8px;">🌐</div>
+        <div style="font-size:15px; font-weight:700; color:#1a2540;" id="tool1t">What is my IP?</div>
+        <div style="font-size:12.5px; color:#8595ab; margin-top:4px;" id="tool1s">See your public IP address</div>
+      </a>
+      <a href="password-generator.html" style="display:block; padding:18px 16px; border:1px solid #e3e9f2; border-radius:12px; text-decoration:none; background:#fff; text-align:center;">
+        <div style="font-size:26px; margin-bottom:8px;">🔑</div>
+        <div style="font-size:15px; font-weight:700; color:#1a2540;" id="tool2t">Password generator</div>
+        <div style="font-size:12.5px; color:#8595ab; margin-top:4px;" id="tool2s">Create strong random passwords</div>
+      </a>
+      <a href="am-i-secure.html" style="display:block; padding:18px 16px; border:1px solid #e3e9f2; border-radius:12px; text-decoration:none; background:#fff; text-align:center;">
+        <div style="font-size:26px; margin-bottom:8px;">🛡️</div>
+        <div style="font-size:15px; font-weight:700; color:#1a2540;" id="tool3t">Am I secure?</div>
+        <div style="font-size:12.5px; color:#8595ab; margin-top:4px;" id="tool3s">Quick privacy check-up</div>
+      </a>
+      <a href="webrtc-leak-test.html" style="display:block; padding:18px 16px; border:1px solid #e3e9f2; border-radius:12px; text-decoration:none; background:#fff; text-align:center;">
+        <div style="font-size:26px; margin-bottom:8px;">📡</div>
+        <div style="font-size:15px; font-weight:700; color:#1a2540;" id="tool4t">WebRTC leak test</div>
+        <div style="font-size:12.5px; color:#8595ab; margin-top:4px;" id="tool4s">Check if your VPN leaks your IP</div>
+      </a>
+    </div>
+    <div style="text-align:center; margin-top:14px;">
+      <a href="tools.html" style="font-size:13px; color:#2563eb; font-weight:600; text-decoration:none;" id="toolsAll">See all tools →</a>
+    </div>
+  </section>
+
+  <section class="links-section">
+    <div class="secondary-grid">
+      <a class="btn-secondary btn-play" id="btnPlay" href="play.html">🎮 <span id="txtPlay">Play Tab Rush</span></a>
+      <a class="btn-secondary btn-blog" id="btnBlog" href="blog.html">📰 <span>Blog</span></a>
+      <a class="btn-secondary" id="btnGuide" href="guide.html">📖 <span id="txtGuide">Guide</span></a>
+      <a class="btn-secondary" id="btnHowto" href="how-to-use.html">🚀 <span id="txtHowto">How to use</span></a>
+      <a class="btn-secondary" id="btnPrivacy" href="privacy.html">🔒 <span id="txtPrivacy">Privacy</span></a>
+      <a class="btn-secondary" id="btnSupport" href="support.html">🛟 <span id="txtSupport">Support</span></a>
+      <a class="btn-secondary" id="btnPrivacyTools" href="recommendations.html">🛡️ <span id="txtPrivacyTools">Recommendations</span></a>
+    </div>
+  </section>
+
+    
+
+
+<div style="max-width:600px; margin:10px auto 40px; padding:0 24px; text-align:center;">
+  <div style="border-top:1px solid #e3e9f2; margin-bottom:26px;"></div>
+  <div class="gcse-label" style="font-size:13px; color:#8595ab; margin-bottom:14px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Search the site</div>
+  <script async src="https://cse.google.com/cse.js?cx=b7a483e57ebad4aee"></script>
+  <div class="gcse-search"></div>
+</div>
+<script>
+(function(){
+  function setLabel(){
+    var els=document.querySelectorAll('.gcse-label'); if(!els.length) return;
+    var fr=(document.documentElement.lang||'en').indexOf('fr')===0;
+    els.forEach(function(el){ el.textContent = fr ? 'Rechercher sur le site' : 'Search the site'; });
+  }
+  setLabel();
+  new MutationObserver(setLabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+
+<div class="jdj-badge"><style>.jdj-badge{position:relative;display:flex;justify-content:center;padding:22px 16px 18px;font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}.jdj-badge *{box-sizing:border-box}.jdj-pill{display:inline-flex;align-items:center;gap:8px;background:#14161B;color:#fff!important;text-decoration:none!important;font:700 13px/1 system-ui,-apple-system,sans-serif;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,22,27,.18)}.jdj-pill b{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#2F5BEA;font-size:11px;color:#fff}.jdj-pop{position:absolute;left:50%;bottom:calc(100% - 14px);transform:translate(-50%,6px);width:min(600px,94vw);max-height:70vh;overflow:auto;background:#fff;color:#14161B;border:1px solid #E4E7EE;border-radius:18px;box-shadow:0 18px 50px rgba(20,22,27,.22);padding:16px 16px 12px;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s;z-index:2147483000;text-align:left}.jdj-badge:hover .jdj-pop,.jdj-badge:focus-within .jdj-pop{opacity:1;visibility:visible;transform:translate(-50%,0)}.jdj-pop h3{margin:0 0 8px;font:700 12.5px/1.2 system-ui,-apple-system,sans-serif;color:#5B6170;letter-spacing:0}.jdj-g{display:grid;gap:4px;margin:0 0 12px;padding:0;list-style:none}.jdj-ga{grid-template-columns:repeat(5,1fr)}.jdj-gs{grid-template-columns:repeat(3,1fr)}.jdj-g a{display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;color:#14161B!important;text-decoration:none!important;font:600 13px/1.2 system-ui,-apple-system,sans-serif}.jdj-g a:hover,.jdj-g a:focus{background:#F1F3F8}.jdj-ga a{flex-direction:column;text-align:center;font-size:12px}.jdj-g img{width:28px;height:28px;border-radius:8px;flex:none;margin:0;border:0}.jdj-ga img{width:44px;height:44px;border-radius:11px}.jdj-all{display:block;text-align:center;font:700 13px/1 system-ui,-apple-system,sans-serif;color:#2F5BEA!important;text-decoration:none!important;padding:6px}@media (max-width:520px){.jdj-ga{grid-template-columns:repeat(3,1fr)}.jdj-gs{grid-template-columns:repeat(2,1fr)}}@media (prefers-reduced-motion:reduce){.jdj-pop{transition:none}}</style><a class="jdj-pill" href="https://jdjweb.app/en/" title="JDJWeb: all our apps and websites"><b>J</b>JDJ<span style="color:#8FA8FF;margin-left:-6px">Web</span></a><div class="jdj-pop"><h3>iPhone and iPad apps</h3><ul class="jdj-g jdj-ga"><li><a href="https://jeremstyke.github.io/apps/en/cvlibre/"><img src="https://jeremstyke.github.io/apps/cvlibre/icon-96.png" alt="" loading="lazy" width="44" height="44">CVLibre</a></li><li><a href="https://jeremstyke.github.io/apps/en/quioffreaqui/"><img src="https://jeremstyke.github.io/apps/quioffreaqui/icon-96.png" alt="" loading="lazy" width="44" height="44">Qui offre à qui</a></li><li><a href="https://jeremstyke.github.io/apps/en/qrcodepanda/"><img src="https://jeremstyke.github.io/apps/qrcodepanda/icon-96.png" alt="" loading="lazy" width="44" height="44">QR Code Panda</a></li><li><a href="https://jeremstyke.github.io/apps/en/jetboxmail/"><img src="https://jeremstyke.github.io/apps/jetboxmail/icon-96.png" alt="" loading="lazy" width="44" height="44">Jetbox Mail</a></li><li><a href="https://jeremstyke.github.io/apps/en/dailyblocks/"><img src="https://jeremstyke.github.io/apps/dailyblocks/icon-96.png" alt="" loading="lazy" width="44" height="44">Daily Blocks</a></li></ul><h3>Websites</h3><ul class="jdj-g jdj-gs"><li><a href="https://cvlibre.com/"><img src="https://jeremstyke.github.io/jdjweb/logos/cvlibre.png" alt="" loading="lazy" width="28" height="28">CVLibre</a></li><li><a href="https://qui-offre-a-qui.fr/"><img src="https://jeremstyke.github.io/jdjweb/logos/qoaq.png" alt="" loading="lazy" width="28" height="28">Qui offre à qui</a></li><li><a href="https://jdjweb.app/pdfdemarches/"><img src="https://jeremstyke.github.io/jdjweb/logos/demarches.png" alt="" loading="lazy" width="28" height="28">PDF Démarches</a></li><li><a href="https://jdjweb.app/qrcodepanda/"><img src="https://jeremstyke.github.io/jdjweb/logos/qr.png" alt="" loading="lazy" width="28" height="28">QR Code Panda</a></li><li><a href="https://jdjweb.app/notecork/"><img src="https://jeremstyke.github.io/jdjweb/logos/notecork.png" alt="" loading="lazy" width="28" height="28">NoteCork</a></li><li><a href="https://jdjweb.app/jetboxmail/"><img src="https://jeremstyke.github.io/jdjweb/logos/jetbox.png" alt="" loading="lazy" width="28" height="28">Jetbox Mail</a></li><li><a href="https://jdjweb.app/hoplien/"><img src="https://jeremstyke.github.io/jdjweb/logos/hoplien.png" alt="" loading="lazy" width="28" height="28">Hoplien</a></li><li><a href="https://jdjweb.app/surfswap/"><img src="https://jeremstyke.github.io/jdjweb/logos/surfswap.png" alt="" loading="lazy" width="28" height="28">SurfSwap</a></li><li><a href="https://jdjweb.app/cleantab/"><img src="https://jeremstyke.github.io/jdjweb/logos/cleantab.png" alt="" loading="lazy" width="28" height="28">CleanTab</a></li><li><a href="https://jdjweb.app/lesoiseauxdujardin/"><img src="https://jeremstyke.github.io/jdjweb/logos/oiseaux.png" alt="" loading="lazy" width="28" height="28">Les oiseaux du jardin</a></li><li><a href="https://jdjweb.app/malistebebe/"><img src="https://jeremstyke.github.io/jdjweb/logos/bebe.png" alt="" loading="lazy" width="28" height="28">Ma liste bébé</a></li><li><a href="https://jdjweb.app/malistemariage/"><img src="https://jeremstyke.github.io/jdjweb/logos/mariage.png" alt="" loading="lazy" width="28" height="28">Ma liste mariage</a></li><li><a href="https://jdjweb.app/vieillirchezsoi/"><img src="https://jeremstyke.github.io/jdjweb/logos/vieillir.png" alt="" loading="lazy" width="28" height="28">Vieillir chez soi</a></li></ul><a class="jdj-all" href="https://jdjweb.app/en/">See everything on JDJWeb</a></div><!--/jdj-badge--></div><footer class="footer">
+    <div id="dmPartner" style="max-width:640px; margin:26px auto 10px; padding:14px 18px; text-align:center; font-size:12px; line-height:1.6; color:#5a6b82; background:#f7fafc; border:1px solid #e3e9f2; border-radius:12px;">
+      <div style="font-weight:700; color:#6a7a90; margin-bottom:5px;" id="pTitle">🤝 Official partners</div>
+      <div style="margin-bottom:3px;"><a href="https://go.nordvpn.net/aff_c?offer_id=1002&amp;aff_id=155375" target="_blank" rel="noopener" style="color:#00a86b; text-decoration:none; font-weight:700;">NordVPN</a> - <span id="pIpv">VPN that encrypts your connection and hides your IP address</span></div>
+      <div><a href="https://www.de33watrk.com/WCKMXS/KMKS9/" target="_blank" rel="noopener" style="color:#e8534e; text-decoration:none; font-weight:700;">DeleteMe</a> - <span id="pDm">removes your personal data from data brokers and people-search sites</span></div>
+      <div style="margin-top:5px; opacity:0.75; font-size:10px;" id="pAff">Affiliate links</div>
+    </div>
+    <div class="foot-links">
+      <a href="blog.html" class="hl">Blog</a> · <a href="compare.html" id="lnkCompare">CleanTab vs CCleaner &amp; alternatives</a> · <a href="whatsnew.html" id="lnkWhatsnew">What's new</a> · <a href="slow-browser.html" id="lnkSlow">Slow browser?</a> · <a href="delete-history.html" id="lnkDelHist">Delete history</a> · <a href="what-is-a-browser-cleaner.html" id="lnkWhatIs">What is a cleaner?</a> ·
+    </div>
+    <div class="foot-links">
+      <a href="clear-cache.html" id="lnkClearCache">Clear cache</a> · <a href="delete-cookies.html" id="lnkDelCookies">Delete cookies</a> · <a href="cache-cookies-history-difference.html" id="lnkCacheVs">Cache vs cookies</a> · <a href="private-browsing.html" id="lnkPrivBrow">Private browsing</a>
+    </div>
+    <div class="foot-links" style="margin-top:8px;">Need a resume? <a href="https://cvlibre.com/us/?utm_source=cleantab" target="_blank" rel="noopener">CVLibre: free resume builder with AI, PDF download, no sign-up</a></div>
+    <div style="margin-top:10px;"><a href="https://www.linkedin.com/company/cleantab-browser-cleaner/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://twitter.com/getcleantab" target="_blank" rel="noopener">Twitter</a></div>
+    © 2026 Jeremstyke
+  </footer>
+
+<script>
+  var T = {
+    en:{pTitle:"🤝 Official partners",pDm:"removes your personal data from data brokers and people-search sites",pIpv:"VPN that encrypts your connection and hides your IP address",pAff:"Affiliate links",edge:"Add to Edge - it's free",edgeHint:"Edge uses Chrome extensions - install from the Chrome Web Store and click \"Allow\" if prompted.",opera:"Add to Opera - it's free",operaHint:"Opera works, but some features may not all function. Install from the Chrome Web Store.",tagline:"Your browser, clean. Automatically.",install:"Clean your browser",sub:"Chrome Web Store",kofi:"Buy me a coffee",privacy:"Privacy",support:"Support",c:["🔒 Private","⚡ Lightweight","🆓 Free","🌍 22 languages"],f:["One-click cleaning of cache, cookies & history","Automatic scheduled cleaning","Protect your favorite sites (whitelist)","Statistics, badges & 7-day activity chart","Exclusive Tab Rush mini-game","100% private - no data leaves your browser"]},
+    fr:{pTitle:"🤝 Partenaires officiels",pDm:"supprime vos données personnelles des sites de courtage et annuaires en ligne",pIpv:"VPN qui chiffre votre connexion et masque votre adresse IP",pAff:"Liens affiliés",edge:"Ajouter à Edge - gratuit",edgeHint:"Edge utilise les extensions Chrome - installez depuis le Chrome Web Store et cliquez sur « Autoriser » si demandé.",opera:"Ajouter à Opera - gratuit",operaHint:"Opera est utilisable, mais certaines fonctionnalités peuvent ne pas toutes marcher. Installez depuis le Chrome Web Store.",tagline:"Votre navigateur, propre. Automatiquement.",install:"Nettoyer votre navigateur",sub:"Chrome Web Store",kofi:"Offrez-moi un café",privacy:"Confidentialité",support:"Support",c:["🔒 Privé","⚡ Léger","🆓 Gratuit","🌍 22 langues"],f:["Nettoyage en 1 clic du cache, cookies & historique","Nettoyage automatique programmé","Protégez vos sites favoris (liste blanche)","Statistiques, badges & graphique d'activité 7 jours","Mini-jeu exclusif Tab Rush","100% privé - aucune donnée ne quitte votre navigateur"]},
+    es:{pTitle:"🤝 Socios oficiales",pDm:"elimina tus datos personales de los brókeres de datos y directorios en línea",pIpv:"VPN que cifra tu conexión y oculta tu dirección IP",pAff:"Enlaces de afiliado",edge:"Añadir a Edge - gratis",edgeHint:"Edge usa extensiones de Chrome - instala desde la Chrome Web Store y pulsa \"Permitir\" si aparece.",opera:"Añadir a Opera - gratis",operaHint:"Opera funciona, pero puede que no todas las funciones estén disponibles. Instala desde la Chrome Web Store.",tagline:"Tu navegador, limpio. Automáticamente.",install:"Limpia tu navegador",sub:"Chrome Web Store",kofi:"Invítame a un café",privacy:"Privacidad",support:"Soporte",c:["🔒 Privado","⚡ Ligero","🆓 Gratis","🌍 22 idiomas"],f:["Limpieza en 1 clic de cache, cookies e historial","Limpieza automática programada","Protege tus sitios favoritos (lista blanca)","Estadísticas, insignias y gráfico de actividad de 7 días","Minijuego exclusivo Tab Rush","100% privado - ningún dato sale de tu navegador"]},
+    de:{pTitle:"🤝 Offizielle Partner",pDm:"entfernt deine persönlichen Daten von Datenhändlern und Personensuchseiten",pIpv:"VPN, das deine Verbindung verschlüsselt und deine IP-Adresse verbirgt",pAff:"Affiliate-Links",edge:"Zu Edge hinzufügen - gratis",edgeHint:"Edge nutzt Chrome-Erweiterungen - im Chrome Web Store installieren und ggf. auf „Zulassen\" klicken.",opera:"Zu Opera hinzufügen - gratis",operaHint:"Opera funktioniert, aber nicht alle Funktionen sind unbedingt verfügbar. Installiere aus dem Chrome Web Store.",tagline:"Dein Browser, sauber. Automatisch.",install:"Browser bereinigen",sub:"Chrome Web Store",kofi:"Spendier mir einen Kaffee",privacy:"Datenschutz",support:"Support",c:["🔒 Privat","⚡ Leicht","🆓 Gratis","🌍 22 Sprachen"],f:["Reinigung von Cache, Cookies & Verlauf mit 1 Klick","Automatische geplante Reinigung","Schütze deine Lieblingsseiten (Whitelist)","Statistiken, Abzeichen & 7-Tage-Aktivitätsdiagramm","Exklusives Tab-Rush-Minispiel","100% privat - keine Daten verlassen deinen Browser"]},
+    it:{pTitle:"🤝 Partner ufficiali",pDm:"rimuove i tuoi dati personali dai data broker e dagli elenchi online",pIpv:"VPN che cifra la tua connessione e nasconde il tuo indirizzo IP",pAff:"Link di affiliazione",edge:"Aggiungi a Edge - gratis",edgeHint:"Edge usa le estensioni Chrome - installa dal Chrome Web Store e clicca \"Consenti\" se richiesto.",opera:"Aggiungi a Opera - gratis",operaHint:"Opera è utilizzabile, ma alcune funzioni potrebbero non essere tutte disponibili. Installa dal Chrome Web Store.",tagline:"Il tuo browser, pulito. Automaticamente.",install:"Pulisci il browser",sub:"Chrome Web Store",kofi:"Offrimi un caffè",privacy:"Privacy",support:"Supporto",c:["🔒 Privato","⚡ Leggero","🆓 Gratis","🌍 22 lingue"],f:["Pulizia in 1 clic di cache, cookie e cronologia","Pulizia automatica programmata","Proteggi i tuoi siti preferiti (lista bianca)","Statistiche, badge e grafico attività 7 giorni","Mini-gioco esclusivo Tab Rush","100% privato - nessun dato lascia il browser"]},
+    pt:{pTitle:"🤝 Parceiros oficiais",pDm:"remove seus dados pessoais de corretores de dados e sites de busca",pIpv:"VPN que criptografa sua conexão e oculta seu endereço IP",pAff:"Links de afiliado",edge:"Adicionar ao Edge - grátis",edgeHint:"O Edge usa extensões Chrome - instale pela Chrome Web Store e clique em \"Permitir\" se solicitado.",opera:"Adicionar ao Opera - grátis",operaHint:"O Opera funciona, mas nem todos os recursos podem funcionar. Instale pela Chrome Web Store.",tagline:"Seu navegador, limpo. Automaticamente.",install:"Limpe seu navegador",sub:"Chrome Web Store",kofi:"Pague-me um café",privacy:"Privacidade",support:"Suporte",c:["🔒 Privado","⚡ Leve","🆓 Grátis","🌍 22 idiomas"],f:["Limpeza em 1 clique de cache, cookies e histórico","Limpeza automática programada","Proteja seus sites favoritos (lista branca)","Estatísticas, selos e gráfico de atividade de 7 dias","Minijogo exclusivo Tab Rush","100% privado - nenhum dado sai do seu navegador"]},
+    nl:{pTitle:"🤝 Officiële partners",pDm:"verwijdert je persoonlijke gegevens bij datahandelaren en zoeksites",pIpv:"VPN die je verbinding versleutelt en je IP-adres verbergt",pAff:"Affiliate links",edge:"Toevoegen aan Edge - gratis",edgeHint:"Edge gebruikt Chrome-extensies - installeer via de Chrome Web Store en klik op \"Toestaan\" indien gevraagd.",opera:"Toevoegen aan Opera - gratis",operaHint:"Opera werkt, maar niet alle functies werken misschien. Installeer via de Chrome Web Store.",tagline:"Je browser, schoon. Automatisch.",install:"Maak je browser schoon",sub:"Chrome Web Store",kofi:"Trakteer me op koffie",privacy:"Privacy",support:"Ondersteuning",c:["🔒 Privé","⚡ Licht","🆓 Gratis","🌍 22 talen"],f:["Cache, cookies & geschiedenis met 1 klik opschonen","Automatische geplande schoonmaak","Bescherm je favoriete sites (witte lijst)","Statistieken, badges & 7-daagse activiteitengrafiek","Exclusieve Tab Rush mini-game","100% privé - geen data verlaat je browser"]},
+    pl:{pTitle:"🤝 Oficjalni partnerzy",pDm:"usuwa Twoje dane osobowe od brokerów danych i z wyszukiwarek osób",pIpv:"VPN, który szyfruje połączenie i ukrywa Twój adres IP",pAff:"Linki afiliacyjne",edge:"Dodaj do Edge - za darmo",edgeHint:"Edge używa rozszerzeń Chrome - zainstaluj ze sklepu Chrome Web Store i kliknij „Zezwól\", jeśli pojawi się monit.",opera:"Dodaj do Opery - za darmo",operaHint:"Opera działa, ale nie wszystkie funkcje mogą być dostępne. Zainstaluj ze sklepu Chrome Web Store.",tagline:"Twoja przeglądarka, czysta. Automatycznie.",install:"Wyczyść przeglądarkę",sub:"Chrome Web Store",kofi:"Postaw mi kawę",privacy:"Prywatność",support:"Wsparcie",c:["🔒 Prywatne","⚡ Lekkie","🆓 Darmowe","🌍 22 języków"],f:["Czyszczenie pamięci, cookie i historii 1 kliknięciem","Automatyczne zaplanowane czyszczenie","Chroń ulubione strony (biała lista)","Statystyki, odznaki i wykres aktywności 7 dni","Ekskluzywna minigra Tab Rush","100% prywatne - żadne dane nie opuszczają przeglądarki"]},
+    tr:{pTitle:"🤝 Resmi ortaklar",pDm:"kişisel verilerinizi veri simsarlarından ve kişi arama sitelerinden kaldırır",pIpv:"bağlantınızı şifreleyen ve IP adresinizi gizleyen VPN",pAff:"Ortaklık bağlantıları",edge:"Edge'e ekle - ücretsiz",edgeHint:"Edge, Chrome uzantılarını kullanır - Chrome Web Store'dan yükleyin ve istenirse \"İzin Ver\"e tıklayın.",opera:"Opera'ya ekle - ücretsiz",operaHint:"Opera kullanılabilir, ancak bazı özellikler tam çalışmayabilir. Chrome Web Store'dan yükleyin.",tagline:"Tarayıcın, temiz. Otomatik olarak.",install:"Tarayıcını temizle",sub:"Chrome Web Store",kofi:"Bana bir kahve ısmarla",privacy:"Gizlilik",support:"Destek",c:["🔒 Gizli","⚡ Hafif","🆓 Ücretsiz","🌍 22 dil"],f:["Önbellek, çerez ve geçmişi tek tıkla temizle","Otomatik zamanlanmış temizleme","Favori sitelerini koru (beyaz liste)","İstatistikler, rozetler ve 7 günlük etkinlik grafiği","Özel Tab Rush mini oyunu","100% gizli - veriler tarayıcından çıkmaz"]},
+    ru:{pTitle:"🤝 Официальные партнёры",pDm:"удаляет ваши личные данные у брокеров данных и в онлайн-справочниках",pIpv:"VPN, который шифрует соединение и скрывает ваш IP-адрес",pAff:"Партнёрские ссылки",edge:"Добавить в Edge - бесплатно",edgeHint:"Edge использует расширения Chrome - установите из Chrome Web Store и нажмите «Разрешить», если появится запрос.",opera:"Добавить в Opera - бесплатно",operaHint:"Opera работает, но некоторые функции могут быть доступны не полностью. Установите из Chrome Web Store.",tagline:"Ваш браузер чист. Автоматически.",install:"Очистить браузер",sub:"Chrome Web Store",kofi:"Купить мне кофе",privacy:"Конфиденциальность",support:"Поддержка",c:["🔒 Приватно","⚡ Легко","🆓 Бесплатно","🌍 22 языков"],f:["Очистка кэша, cookie и истории в 1 клик","Автоматическая очистка по расписанию","Защита избранных сайтов (белый список)","Статистика, значки и график активности за 7 дней","Эксклюзивная мини-игра Tab Rush","100% приватно - данные не покидают браузер"]},
+    zh:{pTitle:"🤝 官方合作伙伴",pDm:"从数据经纪商和人肉搜索网站删除你的个人信息",pIpv:"加密你的连接并隐藏 IP 地址的 VPN",pAff:"联盟链接",edge:"添加到 Edge - 免费",edgeHint:"Edge 使用 Chrome 扩展 - 从 Chrome 应用商店安装，如有提示请点击\"允许\"。",opera:"添加到 Opera - 免费",operaHint:"Opera 可用，但部分功能可能无法全部正常工作。请从 Chrome 应用商店安装。",tagline:"您的浏览器，干净。自动。",install:"清理你的浏览器",sub:"Chrome 应用商店",kofi:"请我喝杯咖啡",privacy:"隐私",support:"支持",c:["🔒 私密","⚡ 轻量","🆓 免费","🌍 22 种语言"],f:["一键清理缓存、Cookie 和历史记录","自动定时清理","保护你喜爱的网站（白名单）","统计、徽章和 7 天活动图表","独家 Tab Rush 小游戏","100% 私密 - 数据不会离开浏览器"]},
+    ja:{pTitle:"🤝 公式パートナー",pDm:"データブローカーや人物検索サイトから個人情報を削除",pIpv:"通信を暗号化しIPアドレスを隠すVPN",pAff:"アフィリエイトリンク",edge:"Edge に追加 - 無料",edgeHint:"Edge は Chrome 拡張機能に対応 - Chrome ウェブストアからインストールし、表示されたら「許可」をクリック。",opera:"Opera に追加 - 無料",operaHint:"Opera は使用できますが、一部の機能はすべて動作しない場合があります。Chrome ウェブストアからインストールしてください。",tagline:"あなたのブラウザを、自動でクリーンに。",install:"ブラウザをクリーンに",sub:"Chrome ウェブストア",kofi:"コーヒーをおごる",privacy:"プライバシー",support:"サポート",c:["🔒 プライベート","⚡ 軽量","🆓 無料","🌍 22言語"],f:["キャッシュ・Cookie・履歴をワンクリックで削除","自動スケジュール清掃","お気に入りサイトを保護（ホワイトリスト）","統計・バッジ・7日間アクティビティグラフ","限定ミニゲーム Tab Rush","100%プライベート - データは外部に出ません"]},
+    ko:{pTitle:"🤝 공식 파트너",pDm:"데이터 브로커와 인물 검색 사이트에서 개인정보를 삭제",pIpv:"연결을 암호화하고 IP 주소를 숨기는 VPN",pAff:"제휴 링크",edge:"Edge에 추가 - 무료",edgeHint:"Edge는 Chrome 확장을 지원합니다 - Chrome 웹 스토어에서 설치하고 안내가 나오면 \"허용\"을 클릭하세요.",opera:"Opera에 추가 - 무료",operaHint:"Opera는 사용할 수 있지만 일부 기능이 모두 작동하지 않을 수 있습니다. Chrome 웹 스토어에서 설치하세요.",tagline:"브라우저를 자동으로 깨끗하게.",install:"브라우저 정리하기",sub:"Chrome 웹 스토어",kofi:"커피 한 잔 사주기",privacy:"개인정보",support:"지원",c:["🔒 비공개","⚡ 가벼움","🆓 무료","🌍 22개 언어"],f:["캐시, 쿠키, 기록을 원클릭으로 정리","자동 예약 청소","즐겨찾는 사이트 보호 (화이트리스트)","통계, 배지 및 7일 활동 차트","독점 Tab Rush 미니게임","100% 비공개 - 데이터가 브라우저를 떠나지 않음"]},
+    hi:{pTitle:"🤝 आधिकारिक साझेदार",pDm:"डेटा ब्रोकर और पीपल-सर्च साइटों से आपका निजी डेटा हटाता है",pIpv:"VPN जो आपके कनेक्शन को एन्क्रिप्ट करता है और IP पता छिपाता है",pAff:"एफ़िलिएट लिंक",edge:"Edge में जोड़ें - मुफ़्त",edgeHint:"Edge, Chrome एक्सटेंशन का उपयोग करता है - Chrome वेब स्टोर से इंस्टॉल करें और पूछे जाने पर \"अनुमति दें\" पर क्लिक करें।",opera:"Opera में जोड़ें - मुफ़्त",operaHint:"Opera चलता है, लेकिन हो सकता है कि सभी सुविधाएँ काम न करें। Chrome वेब स्टोर से इंस्टॉल करें।",tagline:"आपका ब्राउज़र, साफ़। स्वचालित रूप से।",install:"अपना ब्राउज़र साफ़ करें",sub:"Chrome वेब स्टोर",kofi:"मुझे कॉफ़ी पिलाएँ",privacy:"गोपनीयता",support:"सहायता",c:["🔒 निजी","⚡ हल्का","🆓 मुफ़्त","🌍 22 भाषाएँ"],f:["कैश, कुकीज़ और इतिहास एक क्लिक में साफ़","स्वचालित निर्धारित सफ़ाई","अपनी पसंदीदा साइटें सुरक्षित रखें (व्हाइटलिस्ट)","आँकड़े, बैज और 7-दिन गतिविधि चार्ट","विशेष Tab Rush मिनी-गेम","100% निजी - कोई डेटा बाहर नहीं जाता"]},
+    ar:{pTitle:"🤝 الشركاء الرسميون",pDm:"يحذف بياناتك الشخصية من وسطاء البيانات ومواقع البحث عن الأشخاص",pIpv:"شبكة VPN تُشفّر اتصالك وتُخفي عنوان IP الخاص بك",pAff:"روابط تابعة",edge:"أضف إلى Edge - مجانًا",edgeHint:"يستخدم Edge إضافات Chrome - ثبّت من متجر Chrome الإلكتروني وانقر على \"سماح\" إذا طُلب منك.",opera:"أضف إلى Opera - مجانًا",operaHint:"Opera قابل للاستخدام، لكن قد لا تعمل جميع الميزات. ثبّت من متجر Chrome الإلكتروني.",tagline:"متصفحك، نظيف. تلقائيًا.",install:"نظّف متصفحك",sub:"متجر Chrome الإلكتروني",kofi:"اشترِ لي قهوة",privacy:"الخصوصية",support:"الدعم",c:["🔒 خاص","⚡ خفيف","🆓 مجاني","🌍 22 لغة"],f:["تنظيف الذاكرة المؤقتة وملفات الارتباط والسجل بنقرة","تنظيف تلقائي مجدول","احمِ مواقعك المفضلة (القائمة البيضاء)","إحصائيات وشارات ومخطط نشاط 7 أيام","لعبة Tab Rush الحصرية","خاص 100% - لا تغادر البيانات متصفحك"]},
+    id:{pTitle:"🤝 Mitra resmi",pDm:"menghapus data pribadi Anda dari broker data dan situs pencarian orang",pIpv:"VPN yang mengenkripsi koneksi dan menyembunyikan alamat IP Anda",pAff:"Tautan afiliasi",edge:"Tambahkan ke Edge - gratis",edgeHint:"Edge menggunakan ekstensi Chrome - instal dari Chrome Web Store dan klik \"Izinkan\" jika diminta.",opera:"Tambahkan ke Opera - gratis",operaHint:"Opera bisa digunakan, tetapi tidak semua fitur mungkin berfungsi. Instal dari Chrome Web Store.",tagline:"Browser Anda, bersih. Otomatis.",install:"Bersihkan browser Anda",sub:"Chrome Web Store",kofi:"Belikan saya kopi",privacy:"Privasi",support:"Dukungan",c:["🔒 Privat","⚡ Ringan","🆓 Gratis","🌍 22 bahasa"],f:["Bersihkan cache, cookie & riwayat dengan 1 klik","Pembersihan otomatis terjadwal","Lindungi situs favorit Anda (daftar putih)","Statistik, lencana & grafik aktivitas 7 hari","Mini-game Tab Rush eksklusif","100% privat - tidak ada data keluar dari browser"]},
+    vi:{pTitle:"🤝 Đối tác chính thức",pDm:"xóa dữ liệu cá nhân của bạn khỏi các nhà môi giới dữ liệu và trang tìm người",pIpv:"VPN mã hóa kết nối và ẩn địa chỉ IP của bạn",pAff:"Liên kết tiếp thị",edge:"Thêm vào Edge - miễn phí",edgeHint:"Edge dùng tiện ích Chrome - cài từ Chrome Web Store và nhấn \"Cho phép\" nếu được hỏi.",opera:"Thêm vào Opera - miễn phí",operaHint:"Opera dùng được, nhưng một số tính năng có thể không hoạt động đầy đủ. Cài từ Chrome Web Store.",tagline:"Trình duyệt của bạn, sạch sẽ. Tự động.",install:"Dọn sạch trình duyệt",sub:"Chrome Web Store",kofi:"Mời tôi một ly cà phê",privacy:"Quyền riêng tư",support:"Hỗ trợ",c:["🔒 Riêng tư","⚡ Nhẹ","🆓 Miễn phí","🌍 22 ngôn ngữ"],f:["Dọn cache, cookie & lịch sử chỉ với 1 cú nhấp","Dọn dẹp tự động theo lịch","Bảo vệ trang yêu thích (danh sách trắng)","Thống kê, huy hiệu & biểu đồ hoạt động 7 ngày","Mini-game Tab Rush độc quyền","100% riêng tư - không dữ liệu nào rời trình duyệt"]},
+    th:{pTitle:"🤝 พันธมิตรอย่างเป็นทางการ",pDm:"ลบข้อมูลส่วนตัวของคุณออกจากนายหน้าข้อมูลและเว็บค้นหาบุคคล",pIpv:"VPN ที่เข้ารหัสการเชื่อมต่อและซ่อนที่อยู่ IP ของคุณ",pAff:"ลิงก์พันธมิตร",edge:"เพิ่มลงใน Edge - ฟรี",edgeHint:"Edge ใช้ส่วนขยายของ Chrome - ติดตั้งจาก Chrome เว็บสโตร์ แล้วคลิก \"อนุญาต\" หากมีข้อความแจ้ง",opera:"เพิ่มลงใน Opera - ฟรี",operaHint:"Opera ใช้งานได้ แต่บางฟังก์ชันอาจทำงานไม่ครบ ติดตั้งจาก Chrome เว็บสโตร์",tagline:"เบราว์เซอร์ของคุณ สะอาด โดยอัตโนมัติ",install:"ล้างเบราว์เซอร์ของคุณ",sub:"Chrome เว็บสโตร์",kofi:"เลี้ยงกาแฟฉันสักแก้ว",privacy:"ความเป็นส่วนตัว",support:"การสนับสนุน",c:["🔒 ส่วนตัว","⚡ เบา","🆓 ฟรี","🌍 22 ภาษา"],f:["ล้างแคช คุกกี้ และประวัติในคลิกเดียว","ล้างอัตโนมัติตามกำหนด","ปกป้องเว็บโปรดของคุณ (รายการอนุญาต)","สถิติ ตราสัญลักษณ์ และกราฟกิจกรรม 7 วัน","มินิเกม Tab Rush สุดพิเศษ","ส่วนตัว 100% - ไม่มีข้อมูลออกจากเบราว์เซอร์"]},
+    uk:{pTitle:"🤝 Офіційні партнери",pDm:"видаляє ваші особисті дані у брокерів даних і в онлайн-довідниках",pIpv:"VPN, який шифрує з'єднання та приховує вашу IP-адресу",pAff:"Партнерські посилання",edge:"Додати в Edge - безкоштовно",edgeHint:"Edge використовує розширення Chrome - установіть із Chrome Web Store і натисніть «Дозволити», якщо буде запит.",opera:"Додати в Opera - безкоштовно",operaHint:"Opera працює, але не всі функції можуть бути доступні. Установіть із Chrome Web Store.",tagline:"Ваш браузер чистий. Автоматично.",install:"Очистити браузер",sub:"Chrome Web Store",kofi:"Купити мені каву",privacy:"Конфіденційність",support:"Підтримка",c:["🔒 Приватно","⚡ Легко","🆓 Безкоштовно","🌍 22 мов"],f:["Очищення кешу, cookie та історії в 1 клік","Автоматичне заплановане очищення","Захист улюблених сайтів (білий список)","Статистика, значки та графік активності за 7 днів","Ексклюзивна міні-гра Tab Rush","100% приватно - дані не залишають браузер"]},
+    sv:{pTitle:"🤝 Officiella partners",pDm:"tar bort dina personuppgifter från datamäklare och personsöksajter",pIpv:"VPN som krypterar din anslutning och döljer din IP-adress",pAff:"Affiliatelänkar",edge:"Lägg till i Edge - gratis",edgeHint:"Edge använder Chrome-tillägg - installera från Chrome Web Store och klicka \"Tillåt\" om du blir tillfrågad.",opera:"Lägg till i Opera - gratis",operaHint:"Opera fungerar, men alla funktioner kanske inte fungerar. Installera från Chrome Web Store.",tagline:"Din webbläsare, ren. Automatiskt.",install:"Rensa din webbläsare",sub:"Chrome Web Store",kofi:"Bjud mig på en kaffe",privacy:"Integritet",support:"Support",c:["🔒 Privat","⚡ Lätt","🆓 Gratis","🌍 22 språk"],f:["Rensa cache, cookies & historik med 1 klick","Automatisk schemalagd rensning","Skydda dina favoritsajter (vitlista)","Statistik, märken & 7-dagars aktivitetsdiagram","Exklusivt Tab Rush-minispel","100% privat - inga data lämnar din webbläsare"]},
+    el:{pTitle:"🤝 Επίσημοι συνεργάτες",pDm:"αφαιρεί τα προσωπικά σου δεδομένα από data brokers και ιστότοπους αναζήτησης ατόμων",pIpv:"VPN που κρυπτογραφεί τη σύνδεσή σου και κρύβει τη διεύθυνση IP σου",pAff:"Σύνδεσμοι συνεργατών",edge:"Προσθήκη στο Edge - δωρεάν",edgeHint:"Το Edge χρησιμοποιεί επεκτάσεις Chrome - εγκατέστησε από το Chrome Web Store και κάνε κλικ στο \"Να επιτρέπεται\" αν σου ζητηθεί.",opera:"Προσθήκη στο Opera - δωρεάν",operaHint:"Το Opera λειτουργεί, αλλά ίσως να μη λειτουργούν όλες οι λειτουργίες. Εγκατέστησε από το Chrome Web Store.",tagline:"Ο browser σας, καθαρός. Αυτόματα.",install:"Καθαρίστε το πρόγραμμα περιήγησης",sub:"Chrome Web Store",kofi:"Κέρασέ με έναν καφέ",privacy:"Απόρρητο",support:"Υποστήριξη",c:["🔒 Ιδιωτικό","⚡ Ελαφρύ","🆓 Δωρεάν","🌍 22 γλώσσες"],f:["Καθαρισμός cache, cookies & ιστορικού με 1 κλικ","Αυτόματος προγραμματισμένος καθαρισμός","Προστάτεψε τους αγαπημένους ιστότοπους (λευκή λίστα)","Στατιστικά, σήματα & γράφημα δραστηριότητας 7 ημερών","Αποκλειστικό mini-game Tab Rush","100% ιδιωτικό - κανένα δεδομένο δεν φεύγει"]},
+    cs:{pTitle:"🤝 Oficiální partneři",pDm:"odstraní vaše osobní údaje od datových brokerů a z vyhledávačů osob",pIpv:"VPN, která šifruje vaše připojení a skrývá vaši IP adresu",pAff:"Partnerské odkazy",edge:"Přidat do Edge - zdarma",edgeHint:"Edge používá rozšíření Chrome - nainstalujte z Chrome Web Store a klikněte na „Povolit\", pokud budete vyzváni.",opera:"Přidat do Opery - zdarma",operaHint:"Opera funguje, ale nemusí fungovat všechny funkce. Nainstalujte z Chrome Web Store.",tagline:"Váš prohlížeč, čistý. Automaticky.",install:"Vyčistit prohlížeč",sub:"Internetový obchod Chrome",kofi:"Kup mi kávu",privacy:"Soukromí",support:"Podpora",c:["🔒 Soukromé","⚡ Lehké","🆓 Zdarma","🌍 22 jazyků"],f:["Vyčištění mezipaměti, cookies a historie 1 kliknutím","Automatické naplánované čištění","Chraňte své oblíbené weby (bílá listina)","Statistiky, odznaky a graf aktivity 7 dní","Exkluzivní minihra Tab Rush","100% soukromé - žádná data neopouštějí prohlížeč"]},
+    ro:{pTitle:"🤝 Parteneri oficiali",pDm:"îți elimină datele personale de la brokerii de date și site-urile de căutare persoane",pIpv:"VPN care îți criptează conexiunea și îți ascunde adresa IP",pAff:"Linkuri afiliate",edge:"Adaugă în Edge - gratuit",edgeHint:"Edge folosește extensii Chrome - instalează din Chrome Web Store și apasă „Permite\" dacă ți se cere.",opera:"Adaugă în Opera - gratuit",operaHint:"Opera funcționează, dar s-ar putea ca nu toate funcțiile să meargă. Instalează din Chrome Web Store.",tagline:"Browserul tău, curat. Automat.",install:"Curăță-ți browserul",sub:"Magazin web Chrome",kofi:"Fă-mi cinste cu o cafea",privacy:"Confidențialitate",support:"Asistență",c:["🔒 Privat","⚡ Ușor","🆓 Gratuit","🌍 22 limbi"]}
+  };
+  function setLang(l) {
+    var d = T[l] || T.en;
+    document.getElementById('tagline').textContent = d.tagline;
+    document.getElementById('txtInstall').textContent = d.install;
+    var ti2=document.getElementById('txtInstall2'); if(ti2) ti2.textContent = d.install;
+    document.getElementById('txtInstallSub').textContent = d.sub;
+    document.getElementById('txtKofi').textContent = d.kofi;
+    document.getElementById('txtPrivacy').textContent = d.privacy;
+    var guideLabels = {en:'Guide',fr:'Guide',es:'Guía',de:'Ratgeber',it:'Guida',pt:'Guia',nl:'Gids',pl:'Poradnik',tr:'Rehber',ru:'Гид',zh:'指南',ja:'ガイド',ko:'가이드',hi:'गाइड',ar:'دليل',id:'Panduan',vi:'Hướng dẫn',th:'คู่มือ',uk:'Гід',sv:'Guide',el:'Οδηγός',cs:'Průvodce',ro:'Ghid'};
+    var gEl = document.getElementById('txtGuide'); if (gEl) gEl.textContent = guideLabels[l] || 'Guide';
+    var howtoLabels = {en:'How to use',fr:'Mode d\u2019emploi',es:'Cómo usar',de:'Anleitung',it:'Come usare',pt:'Como usar',nl:'Gebruik',pl:'Jak używać',tr:'Nasıl kullanılır',ru:'Как пользоваться',zh:'使用方法',ja:'使い方',ko:'사용법',hi:'कैसे उपयोग करें',ar:'كيفية الاستخدام',id:'Cara pakai',vi:'Cách dùng',th:'วิธีใช้',uk:'Як користуватися',sv:'Så funkar det',el:'Πώς λειτουργεί',cs:'Jak používat',ro:'Cum se folosește'};
+    var hEl = document.getElementById('txtHowto'); if (hEl) hEl.textContent = howtoLabels[l] || 'How to use';
+    var playLabels = {en:'Play Tab Rush',fr:'Jouer à Tab Rush',es:'Jugar a Tab Rush',de:'Tab Rush spielen',it:'Gioca a Tab Rush',pt:'Jogar Tab Rush',nl:'Speel Tab Rush',pl:'Zagraj w Tab Rush',tr:'Tab Rush oyna',ru:'Играть в Tab Rush',zh:'玩 Tab Rush',ja:'Tab Rush で遊ぶ',ko:'Tab Rush 플레이',hi:'Tab Rush खेलें',ar:'العب Tab Rush',id:'Main Tab Rush',vi:'Chơi Tab Rush',th:'เล่น Tab Rush',uk:'Грати в Tab Rush',sv:'Spela Tab Rush',el:'Παίξε Tab Rush',cs:'Hrát Tab Rush',ro:'Joacă Tab Rush'};
+    var pEl = document.getElementById('txtPlay'); if (pEl) pEl.textContent = playLabels[l] || 'Play Tab Rush';
+    var cmpLabels = {en:'CleanTab vs CCleaner & alternatives',fr:'CleanTab face à CCleaner & alternatives',es:'CleanTab vs CCleaner y alternativas',de:'CleanTab vs CCleaner & Alternativen',it:'CleanTab vs CCleaner e alternative',pt:'CleanTab vs CCleaner e alternativas'};
+    var cEl = document.getElementById('lnkCompare'); if (cEl) cEl.textContent = cmpLabels[l] || cmpLabels.en;
+    var wnLabels = {en:"What's new",fr:'Nouveautés',es:'Novedades',de:'Neuigkeiten',it:'Novità',pt:'Novidades',nl:'Nieuw',pl:'Nowości',tr:'Yenilikler',ru:'Что нового',zh:'更新内容',ja:'新着情報',ko:'새로운 기능',hi:'नया क्या है',ar:'ما الجديد',id:'Yang baru',vi:'Có gì mới',th:'มีอะไรใหม่',uk:'Що нового',sv:'Nyheter',el:'Τι νέο',cs:'Novinky',ro:'Noutăți'};
+    var wEl = document.getElementById('lnkWhatsnew'); if (wEl) wEl.textContent = wnLabels[l] || wnLabels.en;
+    var slowLabels = {en:'Slow browser?',fr:'Navigateur lent ?',es:'¿Navegador lento?',de:'Langsamer Browser?',it:'Browser lento?',pt:'Navegador lento?',nl:'Trage browser?',pl:'Wolna przeglądarka?',tr:'Yavaş tarayıcı?',ru:'Медленный браузер?',zh:'浏览器变慢？',ja:'ブラウザが重い？',ko:'브라우저가 느려요?',hi:'ब्राउज़र धीमा?',ar:'متصفح بطيء؟',id:'Browser lambat?',vi:'Trình duyệt chậm?',th:'เบราว์เซอร์ช้า?',uk:'Повільний браузер?',sv:'Långsam webbläsare?',el:'Αργός browser;',cs:'Pomalý prohlížeč?',ro:'Browser lent?'};
+    var sEl = document.getElementById('lnkSlow'); if (sEl) sEl.textContent = slowLabels[l] || slowLabels.en;
+    var delLabels = {en:'Delete history',fr:'Effacer l\'historique',es:'Borrar historial',de:'Verlauf löschen',it:'Elimina cronologia',pt:'Apagar histórico',nl:'Geschiedenis wissen',pl:'Usuń historię',tr:'Geçmişi sil',ru:'Удалить историю',zh:'删除历史记录',ja:'履歴を削除',ko:'기록 삭제',hi:'इतिहास हटाएं',ar:'حذف السجل',id:'Hapus riwayat',vi:'Xóa lịch sử',th:'ลบประวัติ',uk:'Видалити історію',sv:'Radera historik',el:'Διαγραφή ιστορικού',cs:'Smazat historii',ro:'Șterge istoricul'};
+    var dEl = document.getElementById('lnkDelHist'); if (dEl) dEl.textContent = delLabels[l] || delLabels.en;
+    var whatLabels = {en:'What is a cleaner?',fr:'C\'est quoi ?',es:'¿Qué es?',de:'Was ist das?',it:'Cos\'è?',pt:'O que é?',nl:'Wat is dat?',pl:'Co to jest?',tr:'Nedir?',ru:'Что это?',zh:'这是什么？',ja:'とは？',ko:'무엇인가요?',hi:'यह क्या है?',ar:'ما هو؟',id:'Apa itu?',vi:'Là gì?',th:'คืออะไร?',uk:'Що це?',sv:'Vad är det?',el:'Τι είναι;',cs:'Co to je?',ro:'Ce este?'};
+    var wiEl = document.getElementById('lnkWhatIs'); if (wiEl) wiEl.textContent = whatLabels[l] || whatLabels.en;
+    var ccLabels = {en:'Clear cache',fr:'Vider le cache',es:'Borrar caché',de:'Cache leeren',it:'Svuota cache',pt:'Limpar cache',nl:'Cache wissen',pl:'Wyczyść pamięć',tr:'Önbelleği temizle',ru:'Очистить кэш',zh:'清除缓存',ja:'キャッシュ削除',ko:'캐시 삭제',hi:'कैश साफ़ करें',ar:'مسح ذاكرة التخزين',id:'Hapus cache',vi:'Xóa bộ nhớ đệm',th:'ล้างแคช',uk:'Очистити кеш',sv:'Rensa cache',el:'Εκκαθάριση cache',cs:'Vymazat mezipaměť',ro:'Golește cache'};
+    var ccEl = document.getElementById('lnkClearCache'); if (ccEl) ccEl.textContent = ccLabels[l] || ccLabels.en;
+    var dcLabels = {en:'Delete cookies',fr:'Supprimer les cookies',es:'Borrar cookies',de:'Cookies löschen',it:'Elimina cookie',pt:'Apagar cookies',nl:'Cookies verwijderen',pl:'Usuń pliki cookie',tr:'Çerezleri sil',ru:'Удалить cookie',zh:'删除 Cookie',ja:'Cookieを削除',ko:'쿠키 삭제',hi:'कुकीज़ हटाएं',ar:'حذف ملفات تعريف الارتباط',id:'Hapus cookie',vi:'Xóa cookie',th:'ลบคุกกี้',uk:'Видалити cookie',sv:'Radera cookies',el:'Διαγραφή cookies',cs:'Smazat cookies',ro:'Șterge cookie-uri'};
+    var dcEl = document.getElementById('lnkDelCookies'); if (dcEl) dcEl.textContent = dcLabels[l] || dcLabels.en;
+    var cvLabels = {en:'Cache vs cookies',fr:'Cache et cookies',es:'Caché vs cookies',de:'Cache vs Cookies',it:'Cache e cookie',pt:'Cache vs cookies',nl:'Cache vs cookies',pl:'Cache a cookie',tr:'Önbellek vs çerez',ru:'Кэш и cookie',zh:'缓存与 Cookie',ja:'キャッシュとCookie',ko:'캐시와 쿠키',hi:'कैश बनाम कुकीज़',ar:'الذاكرة مقابل الكوكيز',id:'Cache vs cookie',vi:'Cache và cookie',th:'แคชกับคุกกี้',uk:'Кеш і cookie',sv:'Cache vs cookies',el:'Cache vs cookies',cs:'Cache vs cookies',ro:'Cache vs cookie'};
+    var cvEl = document.getElementById('lnkCacheVs'); if (cvEl) cvEl.textContent = cvLabels[l] || cvLabels.en;
+    var pbLabels = {en:'Private browsing',fr:'Navigation privée',es:'Navegación privada',de:'Privates Surfen',it:'Navigazione privata',pt:'Navegação privada',nl:'Privé surfen',pl:'Tryb prywatny',tr:'Gizli tarama',ru:'Приватный просмотр',zh:'隐私浏览',ja:'プライベート閲覧',ko:'비공개 브라우징',hi:'निजी ब्राउज़िंग',ar:'التصفح الخاص',id:'Penjelajahan pribadi',vi:'Duyệt web riêng tư',th:'การเรียกดูแบบส่วนตัว',uk:'Приватний перегляд',sv:'Privat surfning',el:'Ιδιωτική περιήγηση',cs:'Anonymní prohlížení',ro:'Navigare privată'};
+    var pbEl = document.getElementById('lnkPrivBrow'); if (pbEl) pbEl.textContent = pbLabels[l] || pbLabels.en;
+    var e1 = document.getElementById('pTitle'); if (e1) e1.textContent = d.pTitle || T.en.pTitle;
+    var e2 = document.getElementById('pDm'); if (e2) e2.textContent = d.pDm || T.en.pDm;
+    var e3 = document.getElementById('pIpv'); if (e3) e3.textContent = d.pIpv || T.en.pIpv;
+    var e4 = document.getElementById('pAff'); if (e4) e4.textContent = d.pAff || T.en.pAff;
+    var edgeEl = document.getElementById('txtEdgeInstall'); if (edgeEl) edgeEl.textContent = d.edge || T.en.edge;
+    var edgeSubEl = document.getElementById('txtEdgeSub'); if (edgeSubEl) edgeSubEl.textContent = 'Edge Add-ons';
+    var edgeHintEl = document.getElementById('txtEdgeHint'); if (edgeHintEl) edgeHintEl.textContent = d.edgeHint || T.en.edgeHint;
+    var operaEl = document.getElementById('txtOperaInstall'); if (operaEl) operaEl.textContent = d.opera || T.en.opera;
+    var operaSubEl = document.getElementById('txtOperaSub'); if (operaSubEl) operaSubEl.textContent = d.sub;
+    var operaHintEl = document.getElementById('txtOperaHint'); if (operaHintEl) operaHintEl.textContent = d.operaHint || T.en.operaHint;
+    document.getElementById('txtSupport').textContent = d.support;
+    document.getElementById('chip1').textContent = d.c[0];
+    document.getElementById('chip2').textContent = d.c[1];
+    document.getElementById('chip3').textContent = d.c[2];
+    document.getElementById('chip4').textContent = d.c[3];
+    var f = d.f || T.en.f;
+    for (var i = 0; i < 6; i++) { var fe = document.getElementById('feat' + (i+1)); if (fe && f[i]) fe.textContent = f[i]; }
+    var fh = {en:'Everything CleanTab does',fr:'Tout ce que fait CleanTab',es:'Todo lo que hace CleanTab',de:'Alles, was CleanTab kann',it:'Tutto ciò che fa CleanTab',pt:'Tudo o que o CleanTab faz',nl:'Alles wat CleanTab doet',pl:'Wszystko, co robi CleanTab',ru:'Всё, что умеет CleanTab',ja:'CleanTabのすべての機能',zh:'CleanTab 的全部功能',ko:'CleanTab의 모든 기능',ar:'كل ما يفعله CleanTab',hi:'CleanTab जो कुछ करता है','tr':'CleanTab neler yapar','vi':'Mọi thứ CleanTab làm','th':'ทุกสิ่งที่ CleanTab ทำได้','uk':'Усе, що вміє CleanTab','sv':'Allt CleanTab gör','el':'Όλα όσα κάνει το CleanTab','ro':'Tot ce face CleanTab','id':'Semua yang dilakukan CleanTab'};
+    var fhEl = document.getElementById('featHeading'); if (fhEl) fhEl.textContent = fh[l] || fh.en;
+    var isFr = (l === 'fr');
+    var th = document.getElementById('toolsHeading'); if (th) th.textContent = isFr ? 'Outils de confidentialité gratuits' : 'Free privacy tools';
+    var tset = [
+      ['tool1t', isFr?'Quelle est mon IP ?':'What is my IP?', 'tool1s', isFr?'Voyez votre adresse IP publique':'See your public IP address'],
+      ['tool2t', isFr?'Générateur de mot de passe':'Password generator', 'tool2s', isFr?'Créez des mots de passe forts':'Create strong random passwords'],
+      ['tool3t', isFr?'Suis-je sécurisé ?':'Am I secure?', 'tool3s', isFr?'Vérification rapide de confidentialité':'Quick privacy check-up'],
+      ['tool4t', isFr?'Test de fuite WebRTC':'WebRTC leak test', 'tool4s', isFr?'Vérifiez si votre VPN révèle votre IP':'Check if your VPN leaks your IP']
+    ];
+    tset.forEach(function(t){ var a=document.getElementById(t[0]); if(a)a.textContent=t[1]; var b=document.getElementById(t[2]); if(b)b.textContent=t[3]; });
+    var ta = document.getElementById('toolsAll'); if (ta) ta.textContent = isFr ? 'Voir tous les outils →' : 'See all tools →';
+    var _ls=document.getElementById('langSelect'); if(_ls) _ls.value = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
+  }
+  (function() {
+    setLang('en');
+  })();
+</script>
+
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/cleantab/sw.js').catch(function(){});});}
+</script>
+</body>
+</html>

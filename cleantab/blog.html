@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>window.dataLayer=[];function gtag(){}</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blog - Browser Tips, Privacy & Speed Guides - CleanTab</title>
+<meta name="description" content="The CleanTab blog: practical guides on clearing your cache, deleting cookies, speeding up your browser and protecting your privacy online. Simple, no-jargon articles." />
+<link rel="canonical" href="https://jdjweb.app/cleantab/blog.html" />
+<link rel="icon" type="image/png" sizes="128x128" href="https://jdjweb.app/cleantab/icon128.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="https://jdjweb.app/cleantab/icon48.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="https://jdjweb.app/cleantab/icon16.png" />
+<link rel="shortcut icon" href="https://jdjweb.app/cleantab/favicon.ico" />
+<meta property="og:title" content="CleanTab Blog - Browser Tips, Privacy & Speed" />
+<meta property="og:description" content="Practical guides on browser cleaning, privacy and speed." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://jdjweb.app/cleantab/icon128.png" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy:#0d2440; --ink:#1c2e47; --blue:#2563eb; --blue-dark:#1d4fd8;
+    --muted:#62748e; --border:#e6ecf5; --bg:#fdfdfb;
+    --accent:#f5b638; --serif:'Fraunces',Georgia,serif; --sans:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:var(--sans); background:var(--bg); color:var(--ink);
+    line-height:1.7; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+
+  .site-head { border-bottom:1px solid var(--border); background:rgba(253,253,251,0.9);
+    backdrop-filter:saturate(180%) blur(12px); position:sticky; top:0; z-index:30; }
+  .site-head-in { max-width:1120px; margin:0 auto; padding:12px 26px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .logo-link { display:flex; align-items:center; text-decoration:none; }
+  .logo-link img { height:30px; width:auto; display:block; }
+  .head-right { display:flex; align-items:center; gap:12px; }
+  .lang-switch { display:flex; border:1px solid var(--border); border-radius:8px; overflow:hidden; background:#fff; }
+  .lang-switch button { border:0; background:transparent; cursor:pointer; font-family:inherit;
+    font-size:12px; font-weight:600; color:var(--muted); padding:6px 11px; transition:all .15s; }
+  .lang-switch button.on { background:var(--blue); color:#fff; }
+  .lang-switch button:not(.on):hover { background:#f2f6fe; color:var(--blue); }
+  .head-cta { font-size:12.5px; font-weight:600; text-decoration:none; color:#fff;
+    background:var(--blue); padding:8px 15px; border-radius:100px; white-space:nowrap; transition:background .18s; }
+  .head-cta:hover { background:var(--blue-dark); }
+
+  .hero { max-width:1120px; margin:0 auto; padding:56px 26px 10px; }
+  .hero-in { max-width:720px; }
+  .eyebrow { font-size:11.5px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase;
+    color:var(--blue); margin-bottom:15px; }
+  h1 { font-family:var(--serif); font-size:46px; line-height:1.1; letter-spacing:-1.3px;
+    font-weight:700; color:var(--navy); margin:0 0 18px; }
+  .hero-lede { font-size:19px; line-height:1.6; color:#3d5170; margin:0; }
+
+  .wrap { max-width:1120px; margin:0 auto; padding:34px 26px 70px; }
+
+  .cat-title { font-family:var(--serif); font-size:22px; font-weight:700; color:var(--navy);
+    margin:38px 0 18px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+  .cat-title:first-child { margin-top:0; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:20px; }
+  .card { display:flex; flex-direction:column; border:1px solid var(--border); border-radius:14px;
+    padding:22px 22px 20px; background:#fff; text-decoration:none; color:inherit;
+    transition:transform .16s, box-shadow .16s, border-color .16s; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(13,36,64,0.08); border-color:#cdddf7; }
+  .card-tag { font-size:10.5px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase;
+    color:var(--blue); margin-bottom:10px; }
+  .card h2 { font-family:var(--serif); font-size:20px; line-height:1.25; font-weight:700;
+    color:var(--navy); margin:0 0 9px; letter-spacing:-0.3px; }
+  .card p { font-size:14.5px; color:#4a5f7e; margin:0 0 16px; flex:1; }
+  .card-read { font-size:13px; font-weight:600; color:var(--blue); }
+  .card-read::after { content:' \2192'; }
+
+  .cta-box { background:linear-gradient(145deg,#f6f9ff,#eef4ff); border:1px solid #dce8fb;
+    border-radius:16px; padding:26px; margin:44px 0 0; display:flex; gap:18px; align-items:center; }
+  .cta-box img { width:46px; height:46px; flex-shrink:0; }
+  .cta-box .txt { flex:1; }
+  .cta-box h3 { font-size:19px; margin:0 0 5px; color:var(--navy); }
+  .cta-box p { font-size:14.5px; color:#4a5f7e; margin:0; }
+  .cta-btn { display:inline-block; background:var(--blue); color:#fff; padding:11px 21px;
+    border-radius:10px; font-weight:600; font-size:14px; text-decoration:none; white-space:nowrap;
+    box-shadow:0 5px 16px rgba(37,99,235,0.26); transition:all .18s; }
+  .cta-btn:hover { background:var(--blue-dark); transform:translateY(-1px); }
+
+  .partners { max-width:720px; margin:26px auto 0; padding:0 26px; text-align:center;
+    font-size:11.5px; line-height:1.6; color:#9aa8bd; }
+
+  .site-foot { max-width:1120px; margin:0 auto; padding:26px; border-top:1px solid var(--border);
+    font-size:13px; color:var(--muted); }
+  .site-foot a { color:var(--muted); text-decoration:none; }
+  .site-foot a:hover { color:var(--blue); }
+  .foot-c { font-size:12px; color:#9aa8bd; margin-top:10px; }
+
+  [data-en],[data-fr] { display:none; }
+  html[lang="en"] [data-en] { display:revert; }
+  html[lang="fr"] [data-fr] { display:revert; }
+
+  @media (max-width:600px) {
+    h1 { font-size:33px; letter-spacing:-0.8px; }
+    .hero { padding:38px 20px 6px; }
+    .hero-lede { font-size:17px; }
+    .grid { grid-template-columns:1fr; }
+    .cta-box { flex-direction:column; align-items:flex-start; gap:12px; }
+    .logo-link img { height:25px; }
+  }
+</style>
+
+
+
+
+<link rel="manifest" href="/cleantab/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="/cleantab/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="CleanTab Tools">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body><!--jdj-top--><div class="jdj-top"><style>.jdj-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#14161B;padding:0 14px;height:30px;font:400 12.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:2147483000}.jdj-top a{color:#fff!important;text-decoration:none!important;display:inline-flex;align-items:center;gap:7px}.jdj-top a:hover span,.jdj-top a:focus-visible span{text-decoration:underline!important}.jdj-top a:focus-visible{outline:2px solid #8FA8FF;outline-offset:2px;border-radius:4px}.jdj-top b{display:grid;place-items:center;width:17px;height:17px;border-radius:5px;background:#2F5BEA;font-size:10px;font-weight:800}.jdj-top strong{font-weight:700;letter-spacing:.01em}.jdj-top .jdj-tous{color:#C9CEDA!important}@media(max-width:380px){.jdj-top .jdj-tous span{display:none}}@media print{.jdj-top{display:none}}</style><a href="https://jdjweb.app/en/" aria-label="JDJWeb"><b>J</b><strong>JDJWeb</strong></a><a class="jdj-tous" href="https://jdjweb.app/en/"><span>All our apps and sites</span></a></div><!--/jdj-top-->
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="logo-link" href="index.html"><img src="logo.png" alt="CleanTab" /></a>
+    <div class="head-right">
+      <div class="lang-switch">
+        </div>
+      <a class="head-cta" id="headInstallCta" href="https://chromewebstore.google.com/detail/eghdcennpmcmcdjkdnbggkeikkikdhod" target="_blank" rel="noopener">
+        <span data-en>Install</span><span data-fr>Installer</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<div class="hero">
+  <div class="hero-in">
+    <div class="eyebrow"><span data-en>Blog</span><span data-fr>Blog</span></div>
+    <h1>
+      <span data-en>Browser tips, privacy & speed</span>
+      <span data-fr>Astuces navigateur, vie privée et vitesse</span>
+    </h1>
+<p class="hero-lede">
+      <span data-en>Practical, no-jargon guides on keeping your browser fast, clean and private. Everything you need to understand and control your browsing data.</span>
+      <span data-fr>Des guides pratiques et sans jargon pour garder votre navigateur rapide, propre et privé. Tout pour comprendre et maîtriser vos données de navigation.</span>
+    </p>
+<div style="max-width:600px; margin:32px auto 8px; padding:0 20px; text-align:center;">
+  <div style="max-width:600px; margin:0 auto 24px; border-top:1px solid #e3e9f2;"></div>
+  <div class="gcse-label" style="font-size:13px; color:#8595ab; margin-bottom:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Search the site</div>
+  <script async src="https://cse.google.com/cse.js?cx=b7a483e57ebad4aee"></script>
+  <div class="gcse-search"></div>
+</div>
+<script>
+(function(){
+  function setLabel(){
+    var els=document.querySelectorAll('.gcse-label'); if(!els.length) return;
+    var fr=(document.documentElement.lang||'en').indexOf('fr')===0;
+    els.forEach(function(el){ el.textContent = fr ? 'Rechercher sur le site' : 'Search the site'; });
+  }
+  setLabel();
+  new MutationObserver(setLabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+    </div>
+</div>
+
+
+
+<div class="wrap">
+
+  <div class="cat-title"><span data-en>Speed & performance</span><span data-fr>Vitesse et performance</span></div>
+  <div class="grid">
+    <a class="card" href="best-vpn-2026.html">
+      <div class="card-tag"><span data-en>VPN</span><span data-fr>VPN</span></div>
+      <h2><span data-en>Best VPN in 2026</span><span data-fr>Meilleur VPN en 2026</span></h2>
+      <p><span data-en>What actually matters when choosing a VPN, and a solid pick.</span><span data-fr>Ce qui compte vraiment pour choisir un VPN, et un choix solide.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="free-vpn-vs-paid.html">
+      <div class="card-tag"><span data-en>VPN</span><span data-fr>VPN</span></div>
+      <h2><span data-en>Free VPN vs paid VPN</span><span data-fr>VPN gratuit ou payant</span></h2>
+      <p><span data-en>The catch with free VPNs and when paying a little is worth it.</span><span data-fr>Le piege des VPN gratuits et quand payer un peu en vaut la peine.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="is-a-vpn-worth-it.html">
+      <div class="card-tag"><span data-en>VPN</span><span data-fr>VPN</span></div>
+      <h2><span data-en>Is a VPN worth it?</span><span data-fr>Un VPN en vaut-il la peine ?</span></h2>
+      <p><span data-en>An honest look at what a VPN does, and who really benefits.</span><span data-fr>Un regard honnete sur ce qu'un VPN fait, et qui en profite vraiment.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="remove-personal-information-internet.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Remove your info from the internet</span><span data-fr>Supprimer vos infos d'Internet</span></h2>
+      <p><span data-en>Find and remove your personal information from the web.</span><span data-fr>Trouver et supprimer vos informations personnelles du web.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="remove-yourself-data-broker-sites.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Remove yourself from data brokers</span><span data-fr>Se retirer des courtiers en données</span></h2>
+      <p><span data-en>How to get off data broker sites and keep it that way.</span><span data-fr>Comment se retirer des sites de courtiers et le rester.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="slow-browser.html">
+      <div class="card-tag"><span data-en>Troubleshooting</span><span data-fr>Dépannage</span></div>
+      <h2><span data-en>Why is my browser so slow?</span><span data-fr>Pourquoi mon navigateur est-il si lent ?</span></h2>
+      <p><span data-en>The 7 most common reasons a browser slows down, and how to fix each one in minutes.</span><span data-fr>Les 7 causes les plus fréquentes d'un navigateur lent, et comment corriger chacune en quelques minutes.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="speed-up-chrome.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>How to speed up Google Chrome</span><span data-fr>Comment accélérer Google Chrome</span></h2>
+      <p><span data-en>7 real fixes to bring Chrome's speed back, from clearing data to taming extensions.</span><span data-fr>7 solutions concrètes pour retrouver la vitesse de Chrome, du nettoyage aux extensions.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cache.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>How to clear your browser cache</span><span data-fr>Comment vider le cache de votre navigateur</span></h2>
+      <p><span data-en>Fix slow pages and glitches by clearing your cache on Chrome, Edge and Firefox.</span><span data-fr>Corrigez les pages lentes et les bugs en vidant le cache sur Chrome, Edge et Firefox.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="speed-up-firefox.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>How to speed up Firefox</span><span data-fr>Comment accélérer Firefox</span></h2>
+      <p><span data-en>7 fixes tailored to Firefox, including its Refresh feature and profile quirks.</span><span data-fr>7 solutions adaptées à Firefox, dont sa fonction Réparer et ses particularités de profil.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="speed-up-edge.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>How to speed up Microsoft Edge</span><span data-fr>Comment accélérer Microsoft Edge</span></h2>
+      <p><span data-en>7 Edge-specific fixes, including sleeping tabs and disabling built-in extras.</span><span data-fr>7 solutions propres à Edge, dont les onglets en veille et la désactivation du superflu.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="speed-up-opera.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>How to speed up Opera</span><span data-fr>Comment accélérer Opera</span></h2>
+      <p><span data-en>7 Opera-specific fixes, including its many built-in features and Chromium base.</span><span data-fr>7 solutions propres à Opera, dont ses nombreuses fonctions intégrées et sa base Chromium.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="why-is-chrome-so-slow.html">
+      <div class="card-tag"><span data-en>Troubleshooting</span><span data-fr>Dépannage</span></div>
+      <h2><span data-en>Why is Chrome so slow?</span><span data-fr>Pourquoi Chrome est-il si lent ?</span></h2>
+      <p><span data-en>The real causes behind a sluggish Chrome, and how to fix each one fast.</span><span data-fr>Les vraies causes d'un Chrome lent, et comment corriger chacune vite.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="speed-up-laptop.html">
+      <div class="card-tag"><span data-en>Troubleshooting</span><span data-fr>Dépannage</span></div>
+      <h2><span data-en>How to speed up a slow laptop</span><span data-fr>Comment accélérer un portable lent</span></h2>
+      <p><span data-en>Fix a slow laptop without buying a new one, starting with the browser.</span><span data-fr>Réparez un portable lent sans en racheter un, en commençant par le navigateur.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cache-mac.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear your cache on Mac</span><span data-fr>Vider le cache sur Mac</span></h2>
+      <p><span data-en>Clear the cache in Chrome, Safari and Firefox on a Mac, step by step.</span><span data-fr>Videz le cache dans Chrome, Safari et Firefox sur Mac, étape par étape.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cache-windows.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear your cache on Windows</span><span data-fr>Vider le cache sur Windows</span></h2>
+      <p><span data-en>Clear the cache in Chrome, Edge and Firefox on Windows, step by step.</span><span data-fr>Videz le cache dans Chrome, Edge et Firefox sur Windows, étape par étape.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cache-opera.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear the cache in Opera</span><span data-fr>Vider le cache dans Opera</span></h2>
+      <p><span data-en>Clear the Opera cache on desktop and mobile.</span><span data-fr>Videz le cache d Opera sur ordinateur et mobile.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="how-to-clear-cache-on-iphone.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear the cache on iPhone</span><span data-fr>Vider le cache sur iPhone</span></h2>
+      <p><span data-en>Safari, Chrome and apps, step by step.</span><span data-fr>Safari, Chrome et apps, étape par étape.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="does-clearing-cache-speed-up-computer.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>Does clearing cache speed up your PC?</span><span data-fr>Vider le cache accélère-t-il le PC ?</span></h2>
+      <p><span data-en>When it helps and what matters more.</span><span data-fr>Quand cela aide et ce qui compte plus.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cache-edge.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear the cache in Edge</span><span data-fr>Vider le cache dans Edge</span></h2>
+      <p><span data-en>Clear the Edge cache on desktop and mobile.</span><span data-fr>Videz le cache d'Edge sur ordinateur et mobile.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="browser-not-loading-pages.html">
+      <div class="card-tag"><span data-en>Troubleshooting</span><span data-fr>Depannage</span></div>
+      <h2><span data-en>Browser not loading pages?</span><span data-fr>Le navigateur ne charge pas ?</span></h2>
+      <p><span data-en>Common causes and how to fix each in order.</span><span data-fr>Causes fréquentes et comment corriger chacune.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="how-to-clear-dns-cache.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear your DNS cache</span><span data-fr>Vider votre cache DNS</span></h2>
+      <p><span data-en>Fix load errors by flushing DNS on Windows and Mac.</span><span data-fr>Corrigez les erreurs en vidant le DNS sur Windows et Mac.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-is-a-browser-profile.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What is a browser profile?</span><span data-fr>Qu'est-ce qu'un profil ?</span></h2>
+      <p><span data-en>Why separate profiles help privacy and organization.</span><span data-fr>Pourquoi des profils separes aident vie privée et organisation.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cache-automatically.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear your cache automatically</span><span data-fr>Vider le cache automatiquement</span></h2>
+      <p><span data-en>Stop clearing your cache by hand: do it automatically on a schedule.</span><span data-fr>Arretez de vider le cache a la main : faites-le automatiquement selon un planning.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="auto-clear-cache-on-schedule.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clean your browser on a schedule</span><span data-fr>Nettoyer le navigateur selon un planning</span></h2>
+      <p><span data-en>Set your browser to clean itself daily, weekly or on startup.</span><span data-fr>Programmez votre navigateur pour qu'il se nettoie chaque jour, semaine ou au demarrage.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="stop-browser-getting-slow.html">
+      <div class="card-tag"><span data-en>Performance</span><span data-fr>Performance</span></div>
+      <h2><span data-en>Stop your browser getting slow</span><span data-fr>Empêcher le navigateur de ralentir</span></h2>
+      <p><span data-en>Why browsers slow down over time and how to keep yours fast for good.</span><span data-fr>Pourquoi les navigateurs ralentissent et comment garder le votre rapide.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="best-browser-cleaner.html">
+      <div class="card-tag"><span data-en>Guide</span><span data-fr>Guide</span></div>
+      <h2><span data-en>What makes a good browser cleaner</span><span data-fr>Qu'est-ce qu'un bon nettoyeur</span></h2>
+      <p><span data-en>The features that actually matter in a browser cleaner.</span><span data-fr>Les fonctionnalites qui comptent vraiment dans un nettoyeur de navigateur.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="keep-browser-clean-without-effort.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Keep your browser clean effortlessly</span><span data-fr>Garder un navigateur propre sans effort</span></h2>
+      <p><span data-en>How to keep your browser clean without doing it manually.</span><span data-fr>Comment garder votre navigateur propre sans le faire a la main.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cache-automatically-chrome.html">
+      <div class="card-tag"><span data-en>Chrome</span><span data-fr>Chrome</span></div>
+      <h2><span data-en>Clear cache automatically in Chrome</span><span data-fr>Vider le cache automatiquement dans Chrome</span></h2>
+      <p><span data-en>Get true automatic cache clearing in Chrome, beyond the built-in option.</span><span data-fr>Un vrai nettoyage automatique du cache dans Chrome, au-dela de l'option intégrée.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="delete-cookies-automatically.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Delete cookies automatically</span><span data-fr>Supprimer les cookies automatiquement</span></h2>
+      <p><span data-en>Delete cookies on a schedule while staying logged in where it matters.</span><span data-fr>Supprimez les cookies selon un planning en restant connecté ou il le faut.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cache-chrome.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear the cache in Chrome</span><span data-fr>Vider le cache dans Chrome</span></h2>
+      <p><span data-en>Clear the Chrome cache on desktop and mobile, step by step.</span><span data-fr>Videz le cache de Chrome sur ordinateur et mobile.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="why-is-my-phone-slow.html">
+      <div class="card-tag"><span data-en>Troubleshooting</span><span data-fr>Depannage</span></div>
+      <h2><span data-en>Why is my phone so slow?</span><span data-fr>Pourquoi mon téléphone est lent ?</span></h2>
+      <p><span data-en>The real causes of a slow phone and how to fix each.</span><span data-fr>Les vraies causes d'un téléphone lent et comment les corriger.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="speed-up-safari.html">
+      <div class="card-tag"><span data-en>Troubleshooting</span><span data-fr>Depannage</span></div>
+      <h2><span data-en>How to speed up Safari</span><span data-fr>Comment accélérer Safari</span></h2>
+      <p><span data-en>Fix a slow Safari on Mac and iPhone.</span><span data-fr>Reparez un Safari lent sur Mac et iPhone.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cookies-chrome.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear cookies in Chrome</span><span data-fr>Supprimer les cookies dans Chrome</span></h2>
+      <p><span data-en>Clear all cookies or just one site, step by step.</span><span data-fr>Effacez tous les cookies ou un seul site, étape par étape.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="browser-keeps-crashing.html">
+      <div class="card-tag"><span data-en>Troubleshooting</span><span data-fr>Depannage</span></div>
+      <h2><span data-en>Why does my browser keep crashing?</span><span data-fr>Pourquoi mon navigateur plante ?</span></h2>
+      <p><span data-en>The common causes and how to fix each.</span><span data-fr>Les causes fréquentes et comment les corriger.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cache-firefox.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear the cache in Firefox</span><span data-fr>Vider le cache dans Firefox</span></h2>
+      <p><span data-en>Clear the Firefox cache on desktop and mobile, step by step.</span><span data-fr>Videz le cache de Firefox sur ordinateur et mobile.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="why-is-my-computer-slow.html">
+      <div class="card-tag"><span data-en>Troubleshooting</span><span data-fr>Depannage</span></div>
+      <h2><span data-en>Why is my computer so slow?</span><span data-fr>Pourquoi mon ordinateur est lent ?</span></h2>
+      <p><span data-en>The real causes of a slow computer and how to fix each.</span><span data-fr>Les vraies causes d'un ordinateur lent et comment les corriger.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="delete-temporary-files.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Delete temporary files</span><span data-fr>Supprimer les fichiers temporaires</span></h2>
+      <p><span data-en>Free up disk space on Windows and Mac, browser cache included.</span><span data-fr>Liberez de l'espace sur Windows et Mac, cache inclus.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cache-safari.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear the cache in Safari</span><span data-fr>Vider le cache dans Safari</span></h2>
+      <p><span data-en>Clear the Safari cache on Mac and iPhone, and keep it clean.</span><span data-fr>Videz le cache de Safari sur Mac et iPhone, et gardez-le propre.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-is-cache.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What is a browser cache?</span><span data-fr>Qu'est-ce que le cache ?</span></h2>
+      <p><span data-en>What the cache stores, why it speeds up browsing, and when to clear it.</span><span data-fr>Ce que stocke le cache, pourquoi il accélère la navigation, et quand le vider.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="clear-cache-android.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Clear your cache on Android</span><span data-fr>Vider le cache sur Android</span></h2>
+      <p><span data-en>Clear your phone browser cache and free up storage in a few taps.</span><span data-fr>Videz le cache du navigateur de votre téléphone et libérez du stockage.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+  </div>
+
+  <div class="cat-title"><span data-en>Privacy & data</span><span data-fr>Vie privée et données</span></div>
+  <div class="grid">
+    <a class="card" href="delete-history.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>How to delete your browsing history</span><span data-fr>Comment supprimer votre historique</span></h2>
+      <p><span data-en>Clear your history on any browser, manually, with a shortcut, or automatically.</span><span data-fr>Effacez votre historique sur tout navigateur, à la main, par raccourci ou automatiquement.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="delete-cookies.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>How to delete cookies in your browser</span><span data-fr>Comment supprimer les cookies</span></h2>
+      <p><span data-en>Clear cookies on any browser and learn how to keep the logins that matter.</span><span data-fr>Supprimez les cookies sur tout navigateur et gardez les connexions qui comptent.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="should-i-accept-cookies.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>Should I accept or reject cookies?</span><span data-fr>Faut-il accepter ou refuser les cookies ?</span></h2>
+      <p><span data-en>What you're really agreeing to, and what happens if you refuse. A clear answer.</span><span data-fr>À quoi vous consentez vraiment, et ce qui se passe si vous refusez. Une réponse claire.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-is-a-cookie.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What is a cookie?</span><span data-fr>Qu'est-ce qu'un cookie ?</span></h2>
+      <p><span data-en>What cookies store, first vs third-party, and when to delete them.</span><span data-fr>Ce que stockent les cookies, internes ou tiers, et quand les supprimer.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="private-browsing.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What is private browsing, really?</span><span data-fr>La navigation privée, c'est quoi vraiment ?</span></h2>
+      <p><span data-en>What incognito mode actually hides, what it doesn't, and when to use it.</span><span data-fr>Ce que le mode incognito cache vraiment, ce qu'il ne cache pas, et quand l'utiliser.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="incognito-mode.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What incognito mode really does</span><span data-fr>Ce que fait le mode privé</span></h2>
+      <p><span data-en>What private browsing hides, what it does not, and a cleaner alternative.</span><span data-fr>Ce que la navigation privée masque, ce qu'elle ne masque pas, et une meilleure alternative.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="who-can-see-your-browsing-history.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Who can see your browsing history?</span><span data-fr>Qui voit votre historique ?</span></h2>
+      <p><span data-en>Who can see the sites you visit, and how to keep more of it private.</span><span data-fr>Qui peut voir les sites que vous visitez, et comment en garder plus privé.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-is-browsing-history.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What is browsing history?</span><span data-fr>Qu'est-ce que l'historique ?</span></h2>
+      <p><span data-en>What your history stores, who sees it, and how to clear it.</span><span data-fr>Ce que stocke l'historique, qui le voit, et comment l'effacer.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="do-i-need-a-vpn.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Do I need a VPN?</span><span data-fr>Ai-je besoin d'un VPN ?</span></h2>
+      <p><span data-en>When a VPN genuinely helps, when it does not.</span><span data-fr>Quand un VPN aide vraiment, quand non.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-is-a-vpn.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>What is a VPN?</span><span data-fr>Qu'est-ce qu un VPN ?</span></h2>
+      <p><span data-en>What a VPN does and when it is useful.</span><span data-fr>Ce que fait un VPN et quand il est utile.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="is-my-email-address-exposed.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Is my email exposed?</span><span data-fr>Mon email est-il expose ?</span></h2>
+      <p><span data-en>Check for data breaches and protect your accounts.</span><span data-fr>Vérifiez les fuites et protégez vos comptes.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="how-to-protect-your-identity-online.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Protect your identity online</span><span data-fr>Protégez votre identité en ligne</span></h2>
+      <p><span data-en>Practical steps that reduce identity theft risk.</span><span data-fr>Des étapes concretes qui reduisent le risque d usurpation.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="do-i-need-antivirus.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Do I need antivirus?</span><span data-fr>Ai-je besoin d'un antivirus ?</span></h2>
+      <p><span data-en>Whether you still need it and what matters more.</span><span data-fr>Si vous en avez encore besoin et ce qui compte plus.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="how-to-opt-out-of-people-search-sites.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Opt out of people-search sites</span><span data-fr>Se retirer des annuaires</span></h2>
+      <p><span data-en>How to remove your details and keep them down.</span><span data-fr>Comment retirer vos details et les garder absents.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-is-a-browser-fingerprint.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What is a browser fingerprint?</span><span data-fr>Qu'est-ce qu une empreinte ?</span></h2>
+      <p><span data-en>How it tracks you without cookies.</span><span data-fr>Comment il vous suit sans cookies.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="why-are-there-so-many-ads.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>Why so many ads online?</span><span data-fr>Pourquoi tant de publicites ?</span></h2>
+      <p><span data-en>Why the web is full of ads and how to see fewer.</span><span data-fr>Pourquoi le web est plein de publicites et comment en voir moins.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="is-public-wifi-safe.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Is public WiFi safe?</span><span data-fr>Le WiFi public est-il sûr ?</span></h2>
+      <p><span data-en>The real risks of open networks and how to protect yourself.</span><span data-fr>Les vrais risques des réseaux ouverts et comment vous protéger.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="is-incognito-really-private.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Is incognito really private?</span><span data-fr>le mode privé est-il vraiment privé ?</span></h2>
+      <p><span data-en>What incognito hides, and who can still see you.</span><span data-fr>Ce que le mode privé masque, et qui peut encore vous voir.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="how-to-stop-targeted-ads.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>How to stop targeted ads</span><span data-fr>Arreter les publicites ciblees</span></h2>
+      <p><span data-en>Why you see them and how to cut personalized ads.</span><span data-fr>Pourquoi vous les voyez et comment les réduire.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-is-phishing.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>What is phishing?</span><span data-fr>Qu'est-ce que le phishing ?</span></h2>
+      <p><span data-en>How to spot and avoid phishing scams.</span><span data-fr>Comment reperer et eviter les arnaques par phishing.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="how-to-secure-your-browser.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>How to secure your browser</span><span data-fr>Sécuriser votre navigateur</span></h2>
+      <p><span data-en>The steps that make the biggest difference.</span><span data-fr>Les étapes qui font la plus grande différence.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="how-to-delete-your-digital-footprint.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Delete your digital footprint</span><span data-fr>Effacer votre empreinte numérique</span></h2>
+      <p><span data-en>Shrink your online presence, step by step.</span><span data-fr>Reduisez votre presence en ligne, étape par étape.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-is-doxxing.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>What is doxxing?</span><span data-fr>Qu'est-ce que le doxxing ?</span></h2>
+      <p><span data-en>How it works and how to reduce your exposure.</span><span data-fr>Comment ça marche et comment réduire votre exposition.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-is-my-ip-address.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What is an IP address?</span><span data-fr>Qu'est-ce qu'une adresse IP ?</span></h2>
+      <p><span data-en>What your IP reveals and how to hide it.</span><span data-fr>Ce que révèle votre IP et comment la masquer.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="how-to-stay-anonymous-online.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>How to stay anonymous online</span><span data-fr>Comment rester anonyme en ligne</span></h2>
+      <p><span data-en>What actually works, layer by layer.</span><span data-fr>Ce qui marche vraiment, couche par couche.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="how-to-remove-your-info-from-google.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Remove your info from Google</span><span data-fr>Retirer vos infos de Google</span></h2>
+      <p><span data-en>What Google can remove and how to tackle the source.</span><span data-fr>Ce que Google peut retirer et comment traiter la source.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-are-data-brokers.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What are data brokers?</span><span data-fr>Que sont les courtiers de données ?</span></h2>
+      <p><span data-en>How they collect and sell your data, and how to opt out.</span><span data-fr>Comment ils collectent et vendent vos données, et comment se retirer.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="is-my-personal-data-online.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>Is my personal data online?</span><span data-fr>Mes données sont-elles en ligne ?</span></h2>
+      <p><span data-en>How to check what is out there and reduce it.</span><span data-fr>Comment vérifier ce qui circule et le réduire.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-is-a-tracker.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What is a web tracker?</span><span data-fr>Qu'est-ce qu'un traqueur ?</span></h2>
+      <p><span data-en>How trackers follow you and how to block them.</span><span data-fr>Comment les traqueurs vous suivent et comment les bloquer.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="what-are-browser-extensions.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What are browser extensions?</span><span data-fr>Que sont les extensions ?</span></h2>
+      <p><span data-en>What extensions do, their risks, and how to manage them safely.</span><span data-fr>Ce que font les extensions, leurs risques, et comment les gérer.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="are-cookies-safe.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>Are cookies safe?</span><span data-fr>Les cookies sont-ils surs ?</span></h2>
+      <p><span data-en>What cookies can and cannot do, and when to worry.</span><span data-fr>Ce que les cookies peuvent faire ou non, et quand s inquieter.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="how-to-browse-privately.html">
+      <div class="card-tag"><span data-en>Privacy</span><span data-fr>Confidentialité</span></div>
+      <h2><span data-en>How to browse more privately</span><span data-fr>Comment naviguer plus discretement</span></h2>
+      <p><span data-en>Practical steps that actually improve your privacy.</span><span data-fr>Des étapes concretes qui ameliorent vraiment votre confidentialité.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="protect-privacy-online.html">
+      <div class="card-tag"><span data-en>Guide</span><span data-fr>Guide</span></div>
+      <h2><span data-en>How to protect your privacy online</span><span data-fr>Comment protéger sa vie privée en ligne</span></h2>
+      <p><span data-en>A practical, mostly free checklist, from rejecting trackers to VPNs.</span><span data-fr>Une checklist pratique et gratuite, du refus des traceurs aux VPN.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="remove-personal-data-online.html">
+      <div class="card-tag"><span data-en>Privacy guide</span><span data-fr>Guide vie privée</span></div>
+      <h2><span data-en>Remove your personal data from the internet</span><span data-fr>Supprimer ses données personnelles d'internet</span></h2>
+      <p><span data-en>Find what data brokers expose about you and get it removed, manually or automatically.</span><span data-fr>Trouvez ce que les courtiers exposent sur vous et faites-le retirer, manuellement ou automatiquement.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="hide-your-ip-address.html">
+      <div class="card-tag"><span data-en>Privacy guide</span><span data-fr>Guide vie privée</span></div>
+      <h2><span data-en>How to hide your IP address</span><span data-fr>Comment cacher son adresse IP</span></h2>
+      <p><span data-en>What your IP reveals, why hiding it matters, and the real ways to do it.</span><span data-fr>Ce que révèle votre IP, pourquoi la cacher, et les vraies façons de le faire.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+  </div>
+
+  <div class="cat-title"><span data-en>Understanding the basics</span><span data-fr>Comprendre les bases</span></div>
+  <div class="grid">
+    <a class="card" href="what-is-a-browser-cleaner.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>What is a browser cleaner?</span><span data-fr>C'est quoi un nettoyeur de navigateur ?</span></h2>
+      <p><span data-en>What a browser cleaner does, what it cleans, and whether you actually need one.</span><span data-fr>Ce que fait un nettoyeur, ce qu'il nettoie, et si vous en avez vraiment besoin.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="cache-cookies-history-difference.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>Cache vs cookies vs history</span><span data-fr>Cache, cookies, historique : la différence</span></h2>
+      <p><span data-en>Three words that get mixed up, explained simply - and which to clear when.</span><span data-fr>Trois mots qu'on confond, expliqués simplement, et lequel effacer quand.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="chrome-extensions-on-edge-opera.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>Do Chrome extensions work on Edge and Opera?</span><span data-fr>Les extensions Chrome marchent-elles sur Edge et Opera ?</span></h2>
+      <p><span data-en>What Chromium is, why extensions are compatible, and how to install them.</span><span data-fr>Ce qu'est Chromium, pourquoi les extensions sont compatibles, et comment les installer.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="track-your-cleaning-habits.html">
+      <div class="card-tag"><span data-en>Guide</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Track and understand your cleaning habits</span><span data-fr>Suivre et comprendre vos habitudes de nettoyage</span></h2>
+      <p><span data-en>Why cleaning stats help, what CleanTab shows for free, and how to go further.</span><span data-fr>Pourquoi les stats aident, ce que CleanTab montre gratuitement, et comment aller plus loin.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="third-party-cookies.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>Third-party cookies: what they are and why they're disappearing</span><span data-fr>Cookies tiers : c'est quoi et pourquoi ils disparaissent</span></h2>
+      <p><span data-en>What third-party cookies are, how they track you, and why browsers are phasing them out.</span><span data-fr>Ce que sont les cookies tiers, comment ils vous pistent, et pourquoi les navigateurs les suppriment.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="force-refresh-page.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>A website shows an old version: how to force a refresh</span><span data-fr>Un site affiche une vieille version : comment forcer le rafraîchissement</span></h2>
+      <p><span data-en>Why sites show outdated content and the hard-refresh shortcut that fixes it.</span><span data-fr>Pourquoi les sites affichent du contenu périmé et le raccourci qui corrige ça.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="private-browsing-vs-vpn.html">
+      <div class="card-tag"><span data-en>Comparison</span><span data-fr>Comparatif</span></div>
+      <h2><span data-en>Private browsing vs VPN: which do you need?</span><span data-fr>Navigation privée ou VPN : lequel choisir ?</span></h2>
+      <p><span data-en>What each one hides, what it doesn't, and which to choose for your situation.</span><span data-fr>Ce que chacun cache, ce qu'il ne cache pas, et lequel choisir selon votre situation.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="browser-using-too-much-ram.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>Why is my browser using so much RAM?</span><span data-fr>Pourquoi mon navigateur utilise autant de RAM ?</span></h2>
+      <p><span data-en>Why browsers are memory-hungry, when it's a problem, and how to reduce it.</span><span data-fr>Pourquoi les navigateurs sont gourmands en mémoire, quand c'est un problème, et comment réduire.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="extensions-that-slow-down-browser.html">
+      <div class="card-tag"><span data-en>Guide</span><span data-fr>Guide</span></div>
+      <h2><span data-en>Browser extensions that slow down your PC</span><span data-fr>Les extensions qui ralentissent votre PC</span></h2>
+      <p><span data-en>Which extensions are the culprits, how to find them, and what to keep.</span><span data-fr>Quelles extensions sont coupables, comment les trouver, et quoi garder.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="auto-delete-browsing-data.html">
+      <div class="card-tag"><span data-en>How-to</span><span data-fr>Guide</span></div>
+      <h2><span data-en>How to automatically delete browsing data</span><span data-fr>Supprimer les données de navigation automatiquement</span></h2>
+      <p><span data-en>Automate cleaning on a schedule while staying logged in to the sites you want.</span><span data-fr>Automatisez le nettoyage tout en restant connecté aux sites voulus.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+    <a class="card" href="does-clearing-cache-delete-passwords.html">
+      <div class="card-tag"><span data-en>Explained</span><span data-fr>Expliqué</span></div>
+      <h2><span data-en>Does clearing the cache delete my passwords?</span><span data-fr>Vider le cache supprime-t-il mes mots de passe ?</span></h2>
+      <p><span data-en>The short answer is no. Here's what gets deleted and what stays safe.</span><span data-fr>La réponse courte est non. Voici ce qui est supprimé et ce qui reste en sécurité.</span></p>
+      <span class="card-read"><span data-en>Read</span><span data-fr>Lire</span></span>
+    </a>
+  </div>
+
+  <div class="cta-box">
+    <img src="icon128.png" alt="CleanTab" />
+    <div class="txt">
+      <h3><span data-en>Put it all into practice with CleanTab</span><span data-fr>Mettez tout ça en pratique avec CleanTab</span></h3>
+      <p><span data-en>Clear cache, cookies and history in one click - or automatically - while staying logged in to the sites you choose. Free, in 22 languages.</span><span data-fr>Videz cache, cookies et historique en un clic - ou automatiquement - tout en restant connecté aux sites que vous choisissez. Gratuit, en 22 langues.</span></p>
+    </div>
+    <a class="cta-btn" href="index.html">
+      <span data-en>Clean your browser</span><span data-fr>Nettoyer votre navigateur</span>
+    </a>
+  </div>
+
+</div>
+
+
+<div id="partnerBlock" style="max-width:640px; margin:26px auto 10px; padding:14px 18px; text-align:center;
+     font-size:12px; line-height:1.6; color:#5a6b82; background:#f7fafc; border:1px solid #e3e9f2; border-radius:12px;">
+  <div style="font-weight:700; color:#6a7a90; margin-bottom:6px;" id="pTitle">🤝 Official partners</div>
+  <div style="margin-bottom:4px;"><a href="https://go.nordvpn.net/aff_c?offer_id=1002&amp;aff_id=155375" target="_blank" rel="noopener" style="color:#00a86b; text-decoration:none; font-weight:700;">NordVPN</a> - <span id="pIpv">VPN that encrypts your connection and hides your IP address</span></div>
+  <div><a href="https://www.de33watrk.com/WCKMXS/KMKS9/" target="_blank" rel="noopener" style="color:#e8534e; text-decoration:none; font-weight:700;">DeleteMe</a> - <span id="pDm">removes your personal data from data brokers and people-search sites</span></div>
+  <div style="margin-top:6px; opacity:0.75; font-size:10.5px;" id="pAff">Affiliate links</div>
+</div>
+
+
+
+<div class="jdj-badge"><style>.jdj-badge{position:relative;display:flex;justify-content:center;padding:22px 16px 18px;font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}.jdj-badge *{box-sizing:border-box}.jdj-pill{display:inline-flex;align-items:center;gap:8px;background:#14161B;color:#fff!important;text-decoration:none!important;font:700 13px/1 system-ui,-apple-system,sans-serif;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,22,27,.18)}.jdj-pill b{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#2F5BEA;font-size:11px;color:#fff}.jdj-pop{position:absolute;left:50%;bottom:calc(100% - 14px);transform:translate(-50%,6px);width:min(600px,94vw);max-height:70vh;overflow:auto;background:#fff;color:#14161B;border:1px solid #E4E7EE;border-radius:18px;box-shadow:0 18px 50px rgba(20,22,27,.22);padding:16px 16px 12px;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s;z-index:2147483000;text-align:left}.jdj-badge:hover .jdj-pop,.jdj-badge:focus-within .jdj-pop{opacity:1;visibility:visible;transform:translate(-50%,0)}.jdj-pop h3{margin:0 0 8px;font:700 12.5px/1.2 system-ui,-apple-system,sans-serif;color:#5B6170;letter-spacing:0}.jdj-g{display:grid;gap:4px;margin:0 0 12px;padding:0;list-style:none}.jdj-ga{grid-template-columns:repeat(5,1fr)}.jdj-gs{grid-template-columns:repeat(3,1fr)}.jdj-g a{display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;color:#14161B!important;text-decoration:none!important;font:600 13px/1.2 system-ui,-apple-system,sans-serif}.jdj-g a:hover,.jdj-g a:focus{background:#F1F3F8}.jdj-ga a{flex-direction:column;text-align:center;font-size:12px}.jdj-g img{width:28px;height:28px;border-radius:8px;flex:none;margin:0;border:0}.jdj-ga img{width:44px;height:44px;border-radius:11px}.jdj-all{display:block;text-align:center;font:700 13px/1 system-ui,-apple-system,sans-serif;color:#2F5BEA!important;text-decoration:none!important;padding:6px}@media (max-width:520px){.jdj-ga{grid-template-columns:repeat(3,1fr)}.jdj-gs{grid-template-columns:repeat(2,1fr)}}@media (prefers-reduced-motion:reduce){.jdj-pop{transition:none}}</style><a class="jdj-pill" href="https://jdjweb.app/en/" title="JDJWeb: all our apps and websites"><b>J</b>JDJ<span style="color:#8FA8FF;margin-left:-6px">Web</span></a><div class="jdj-pop"><h3>iPhone and iPad apps</h3><ul class="jdj-g jdj-ga"><li><a href="https://jeremstyke.github.io/apps/en/cvlibre/"><img src="https://jeremstyke.github.io/apps/cvlibre/icon-96.png" alt="" loading="lazy" width="44" height="44">CVLibre</a></li><li><a href="https://jeremstyke.github.io/apps/en/quioffreaqui/"><img src="https://jeremstyke.github.io/apps/quioffreaqui/icon-96.png" alt="" loading="lazy" width="44" height="44">Qui offre à qui</a></li><li><a href="https://jeremstyke.github.io/apps/en/qrcodepanda/"><img src="https://jeremstyke.github.io/apps/qrcodepanda/icon-96.png" alt="" loading="lazy" width="44" height="44">QR Code Panda</a></li><li><a href="https://jeremstyke.github.io/apps/en/jetboxmail/"><img src="https://jeremstyke.github.io/apps/jetboxmail/icon-96.png" alt="" loading="lazy" width="44" height="44">Jetbox Mail</a></li><li><a href="https://jeremstyke.github.io/apps/en/dailyblocks/"><img src="https://jeremstyke.github.io/apps/dailyblocks/icon-96.png" alt="" loading="lazy" width="44" height="44">Daily Blocks</a></li></ul><h3>Websites</h3><ul class="jdj-g jdj-gs"><li><a href="https://cvlibre.com/"><img src="https://jeremstyke.github.io/jdjweb/logos/cvlibre.png" alt="" loading="lazy" width="28" height="28">CVLibre</a></li><li><a href="https://qui-offre-a-qui.fr/"><img src="https://jeremstyke.github.io/jdjweb/logos/qoaq.png" alt="" loading="lazy" width="28" height="28">Qui offre à qui</a></li><li><a href="https://jdjweb.app/pdfdemarches/"><img src="https://jeremstyke.github.io/jdjweb/logos/demarches.png" alt="" loading="lazy" width="28" height="28">PDF Démarches</a></li><li><a href="https://jdjweb.app/qrcodepanda/"><img src="https://jeremstyke.github.io/jdjweb/logos/qr.png" alt="" loading="lazy" width="28" height="28">QR Code Panda</a></li><li><a href="https://jdjweb.app/notecork/"><img src="https://jeremstyke.github.io/jdjweb/logos/notecork.png" alt="" loading="lazy" width="28" height="28">NoteCork</a></li><li><a href="https://jdjweb.app/jetboxmail/"><img src="https://jeremstyke.github.io/jdjweb/logos/jetbox.png" alt="" loading="lazy" width="28" height="28">Jetbox Mail</a></li><li><a href="https://jdjweb.app/hoplien/"><img src="https://jeremstyke.github.io/jdjweb/logos/hoplien.png" alt="" loading="lazy" width="28" height="28">Hoplien</a></li><li><a href="https://jdjweb.app/surfswap/"><img src="https://jeremstyke.github.io/jdjweb/logos/surfswap.png" alt="" loading="lazy" width="28" height="28">SurfSwap</a></li><li><a href="https://jdjweb.app/cleantab/"><img src="https://jeremstyke.github.io/jdjweb/logos/cleantab.png" alt="" loading="lazy" width="28" height="28">CleanTab</a></li><li><a href="https://jdjweb.app/lesoiseauxdujardin/"><img src="https://jeremstyke.github.io/jdjweb/logos/oiseaux.png" alt="" loading="lazy" width="28" height="28">Les oiseaux du jardin</a></li><li><a href="https://jdjweb.app/malistebebe/"><img src="https://jeremstyke.github.io/jdjweb/logos/bebe.png" alt="" loading="lazy" width="28" height="28">Ma liste bébé</a></li><li><a href="https://jdjweb.app/malistemariage/"><img src="https://jeremstyke.github.io/jdjweb/logos/mariage.png" alt="" loading="lazy" width="28" height="28">Ma liste mariage</a></li><li><a href="https://jdjweb.app/vieillirchezsoi/"><img src="https://jeremstyke.github.io/jdjweb/logos/vieillir.png" alt="" loading="lazy" width="28" height="28">Vieillir chez soi</a></li></ul><a class="jdj-all" href="https://jdjweb.app/en/">See everything on JDJWeb</a></div><!--/jdj-badge--></div><footer class="site-foot">
+  <a href="index.html">CleanTab</a> ·
+  <a href="blog.html"><span data-en>Blog</span><span data-fr>Blog</span></a> ·
+  <a href="play.html"><span data-en>Play</span><span data-fr>Jouer</span></a> ·
+  <a href="guide.html"><span data-en>Guide</span><span data-fr>Guide</span></a> ·
+  <a href="compare.html"><span data-en>Compare</span><span data-fr>Comparatif</span></a> ·
+  <a href="privacy.html"><span data-en>Privacy</span><span data-fr>Confidentialité</span></a> ·
+  <a href="support.html"><span data-en>Support</span><span data-fr>Assistance</span></a>
+  <div style="margin-top:10px;">
+    <a href="https://www.linkedin.com/company/cleantab-browser-cleaner/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://twitter.com/getcleantab" target="_blank" rel="noopener">Twitter</a>
+  </div>
+  <div class="foot-c">© 2026 Jeremstyke</div>
+  <div style="margin-top:10px;"><span data-en>Need a resume? <a href="https://cvlibre.com/us/?utm_source=cleantab" target="_blank" rel="noopener">CVLibre: free resume builder with AI</a></span><span data-fr>Besoin d'un CV ? <a href="https://cvlibre.com/?utm_source=cleantab" target="_blank" rel="noopener">CVLibre : créateur de CV gratuit avec IA</a></span></div>
+</footer>
+
+<script>
+function setLang(l) { document.documentElement.lang = 'en'; }
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('guideLang'); } catch (e) {}
+  var nav = (navigator.language || 'en').slice(0,2).toLowerCase();
+  setLang(saved || (nav === 'fr' ? 'fr' : 'en'));
+})();
+</script>
+
+<script>
+var PARTNER_TR = {"en": {"t": "🤝 Official partners", "dm": "removes your personal data from data brokers and people-search sites", "ipv": "VPN that encrypts your connection and hides your IP address", "aff": "Affiliate links"}, "fr": {"t": "🤝 Partenaires officiels", "dm": "supprime vos données personnelles des sites de courtage et annuaires en ligne", "ipv": "VPN qui chiffre votre connexion et masque votre adresse IP", "aff": "Liens affiliés"}, "es": {"t": "🤝 Socios oficiales", "dm": "elimina tus datos personales de los brókeres de datos y directorios en línea", "ipv": "VPN que cifra tu conexión y oculta tu dirección IP", "aff": "Enlaces de afiliado"}, "de": {"t": "🤝 Offizielle Partner", "dm": "entfernt deine persönlichen Daten von Datenhändlern und Personensuchseiten", "ipv": "VPN, das deine Verbindung verschlüsselt und deine IP-Adresse verbirgt", "aff": "Affiliate-Links"}, "it": {"t": "🤝 Partner ufficiali", "dm": "rimuove i tuoi dati personali dai data broker e dagli elenchi online", "ipv": "VPN che cifra la tua connessione e nasconde il tuo indirizzo IP", "aff": "Link di affiliazione"}, "pt": {"t": "🤝 Parceiros oficiais", "dm": "remove seus dados pessoais de corretores de dados e sites de busca", "ipv": "VPN que criptografa sua conexão e oculta seu endereço IP", "aff": "Links de afiliado"}, "nl": {"t": "🤝 Officiële partners", "dm": "verwijdert je persoonlijke gegevens bij datahandelaren en zoeksites", "ipv": "VPN die je verbinding versleutelt en je IP-adres verbergt", "aff": "Affiliate links"}, "pl": {"t": "🤝 Oficjalni partnerzy", "dm": "usuwa Twoje dane osobowe od brokerów danych i z wyszukiwarek osób", "ipv": "VPN, który szyfruje połączenie i ukrywa Twój adres IP", "aff": "Linki afiliacyjne"}, "tr": {"t": "🤝 Resmi ortaklar", "dm": "kişisel verilerinizi veri simsarlarından ve kişi arama sitelerinden kaldırır", "ipv": "bağlantınızı şifreleyen ve IP adresinizi gizleyen VPN", "aff": "Ortaklık bağlantıları"}, "ru": {"t": "🤝 Официальные партнёры", "dm": "удаляет ваши личные данные у брокеров данных и в онлайн-справочниках", "ipv": "VPN, который шифрует соединение и скрывает ваш IP-адрес", "aff": "Партнёрские ссылки"}, "zh": {"t": "🤝 官方合作伙伴", "dm": "从数据经纪商和人肉搜索网站删除你的个人信息", "ipv": "加密你的连接并隐藏 IP 地址的 VPN", "aff": "联盟链接"}, "ja": {"t": "🤝 公式パートナー", "dm": "データブローカーや人物検索サイトから個人情報を削除", "ipv": "通信を暗号化しIPアドレスを隠すVPN", "aff": "アフィリエイトリンク"}, "ko": {"t": "🤝 공식 파트너", "dm": "데이터 브로커와 인물 검색 사이트에서 개인정보를 삭제", "ipv": "연결을 암호화하고 IP 주소를 숨기는 VPN", "aff": "제휴 링크"}, "hi": {"t": "🤝 आधिकारिक साझेदार", "dm": "डेटा ब्रोकर और पीपल-सर्च साइटों से आपका निजी डेटा हटाता है", "ipv": "VPN जो आपके कनेक्शन को एन्क्रिप्ट करता है और IP पता छिपाता है", "aff": "एफ़िलिएट लिंक"}, "ar": {"t": "🤝 الشركاء الرسميون", "dm": "يحذف بياناتك الشخصية من وسطاء البيانات ومواقع البحث عن الأشخاص", "ipv": "شبكة VPN تُشفّر اتصالك وتُخفي عنوان IP الخاص بك", "aff": "روابط تابعة"}, "id": {"t": "🤝 Mitra resmi", "dm": "menghapus data pribadi Anda dari broker data dan situs pencarian orang", "ipv": "VPN yang mengenkripsi koneksi dan menyembunyikan alamat IP Anda", "aff": "Tautan afiliasi"}, "vi": {"t": "🤝 Đối tác chính thức", "dm": "xóa dữ liệu cá nhân của bạn khỏi các nhà môi giới dữ liệu và trang tìm người", "ipv": "VPN mã hóa kết nối và ẩn địa chỉ IP của bạn", "aff": "Liên kết tiếp thị"}, "th": {"t": "🤝 พันธมิตรอย่างเป็นทางการ", "dm": "ลบข้อมูลส่วนตัวของคุณออกจากนายหน้าข้อมูลและเว็บค้นหาบุคคล", "ipv": "VPN ที่เข้ารหัสการเชื่อมต่อและซ่อนที่อยู่ IP ของคุณ", "aff": "ลิงก์พันธมิตร"}, "uk": {"t": "🤝 Офіційні партнери", "dm": "видаляє ваші особисті дані у брокерів даних і в онлайн-довідниках", "ipv": "VPN, який шифрує з'єднання та приховує вашу IP-адресу", "aff": "Партнерські посилання"}, "sv": {"t": "🤝 Officiella partners", "dm": "tar bort dina personuppgifter från datamäklare och personsöksajter", "ipv": "VPN som krypterar din anslutning och döljer din IP-adress", "aff": "Affiliatelänkar"}, "el": {"t": "🤝 Επίσημοι συνεργάτες", "dm": "αφαιρεί τα προσωπικά σου δεδομένα από data brokers και ιστότοπους αναζήτησης ατόμων", "ipv": "VPN που κρυπτογραφεί τη σύνδεσή σου και κρύβει τη διεύθυνση IP σου", "aff": "Σύνδεσμοι συνεργατών"}, "cs": {"t": "🤝 Oficiální partneři", "dm": "odstraní vaše osobní údaje od datových brokerů a z vyhledávačů osob", "ipv": "VPN, která šifruje vaše připojení a skrývá vaši IP adresu", "aff": "Partnerské odkazy"}, "ro": {"t": "🤝 Parteneri oficiali", "dm": "îți elimină datele personale de la brokerii de date și site-urile de căutare persoane", "ipv": "VPN care îți criptează conexiunea și îți ascunde adresa IP", "aff": "Linkuri afiliate"}};
+(function(){
+  function applyPartner(l){
+    var d=(PARTNER_TR[l]||PARTNER_TR.en);
+    var pt=document.getElementById('pTitle'); if(pt)pt.textContent=d.t;
+    var pd=document.getElementById('pDm'); if(pd)pd.textContent=d.dm;
+    var pi=document.getElementById('pIpv'); if(pi)pi.textContent=d.ipv;
+    var pa=document.getElementById('pAff'); if(pa)pa.textContent=d.aff;
+  }
+  var lang=(document.documentElement.lang||localStorage.getItem('guideLang')||'en').slice(0,2);
+  applyPartner(lang);
+  window.applyPartner=applyPartner;
+})();
+</script>
+<script>
+(function(){
+  var cta = document.getElementById('headInstallCta');
+  if(!cta) return;
+  var ua = navigator.userAgent;
+  if(ua.indexOf('Edg') !== -1){
+    cta.href = 'https://microsoftedge.microsoft.com/addons/detail/maoagfgbdhopoelahkgncponaomjjfki';
+  } else {
+    cta.href = 'https://chromewebstore.google.com/detail/eghdcennpmcmcdjkdnbggkeikkikdhod';
+  }
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/cleantab/sw.js').catch(function(){});});}
+</script>
+</body>
+</html>
