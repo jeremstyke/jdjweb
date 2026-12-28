@@ -1,0 +1,40 @@
+{
+ "name": "JDJWeb",
+ "short_name": "JDJWeb",
+ "id": "/en/",
+ "start_url": "/en/?src=pwa",
+ "scope": "/",
+ "display": "standalone",
+ "lang": "en",
+ "background_color": "#F6F5F1",
+ "theme_color": "#2F5BEA",
+ "description": "All our apps and websites: simple, useful and free.",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Blog",
+   "url": "/en/blog/"
+  },
+  {
+   "name": "News",
+   "url": "/en/blog/news/"
+  }
+ ]
+}

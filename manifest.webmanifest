@@ -1,0 +1,40 @@
+{
+ "name": "JDJWeb",
+ "short_name": "JDJWeb",
+ "id": "/",
+ "start_url": "/?src=pwa",
+ "scope": "/",
+ "display": "standalone",
+ "lang": "fr",
+ "background_color": "#F6F5F1",
+ "theme_color": "#2F5BEA",
+ "description": "Toutes nos applis et nos sites, simples, utiles et gratuits.",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Blog",
+   "url": "/blog/"
+  },
+  {
+   "name": "Actus",
+   "url": "/blog/actus/"
+  }
+ ]
+}
