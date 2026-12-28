@@ -54,21 +54,21 @@ C'est le cœur de JDJWeb : des applis légères, sans inscription obligatoire, q
 |:-:|---|---|:-:|
 | <img src="https://jeremstyke.github.io/jdjweb/logos/cvlibre.png" width="28" alt=""> | [CVLibre](https://cvlibre.com/?src=github) | Créateur de CV et de lettre de motivation gratuit | 🇫🇷 🇬🇧 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/qoaq.png" width="28" alt=""> | [Qui offre à qui](https://qui-offre-a-qui.fr/?src=github) | Tirage au sort de cadeaux en ligne | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/demarches.png" width="28" alt=""> | [PDF Démarches](https://jeremstyke.github.io/jdjweb/pdfdemarches/?src=github) | Modèles de lettres gratuits, prêts à envoyer en PDF | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/qr.png" width="28" alt=""> | [QR Code Panda](https://jeremstyke.github.io/jdjweb/qrcodepanda/?src=github) | Générateur de QR codes gratuit, sans inscription | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/notecork.png" width="28" alt=""> | [NoteCork](https://jeremstyke.github.io/jdjweb/notecork/fr/?src=github) | Livre d'or numérique de mariage et murs de souvenirs | 🇫🇷 🇬🇧 🇪🇸 🇩🇪 🇮🇹 🇵🇹 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/demarches.png" width="28" alt=""> | [PDF Démarches](https://jdjweb.app/pdfdemarches/?src=github) | Modèles de lettres gratuits, prêts à envoyer en PDF | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/qr.png" width="28" alt=""> | [QR Code Panda](https://jdjweb.app/qrcodepanda/?src=github) | Générateur de QR codes gratuit, sans inscription | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/notecork.png" width="28" alt=""> | [NoteCork](https://jdjweb.app/notecork/fr/?src=github) | Livre d'or numérique de mariage et murs de souvenirs | 🇫🇷 🇬🇧 🇪🇸 🇩🇪 🇮🇹 🇵🇹 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/jetbox.png" width="28" alt=""> | [Jetbox Mail](https://jetboxmail.com/?src=github) | Boîte mail jetable | 🇬🇧 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/hoplien.png" width="28" alt=""> | [Hoplien](https://hoplien.fr/?src=github) | Réducteur de liens gratuit | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/surfswap.png" width="28" alt=""> | [SurfSwap](https://jeremstyke.github.io/jdjweb/surfswap/?src=github) | Échange de visites entre sites | 🇬🇧 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/surfswap.png" width="28" alt=""> | [SurfSwap](https://jdjweb.app/surfswap/?src=github) | Échange de visites entre sites | 🇬🇧 |
 
 ### Guides d'achat
 
 | | Site | En bref | Langues |
 |:-:|---|---|:-:|
-| <img src="https://jeremstyke.github.io/jdjweb/logos/oiseaux.png" width="28" alt=""> | [Les oiseaux du jardin](https://jeremstyke.github.io/jdjweb/lesoiseauxdujardin/) | Nourrir, accueillir et reconnaître les oiseaux | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/bebe.png" width="28" alt=""> | [Ma liste bébé](https://jeremstyke.github.io/jdjweb/malistebebe/) | La checklist pour préparer l'arrivée de bébé | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/mariage.png" width="28" alt=""> | [Ma liste mariage](https://jeremstyke.github.io/jdjweb/malistemariage/) | Préparer sa liste de mariage sans rien oublier | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/vieillir.png" width="28" alt=""> | [Vieillir chez soi](https://jeremstyke.github.io/jdjweb/vieillirchezsoi/) | Le matériel pour rester autonome à la maison | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/oiseaux.png" width="28" alt=""> | [Les oiseaux du jardin](https://jdjweb.app/lesoiseauxdujardin/) | Nourrir, accueillir et reconnaître les oiseaux | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/bebe.png" width="28" alt=""> | [Ma liste bébé](https://jdjweb.app/malistebebe/) | La checklist pour préparer l'arrivée de bébé | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/mariage.png" width="28" alt=""> | [Ma liste mariage](https://jdjweb.app/malistemariage/) | Préparer sa liste de mariage sans rien oublier | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/vieillir.png" width="28" alt=""> | [Vieillir chez soi](https://jdjweb.app/vieillirchezsoi/) | Le matériel pour rester autonome à la maison | 🇫🇷 |
 
 ## 💡 Nos principes
 
@@ -121,21 +121,21 @@ This is the heart of JDJWeb: lightweight apps, with no mandatory sign-up, that d
 |:-:|---|---|:-:|
 | <img src="https://jeremstyke.github.io/jdjweb/logos/cvlibre.png" width="28" alt=""> | [CVLibre](https://cvlibre.com/en/?src=github) | Free resume and cover letter builder | 🇫🇷 🇬🇧 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/qoaq.png" width="28" alt=""> | [Qui offre à qui](https://qui-offre-a-qui.fr/?src=github) | Online gift exchange draw | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/demarches.png" width="28" alt=""> | [PDF Démarches](https://jeremstyke.github.io/jdjweb/pdfdemarches/?src=github) | Free letter templates, ready to send as PDF | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/qr.png" width="28" alt=""> | [QR Code Panda](https://jeremstyke.github.io/jdjweb/qrcodepanda/?src=github) | Free QR code generator, no sign-up | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/notecork.png" width="28" alt=""> | [NoteCork](https://jeremstyke.github.io/jdjweb/notecork/?src=github) | Digital wedding guestbook and memory walls | 🇫🇷 🇬🇧 🇪🇸 🇩🇪 🇮🇹 🇵🇹 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/demarches.png" width="28" alt=""> | [PDF Démarches](https://jdjweb.app/pdfdemarches/?src=github) | Free letter templates, ready to send as PDF | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/qr.png" width="28" alt=""> | [QR Code Panda](https://jdjweb.app/qrcodepanda/?src=github) | Free QR code generator, no sign-up | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/notecork.png" width="28" alt=""> | [NoteCork](https://jdjweb.app/notecork/?src=github) | Digital wedding guestbook and memory walls | 🇫🇷 🇬🇧 🇪🇸 🇩🇪 🇮🇹 🇵🇹 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/jetbox.png" width="28" alt=""> | [Jetbox Mail](https://jetboxmail.com/?src=github) | Disposable inbox | 🇬🇧 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/hoplien.png" width="28" alt=""> | [Hoplien](https://hoplien.fr/?src=github) | Free link shortener | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/surfswap.png" width="28" alt=""> | [SurfSwap](https://jeremstyke.github.io/jdjweb/surfswap/?src=github) | Traffic exchange between websites | 🇬🇧 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/surfswap.png" width="28" alt=""> | [SurfSwap](https://jdjweb.app/surfswap/?src=github) | Traffic exchange between websites | 🇬🇧 |
 
 ### Buying guides
 
 | | Website | In short | Languages |
 |:-:|---|---|:-:|
-| <img src="https://jeremstyke.github.io/jdjweb/logos/oiseaux.png" width="28" alt=""> | [Les oiseaux du jardin](https://jeremstyke.github.io/jdjweb/lesoiseauxdujardin/) | Feeding, welcoming and identifying garden birds | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/bebe.png" width="28" alt=""> | [Ma liste bébé](https://jeremstyke.github.io/jdjweb/malistebebe/) | The checklist to get ready for a new baby | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/mariage.png" width="28" alt=""> | [Ma liste mariage](https://jeremstyke.github.io/jdjweb/malistemariage/) | Build your wedding registry without forgetting anything | 🇫🇷 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/vieillir.png" width="28" alt=""> | [Vieillir chez soi](https://jeremstyke.github.io/jdjweb/vieillirchezsoi/) | Equipment to stay independent at home | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/oiseaux.png" width="28" alt=""> | [Les oiseaux du jardin](https://jdjweb.app/lesoiseauxdujardin/) | Feeding, welcoming and identifying garden birds | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/bebe.png" width="28" alt=""> | [Ma liste bébé](https://jdjweb.app/malistebebe/) | The checklist to get ready for a new baby | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/mariage.png" width="28" alt=""> | [Ma liste mariage](https://jdjweb.app/malistemariage/) | Build your wedding registry without forgetting anything | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/vieillir.png" width="28" alt=""> | [Vieillir chez soi](https://jdjweb.app/vieillirchezsoi/) | Equipment to stay independent at home | 🇫🇷 |
 
 ## 💡 Our principles
 
