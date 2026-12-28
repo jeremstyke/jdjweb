@@ -62,3 +62,6 @@
 ## Du même éditeur
 - [CVLibre](https://cvlibre.com/): créateur de CV gratuit.
 - [Qui offre à qui](https://qui-offre-a-qui.fr/): tirage au sort de cadeaux gratuit.
+
+## JDJWeb
+- Ce site fait partie de JDJWeb (https://jdjweb.app/), qui réunit des outils, des guides et des applis gratuits. Liste complète : https://jdjweb.app/llms.txt

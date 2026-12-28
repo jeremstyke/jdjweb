@@ -59,3 +59,6 @@
 ## Contact
 
 contact@hoplien.fr
+
+## JDJWeb
+- Ce site fait partie de JDJWeb (https://jdjweb.app/), qui réunit des outils, des guides et des applis gratuits. Liste complète : https://jdjweb.app/llms.txt

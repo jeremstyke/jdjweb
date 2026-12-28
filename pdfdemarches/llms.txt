@@ -70,3 +70,6 @@
 - [Résilier un abonnement SFR (box ou mobile)](https://jdjweb.app/pdfdemarches/resilier/sfr/): Résilier une box SFR ou un forfait mobile SFR : adresse de résiliation, délai de 10 jours, frais d'engagement, RIO. Lettre de résiliation gratuite à remplir.
 - [Résilier Sosh (forfait mobile ou box)](https://jdjweb.app/pdfdemarches/resilier/sosh/): Résilier un forfait mobile Sosh ou la box Sosh : en ligne depuis l'espace client, RIO, frais de la box, adresse de résiliation. Lettre gratuite à remplir.
 - [Résilier son abonnement Vita Liberté](https://jdjweb.app/pdfdemarches/resilier/vita-liberte/): Résilier Vita Liberté : formules Freedom sans engagement, Classique et Full avec engagement, préavis de deux mois, lettre au club. Lettre gratuite.
+
+## JDJWeb
+- Ce site fait partie de JDJWeb (https://jdjweb.app/), qui réunit des outils, des guides et des applis gratuits. Liste complète : https://jdjweb.app/llms.txt

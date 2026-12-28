@@ -102,3 +102,6 @@ Des photos (10 Mo), des vidéos jusqu'à 3 minutes (compressées automatiquement
 
 ### Est-ce une alternative à Padlet ?
 Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.
+
+## JDJWeb
+- Ce site fait partie de JDJWeb (https://jdjweb.app/), qui réunit des outils, des guides et des applis gratuits. Liste complète : https://jdjweb.app/llms.txt

@@ -79,3 +79,6 @@ Langue : français
 - [À propos | Ma liste mariage](https://jdjweb.app/malistemariage/a-propos/): Qui écrit Ma liste mariage, d'où viennent nos conseils et comment le site est financé.
 - [Mentions légales | Ma liste mariage](https://jdjweb.app/malistemariage/mentions-legales/): Mentions légales du site Ma liste mariage.
 - [Confidentialité | Ma liste mariage](https://jdjweb.app/malistemariage/confidentialite/): Politique de confidentialité de Ma liste mariage : checklist sans inscription, sans inscription ni compte.
+
+## JDJWeb
+- Ce site fait partie de JDJWeb (https://jdjweb.app/), qui réunit des outils, des guides et des applis gratuits. Liste complète : https://jdjweb.app/llms.txt

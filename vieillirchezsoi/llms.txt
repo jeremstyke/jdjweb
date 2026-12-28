@@ -86,3 +86,6 @@ Langue : français
 - [Publicité et partenariats sur Vieillir chez soi](https://jdjweb.app/vieillirchezsoi/publicite-partenariats/): Marques, fabricants, services d'aide à domicile : découvrez comment travailler avec Vieillir chez soi, site de conseils sur le maintien à domicile des seniors.
 - [Mentions légales](https://jdjweb.app/vieillirchezsoi/mentions-legales/): Mentions légales du site Vieillir chez soi.
 - [Confidentialité](https://jdjweb.app/vieillirchezsoi/confidentialite/): Données collectées par le site Vieillir chez soi.
+
+## JDJWeb
+- Ce site fait partie de JDJWeb (https://jdjweb.app/), qui réunit des outils, des guides et des applis gratuits. Liste complète : https://jdjweb.app/llms.txt

@@ -43,3 +43,6 @@ All tools are free, run entirely in the browser, and store no data.
 
 - [Chrome Web Store](https://chromewebstore.google.com/detail/eghdcennpmcmcdjkdnbggkeikkikdhod): Install the free CleanTab extension on Chrome.
 - [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/maoagfgbdhopoelahkgncponaomjjfki): Install the free CleanTab extension on Edge.
+
+## JDJWeb
+- Ce site fait partie de JDJWeb (https://jdjweb.app/), qui réunit des outils, des guides et des applis gratuits. Liste complète : https://jdjweb.app/llms.txt
