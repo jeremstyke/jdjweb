@@ -58,7 +58,7 @@ C'est le cœur de JDJWeb : des applis légères, sans inscription obligatoire, q
 | <img src="https://jeremstyke.github.io/jdjweb/logos/qr.png" width="28" alt=""> | [QR Code Panda](https://jdjweb.app/qrcodepanda/?src=github) | Générateur de QR codes gratuit, sans inscription | 🇫🇷 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/notecork.png" width="28" alt=""> | [NoteCork](https://jdjweb.app/notecork/fr/?src=github) | Livre d'or numérique de mariage et murs de souvenirs | 🇫🇷 🇬🇧 🇪🇸 🇩🇪 🇮🇹 🇵🇹 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/jetbox.png" width="28" alt=""> | [Jetbox Mail](https://jetboxmail.com/?src=github) | Boîte mail jetable | 🇬🇧 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/hoplien.png" width="28" alt=""> | [Hoplien](https://hoplien.fr/?src=github) | Réducteur de liens gratuit | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/hoplien.png" width="28" alt=""> | [Hoplien](https://jdjweb.app/hoplien/?src=github) | Réducteur de liens gratuit | 🇫🇷 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/surfswap.png" width="28" alt=""> | [SurfSwap](https://jdjweb.app/surfswap/?src=github) | Échange de visites entre sites | 🇬🇧 |
 
 ### Guides d'achat
@@ -125,7 +125,7 @@ This is the heart of JDJWeb: lightweight apps, with no mandatory sign-up, that d
 | <img src="https://jeremstyke.github.io/jdjweb/logos/qr.png" width="28" alt=""> | [QR Code Panda](https://jdjweb.app/qrcodepanda/?src=github) | Free QR code generator, no sign-up | 🇫🇷 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/notecork.png" width="28" alt=""> | [NoteCork](https://jdjweb.app/notecork/?src=github) | Digital wedding guestbook and memory walls | 🇫🇷 🇬🇧 🇪🇸 🇩🇪 🇮🇹 🇵🇹 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/jetbox.png" width="28" alt=""> | [Jetbox Mail](https://jetboxmail.com/?src=github) | Disposable inbox | 🇬🇧 |
-| <img src="https://jeremstyke.github.io/jdjweb/logos/hoplien.png" width="28" alt=""> | [Hoplien](https://hoplien.fr/?src=github) | Free link shortener | 🇫🇷 |
+| <img src="https://jeremstyke.github.io/jdjweb/logos/hoplien.png" width="28" alt=""> | [Hoplien](https://jdjweb.app/hoplien/?src=github) | Free link shortener | 🇫🇷 |
 | <img src="https://jeremstyke.github.io/jdjweb/logos/surfswap.png" width="28" alt=""> | [SurfSwap](https://jdjweb.app/surfswap/?src=github) | Traffic exchange between websites | 🇬🇧 |
 
 ### Buying guides
