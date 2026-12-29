@@ -1080,3 +1080,53 @@ body.mn-ouvert{overflow:hidden}
 /* champs façon iOS : pas de cadre bleu quand on écrit */
 .tg-in:focus,.tg-in:focus-visible,.tg-carte input:focus,.tg-carte textarea:focus,.msg-qui input:focus,#dump:focus,#slTexte:focus{outline:none!important;box-shadow:none!important}
 .mn-vis .tg-l:focus-visible{outline:none}
+
+/* menu + dans les conversations */
+.sl-bas{position:relative}
+.sl-act-m{position:absolute;left:8px;bottom:calc(100% + 6px);z-index:8;background:#fff;border-radius:16px;box-shadow:0 10px 34px rgba(13,13,20,.18);padding:6px;min-width:250px}
+.sl-act-m button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px;border-radius:10px;font-size:16px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}
+.sl-act-m button:active{background:#F2F2F7}
+.sl-act-m svg{width:22px;height:22px;color:var(--iris);flex:none}
+/* sondage */
+.sd{min-width:240px;max-width:300px}
+.sd-q{margin:2px 0 2px;font-weight:700;font-size:16px}
+.sd-m{margin:0 0 8px;font-size:12.5px;opacity:.7}
+.sd-o{position:relative;display:flex;align-items:center;gap:8px;width:100%;border:1.5px solid rgba(79,70,229,.25);background:rgba(255,255,255,.6);border-radius:12px;padding:10px 12px;margin:0 0 6px;font-size:15px;color:inherit;text-align:left;overflow:hidden;cursor:pointer}
+.sd-o .sd-b{position:absolute;left:0;top:0;bottom:0;background:rgba(79,70,229,.14);transition:width .35s ease}
+.sd-o>span:not(.sd-b){position:relative}
+.sd-c{width:18px;font-weight:800;color:var(--iris)}
+.sd-t{flex:1}
+.sd-p{font-weight:700;font-size:13.5px}
+.sd-o.mien{border-color:var(--iris)}
+.sd-o.gagne .sd-t{font-weight:800}
+.sd-f{margin:4px 0 0;font-size:12.5px;opacity:.75}
+.sd-f .lien{font-size:12.5px;padding:0}
+.bl.moi .sd-o{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff}
+.bl.moi .sd-o .sd-b{background:rgba(255,255,255,.25)}
+.bl.moi .sd-c,.bl.moi .sd-f .lien{color:#fff}
+.bl.moi .sd-o.mien{border-color:#fff}
+.sd-plus{display:block;margin:6px 16px 14px;color:var(--iris);font-weight:600}
+/* canal et groupe liés */
+.sl-lie{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#fff;padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
+.sl-lie-i{width:32px;height:32px;border-radius:50%;background:var(--irisL);color:var(--iris);display:flex;align-items:center;justify-content:center;flex:none}
+.sl-lie-i svg{width:18px;height:18px}
+.sl-lie-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.sl-lie-t b{font-size:14px;color:var(--iris)}
+.sl-lie-t small{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-lie em{color:var(--soft);font-style:normal;font-size:20px}
+body.vue-fixe #slLie{flex:none}
+.sl-disc{display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px 4px;border:0;background:#fff;color:var(--iris);font-weight:600;font-size:13.5px;padding:6px 12px;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.08);cursor:pointer}
+.sl-disc svg{width:16px;height:16px}
+#sdFeuille{position:fixed;inset:0;z-index:20;display:flex!important;align-items:flex-end;justify-content:center;top:var(--vvt,0px)!important;bottom:auto!important;height:var(--vvh,100dvh)!important}
+#sdFeuille[hidden]{display:none!important}
+
+/* une seule liste, pas de barre du bas : Réglages derrière ma photo, filtres en haut */
+.msg-tabs{display:none!important}
+body.vue-tabs .pad{padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
+.tg-moi{width:38px;height:38px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer;justify-self:start;display:flex;align-items:center;justify-content:center}
+.tg-moi .av{width:36px!important;height:36px!important;font-size:14px!important}
+.msg-filtres{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px 0 6px;padding:0 2px}
+.msg-filtres::-webkit-scrollbar{display:none}
+.msg-filtres button{flex:none;border:0;background:#EBEBF0;color:var(--ink);font-weight:600;font-size:14.5px;padding:7px 14px;border-radius:16px;cursor:pointer}
+.msg-filtres button.on{background:var(--ink);color:#fff}
+.msg-filtres{padding:0 14px!important;margin:4px -2px 8px!important}

@@ -13,7 +13,7 @@
 <meta property="og:title" content="Oyla">
 <meta property="og:description" content="Discute avec tes amis, tes groupes et l'IA. Simple et gratuit.">
 <meta property="og:image" content="https://jdjweb.app/videtatete/og.png">
-<link rel="stylesheet" href="app.css?v=31">
+<link rel="stylesheet" href="app.css?v=33">
 </head>
 <body>
 <div class="app" id="app">
@@ -331,8 +331,9 @@
 
   <main class="view" id="v-messages" data-view="messages" hidden>
     <div class="pad msgpad">
-      <div class="wa-tete"><span class="tg-vide" aria-hidden="true"></span><h1>Messages</h1><button type="button" class="tg-rond" id="msgNouvBtn2" aria-label="Créer un groupe ou un canal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></button><button type="button" class="tg-rond bleu" id="msgNouvBtn" aria-label="Nouvelle conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h4l10-10-4-4L5 15z"/><path d="M13 7l4 4"/><path d="M4 4h7M4 4v7" opacity=".0"/></svg></button></div>
+      <div class="wa-tete"><button type="button" class="tg-moi" id="msgMoi" data-onglet="profil" aria-label="Réglages"></button><h1>Messages</h1><button type="button" class="tg-rond bleu" id="msgNouvBtn" aria-label="Nouvelle conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h4l10-10-4-4L5 15z"/><path d="M13 7l4 4"/><path d="M4 4h7M4 4v7" opacity=".0"/></svg></button></div>
       <label class="msg-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="msgCherche" placeholder="Rechercher" autocomplete="off" enterkeyhint="search"></label>
+      <div class="msg-filtres" role="tablist"><button type="button" data-onglet="tout" class="on">Tout</button><button type="button" data-onglet="duo">Privés</button><button type="button" data-onglet="groupe">Groupes</button><button type="button" data-onglet="canal">Canaux</button></div>
       <div class="msg-nouv" id="msgNouv" hidden><div class="mn-bg" data-nouvx></div><div class="mn-feuille">
         <div class="mn-tete"><button type="button" class="mn-g" data-nouvx id="mnAnnuler">Annuler</button><button type="button" class="mn-g" id="mnRetour" hidden>‹ Retour</button><b id="mnTitre">Nouveau message</b><button type="button" class="mn-d" id="nouvOk" hidden>Créer</button></div>
         <div id="mnE1">
@@ -352,18 +353,13 @@
             <button type="button" class="tg-l" data-vis="public"><span>Public<small>Tout le monde le trouve avec son @nom</small></span><em class="ck">✓</em></button>
           </div>
           <div class="tg-carte" id="nouvHbox" hidden><span class="pf-at tg-in"><b>@</b><input id="nouvH" maxlength="30" placeholder="nom_public" autocapitalize="off" autocorrect="off" spellcheck="false"></span></div>
+          <div class="tg-carte"><label class="tg-l tir-p"><span id="nouvLierT">Créer aussi un canal d'annonces</span><input type="checkbox" id="nouvLier"></label></div>
           <p class="tg-aide" id="nouvVisAide">Tu pourras changer ce choix plus tard.</p>
         </div>
       </div></div>
-<div class="msg-nouv" id="tirFeuille" hidden><div class="mn-bg" data-tirx></div><div class="mn-feuille">
-        <div class="mn-tete"><button type="button" class="mn-g" data-tirx>Annuler</button><b>Tirage au sort</b><button type="button" class="mn-d" id="tirGo">Lancer</button></div>
-        <div class="tg-carte tir-in"><input id="tirNom" class="tg-in" maxlength="60" placeholder="Nom (ex. Noël en famille)"><input id="tirBudget" class="tg-in" maxlength="30" placeholder="Budget (ex. 20 €)"><input id="tirDate" class="tg-in" maxlength="40" placeholder="Date de l'échange (ex. 24 décembre)"><input id="tirMot" class="tg-in" maxlength="300" placeholder="Un mot pour tout le monde (facultatif)"></div>
-        <p class="tg-lab">Participants <span id="tirN"></span></p>
-        <div class="tg-carte tir-liste"><label class="tg-l tir-p"><span>Je participe aussi</span><input type="checkbox" id="tirMoi" checked></label><div id="tirAmis"></div></div>
-        <label class="msg-qui tir-ch"><span>🔎</span><input id="tirQui" placeholder="Ajouter : @nom, téléphone ou e-mail" inputmode="email" autocapitalize="off" autocorrect="off" autocomplete="off"></label>
-        <div id="tirRes"></div>
-        <p class="tg-aide">Chacun reçoit en message privé le nom de la personne à qui il offre un cadeau. Personne d'autre ne le voit, même pas toi. Un groupe est créé pour en parler.</p>
-      </div></div>
+
+
+      
             <div class="sl-panneau pf-autre" id="pfAutre2" hidden></div>
       <div id="msgListe"></div>
     </div>
@@ -372,13 +368,14 @@
   <main class="view" id="v-salon" data-view="salon" hidden>
     <div class="pad slpad">
       <div class="sl-tete"><button type="button" class="tg-pill back" data-go="messages" aria-label="Retour aux messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><i class="nl" id="slNl" hidden></i></button><button type="button" class="sl-titre" id="slTitreB"><span class="sl-tt"><b id="slNom"></b><small id="slSous"></small></span></button><button type="button" class="sl-avb" id="slInfos" aria-label="Infos"><span id="slAv"></span></button></div>
+      <button type="button" class="sl-lie" id="slLie" hidden><span class="sl-lie-i"></span><span class="sl-lie-t"><b id="slLieN"></b><small id="slLieT"></small></span><em>›</em></button>
       <button type="button" class="sl-ep" id="slEp" hidden><span>📌</span><span id="slEpT"></span></button>
       <div class="sl-panneau" id="slPanneau" hidden></div>
       <div class="sl-fil" id="slFil"></div>
       <div class="sl-bas">
         <div class="sl-rep" id="slRep" hidden></div>
         <div class="sl-rec" id="slRec" hidden><span class="pt"></span><b id="slRecT">0:00</b><span>Enregistrement...</span><button type="button" class="lien rouge" id="slRecX">Annuler</button><button type="button" class="btn main petit" id="slRecOk">Envoyer</button></div>
-        <div class="sl-compose" id="slCompose"><button type="button" class="sl-jt" id="slJoint" aria-label="Envoyer une photo ou un fichier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7-7l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4l8.2-8.2"/></svg></button><input type="file" id="slFichier" multiple hidden><div class="sl-pill"><textarea id="slTexte" rows="1" placeholder="Message" maxlength="4000"></textarea><button type="button" class="sl-iab" id="slIa" title="Demander à l'IA">@IA</button></div><button type="button" class="sl-env" id="slEnvoi" aria-label="Envoyer">➤</button></div>
+        <div class="sl-compose" id="slCompose"><button type="button" class="sl-jt" id="slJoint" aria-label="Photo, fichier, sondage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="sl-act-m" id="slActM" hidden></div><input type="file" id="slFichier" multiple hidden><div class="sl-pill"><textarea id="slTexte" rows="1" placeholder="Message" maxlength="4000"></textarea><button type="button" class="sl-iab" id="slIa" title="Demander à l'IA">@IA</button></div><button type="button" class="sl-env" id="slEnvoi" aria-label="Envoyer">➤</button></div>
         <p class="sl-lecture" id="slLecture" hidden>Seuls les admins publient dans ce canal.</p>
       </div>
     </div>
@@ -386,6 +383,23 @@
     <div class="sl-zoom" id="slZoom" hidden></div>
   </main>
 
+    <div class="msg-nouv" id="sdFeuille" hidden><div class="mn-bg" data-sdx></div><div class="mn-feuille">
+        <div class="mn-tete"><button type="button" class="mn-g" data-sdx>Annuler</button><b>Sondage</b><button type="button" class="mn-d" id="sdGo">Envoyer</button></div>
+        <div class="tg-carte tir-in"><input id="sdQ" class="tg-in" maxlength="200" placeholder="Pose ta question"></div>
+        <p class="tg-lab">Réponses</p>
+        <div class="tg-carte tir-in" id="sdOpts"></div>
+        <button type="button" class="lien sd-plus" id="sdAjout">+ Ajouter une réponse</button>
+        <div class="tg-carte"><label class="tg-l tir-p"><span>Plusieurs réponses possibles</span><input type="checkbox" id="sdMulti"></label></div>
+      </div></div>
+    <div class="msg-nouv" id="tirFeuille" hidden><div class="mn-bg" data-tirx></div><div class="mn-feuille">
+        <div class="mn-tete"><button type="button" class="mn-g" data-tirx>Annuler</button><b>Tirage au sort</b><button type="button" class="mn-d" id="tirGo">Lancer</button></div>
+        <div class="tg-carte tir-in"><input id="tirNom" class="tg-in" maxlength="60" placeholder="Nom (ex. Noël en famille)"><input id="tirBudget" class="tg-in" maxlength="30" placeholder="Budget (ex. 20 €)"><input id="tirDate" class="tg-in" maxlength="40" placeholder="Date de l'échange (ex. 24 décembre)"><input id="tirMot" class="tg-in" maxlength="300" placeholder="Un mot pour tout le monde (facultatif)"></div>
+        <p class="tg-lab">Participants <span id="tirN"></span></p>
+        <div class="tg-carte tir-liste"><label class="tg-l tir-p"><span>Je participe aussi</span><input type="checkbox" id="tirMoi" checked></label><div id="tirAmis"></div></div>
+        <label class="msg-qui tir-ch"><span>🔎</span><input id="tirQui" placeholder="Ajouter : @nom, téléphone ou e-mail" inputmode="email" autocapitalize="off" autocorrect="off" autocomplete="off"></label>
+        <div id="tirRes"></div>
+        <p class="tg-aide">Chacun reçoit en message privé le nom de la personne à qui il offre un cadeau. Personne d'autre ne le voit, même pas toi. Un groupe est créé pour en parler.</p>
+      </div></div>
     <nav class="msg-tabs" aria-label="Messages">
       <button type="button" data-onglet="tout" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Discussions</button>
       <button type="button" data-onglet="groupe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14.5 14.2c3.3-.6 6.5 1.4 6.5 4.8"/></svg>Groupes</button>
@@ -395,7 +409,7 @@
 
   <!-- MON PROFIL -->
   <main class="view" id="v-profil" data-view="profil" hidden>
-    <div class="wa-tete"><span class="tg-vide" aria-hidden="true"></span><h1>Réglages</h1><button type="button" class="tg-pill" id="pfModif">Modifier</button></div>
+    <div class="wa-tete"><button type="button" class="tg-pill back" data-go="messages" aria-label="Retour aux messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Réglages</h1><button type="button" class="tg-pill" id="pfModif">Modifier</button></div>
     <div class="pf-zone" id="pfZone"></div>
   </main>
 
@@ -493,13 +507,13 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=34"></script>
+<script src="app.js?v=35"></script>
 <script src="cv.js?v=3"></script>
 <script src="langue.js?v=2"></script>
 <script src="outils.js?v=3"></script>
 <script src="qrpro.js?v=1"></script>
 <script src="sync.js?v=2"></script>
-<script src="chat.js?v=12"></script>
+<script src="chat.js?v=14"></script>
 <script src="installer.js?v=4"></script>
 </body>
 </html>

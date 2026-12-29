@@ -162,7 +162,7 @@
   var cur = "assistant";
   var TAB = {};
   function go(v, push) {
-    if (!document.getElementById("v-" + v)) v = "assistant";
+    if (!document.getElementById("v-" + v) || v === "assistant") v = "messages";
     cur = v;
     document.body.classList.toggle("vue-msg", v === "messages" || v === "salon" || v === "assistant"); document.body.classList.toggle("vue-tabs", v === "messages" || v === "profil"); document.body.classList.toggle("vue-fixe", v === "salon" || v === "assistant"); document.body.classList.toggle("vue-moi", v === "moi" || v === "bienvenue"); document.body.classList.toggle("vue-msg", ["messages", "salon", "assistant", "profil"].indexOf(v) >= 0);
     $$(".view").forEach(function (el) { el.hidden = el.dataset.view !== v; });
@@ -608,7 +608,7 @@
     });
     return true;
   }
-  $("#invitGo").addEventListener("click", function () { history.replaceState(null, "", location.pathname); go("assistant"); });
+  $("#invitGo").addEventListener("click", function () { history.replaceState(null, "", location.pathname); go("messages"); });
 
 
   /* ---------- bouton + : tout ce que l'assistant sait faire ---------- */
