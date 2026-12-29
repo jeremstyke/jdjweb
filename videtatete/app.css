@@ -1077,3 +1077,6 @@ body.vue-msg .bl.moi .voc-d{color:rgba(255,255,255,.85)!important}
 #msgNouv,#tirFeuille{top:var(--vvt,0px)!important;bottom:auto!important;height:var(--vvh,100dvh)!important}
 .mn-feuille{height:calc(100% - 10px)!important;max-height:calc(100% - 10px)!important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 body.mn-ouvert{overflow:hidden}
+/* champs façon iOS : pas de cadre bleu quand on écrit */
+.tg-in:focus,.tg-in:focus-visible,.tg-carte input:focus,.tg-carte textarea:focus,.msg-qui input:focus,#dump:focus,#slTexte:focus{outline:none!important;box-shadow:none!important}
+.mn-vis .tg-l:focus-visible{outline:none}
