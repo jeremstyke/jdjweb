@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Vide ta tête">
 <meta property="og:description" content="Vide ta tête, je m'occupe du reste.">
-<meta property="og:image" content="og.png">
+<meta property="og:image" content="https://jdjweb.app/videtatete/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=19">
+<link rel="stylesheet" href="app.css?v=20">
 </head>
 <body>
 <div class="app" id="app">
@@ -317,27 +317,51 @@
 
   <!-- MESSAGES : accueil de l'appli -->
   <main class="view" id="v-messages" data-view="messages" hidden>
-    <div class="pad">
-      <div class="msg-tete"><h1>Messages</h1><button type="button" class="btn main petit" id="msgNouvBtn">+ Nouveau</button></div>
+    <div class="pad msgpad">
+      <div class="msg-tete"><h1>Messages</h1><button type="button" class="btn main petit" id="msgNouvBtn">+ Nouveau</button><button type="button" class="msg-moi" id="msgMoi" aria-label="Mon profil"><span class="av petit">🙂</span></button></div>
+      <div class="msg-ch"><input type="search" id="msgCherche" placeholder="Rechercher une conversation, un ami, un canal" autocomplete="off" enterkeyhint="search"></div>
       <div class="msg-nouv" id="msgNouv" hidden>
-        <button type="button" data-nouv="duo"><span>💬</span><b>Discuter avec un ami</b><small>Conversation privée à deux</small></button>
+        <label class="msg-qui"><span>🔎</span><input id="nouvQui" placeholder="Trouver un ami par son nom" autocomplete="off"></label>
+        <div id="nouvRes"></div>
+        <button type="button" data-nouv="duo"><span>🔗</span><b>Inviter un ami avec un lien</b><small>Il n'a pas encore l'appli ? Envoie-lui le lien</small></button>
         <button type="button" data-nouv="groupe"><span>👥</span><b>Créer un groupe</b><small>Tout le monde écrit, l'IA aide si on l'appelle</small></button>
         <button type="button" data-nouv="canal"><span>📣</span><b>Créer un canal</b><small>Tu publies, les abonnés lisent</small></button>
-        <div id="nouvForm" hidden><input id="nouvNom" maxlength="60" placeholder="Nom du groupe"><textarea id="nouvDesc" rows="2" maxlength="300" placeholder="Description (option)" hidden></textarea><button type="button" class="btn main" id="nouvOk">Créer</button></div>
+        <div id="nouvForm" hidden><input id="nouvNom" maxlength="60" placeholder="Nom du groupe"><span class="pf-at"><b>@</b><input id="nouvH" maxlength="30" placeholder="lien perso (option) : ex. copains_foot" autocapitalize="off" autocorrect="off" spellcheck="false"></span><textarea id="nouvDesc" rows="2" maxlength="300" placeholder="Description (option)" hidden></textarea><button type="button" class="btn main" id="nouvOk">Créer</button></div>
       </div>
+      <div class="sl-panneau pf-autre" id="pfAutre2" hidden></div>
       <div id="msgListe"></div>
     </div>
+    <nav class="msg-tabs" aria-label="Messages">
+      <button type="button" data-onglet="tout" class="on"><span>💬</span>Discussions</button>
+      <button type="button" data-onglet="groupe"><span>👥</span>Groupes</button>
+      <button type="button" data-onglet="canal"><span>📣</span>Canaux</button>
+      <button type="button" data-onglet="ia"><span>✨</span>IA</button>
+    </nav>
   </main>
 
-  <!-- UNE CONVERSATION -->
   <main class="view" id="v-salon" data-view="salon" hidden>
     <div class="pad slpad">
-      <div class="sl-tete"><button type="button" class="lien back" data-go="messages">Messages</button><div class="sl-titre"><b id="slNom"></b><small id="slSous"></small></div><button type="button" class="cal" id="slInfos">Infos</button></div>
+      <div class="sl-tete"><button type="button" class="lien back" data-go="messages" aria-label="Retour aux messages">‹</button><button type="button" class="sl-titre" id="slTitreB"><span id="slAv"></span><span class="sl-tt"><b id="slNom"></b><small id="slSous"></small></span></button><button type="button" class="cal" id="slInfos">Infos</button></div>
+      <button type="button" class="sl-ep" id="slEp" hidden><span>📌</span><span id="slEpT"></span></button>
       <div class="sl-panneau" id="slPanneau" hidden></div>
       <div class="sl-fil" id="slFil"></div>
-      <p class="sl-ia" id="slIaAttente" hidden>✨ L'IA écrit...</p>
-      <div class="sl-compose" id="slCompose"><button type="button" class="sl-iab" id="slIa" title="Demander à l'IA">@IA</button><textarea id="slTexte" rows="1" placeholder="Message" maxlength="4000"></textarea><button type="button" class="sl-env" id="slEnvoi" aria-label="Envoyer">➤</button></div>
-      <p class="sl-lecture" id="slLecture" hidden>Seuls les admins publient dans ce canal.</p>
+      <div class="sl-bas">
+        <div class="sl-rep" id="slRep" hidden></div>
+        <div class="sl-rec" id="slRec" hidden><span class="pt"></span><b id="slRecT">0:00</b><span>Enregistrement...</span><button type="button" class="lien rouge" id="slRecX">Annuler</button><button type="button" class="btn main petit" id="slRecOk">Envoyer</button></div>
+        <div class="sl-compose" id="slCompose"><button type="button" class="sl-jt" id="slJoint" aria-label="Envoyer une photo ou un fichier">📎</button><input type="file" id="slFichier" multiple hidden><button type="button" class="sl-iab" id="slIa" title="Demander à l'IA">@IA</button><textarea id="slTexte" rows="1" placeholder="Message" maxlength="4000"></textarea><button type="button" class="sl-env" id="slEnvoi" aria-label="Envoyer">➤</button></div>
+        <p class="sl-lecture" id="slLecture" hidden>Seuls les admins publient dans ce canal.</p>
+      </div>
+    </div>
+    <div class="sl-menu" id="slMenu" hidden></div>
+    <div class="sl-zoom" id="slZoom" hidden></div>
+  </main>
+
+  <!-- MON PROFIL -->
+  <main class="view" id="v-profil" data-view="profil" hidden>
+    <div class="pad">
+      <div class="cv-top"><button type="button" class="lien back" data-go="messages">Messages</button></div>
+      <h1>Mon profil</h1>
+      <div class="pf-zone" id="pfZone"></div>
     </div>
   </main>
 
@@ -435,12 +459,13 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 <script src="cv.js?v=3"></script>
 <script src="langue.js?v=2"></script>
 <script src="outils.js?v=3"></script>
 <script src="qrpro.js?v=1"></script>
 <script src="sync.js?v=1"></script>
-<script src="chat.js?v=2"></script>
+<script src="chat.js?v=3"></script>
+<script src="installer.js?v=1"></script>
 </body>
 </html>

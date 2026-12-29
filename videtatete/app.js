@@ -172,6 +172,8 @@
     if (v === "projets") renderPageProjets();
     if (v === "qr" && window.VTT.qrVue) window.VTT.qrVue();
     if (v === "messages" && window.VTT.messagesVue) window.VTT.messagesVue();
+    if (window.VTT.quitteVue) window.VTT.quitteVue(v);
+    if (v === "profil" && window.VTT.profilVue) window.VTT.profilVue();
     if (v === "outil" && window.VTT.outilVue) window.VTT.outilVue();
     if (push !== false && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
     if (v !== "assistant") window.scrollTo(0, 0); else bas(true);
@@ -1104,12 +1106,8 @@
 
   /* ======================= iPhone et installation ======================= */
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  if (ios && !S.iosHide) $("#iosBar").hidden = false;
-  $("#iosClose").addEventListener("click", function () { $("#iosBar").hidden = true; S.iosHide = true; save(); });
-  var promptEv = null;
-  window.addEventListener("beforeinstallprompt", function (e) { if (ios) return; e.preventDefault(); promptEv = e; $("#installBtn").hidden = false; });
-  $("#installBtn").addEventListener("click", function () { if (!promptEv) return; promptEv.prompt(); promptEv = null; $("#installBtn").hidden = true; });
-  if (!ios && "serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  $("#iosClose").addEventListener("click", function () { $("#iosBar").hidden = true; });
+  // installation et notifications : installer.js
 
   /* ======================= rendu ======================= */
   function rappelJour() {
@@ -1130,7 +1128,7 @@
   }
   save(); renderEsp(); grow();
   var h0 = (location.hash || "").slice(1);
-  if (!ouvrirLien() && !/^i=/.test(h0)) go(document.getElementById("v-" + h0) && ["salon", "invite", "partie", "partage", "outil", "projet"].indexOf(h0) < 0 ? h0 : "messages", false);
+  if (!ouvrirLien() && !/^(i=|@|s=)/.test(h0)) go(document.getElementById("v-" + h0) && ["salon", "invite", "partie", "partage", "outil", "projet"].indexOf(h0) < 0 ? h0 : "messages", false);
   window.addEventListener("hashchange", function () { ouvrirLien(); });
   rappelJour();
   if (S.tok) sync();
