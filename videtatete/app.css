@@ -322,4 +322,4 @@ body.menu-ouvert .voile{opacity:1}
 .jauge{height:6px}
 .ios{font-size:13.5px}
 .auth-form input#loginEmail,.auth-form input#loginOtp{border-radius:14px;border:1px solid var(--line)}
-.accueil-props{margin-top:2px}.accueil-props .prop{background:var(--card);box-shadow:0 1px 0 var(--line)}
+.accueil-props{display:flex;flex-direction:column;gap:7px;overflow-x:auto;margin:2px -16px 0;padding:2px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ap-row{display:flex;gap:7px;width:max-content}.accueil-props::-webkit-scrollbar{display:none}.accueil-props .prop{min-height:0;padding:7px 12px 7px 9px;border-radius:999px;background:var(--card);font-size:13.5px;white-space:nowrap;gap:6px}.accueil-props .prop span{font-size:16px}

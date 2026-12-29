@@ -182,7 +182,7 @@
   }
   function renderChat() {
     var L = S.chat;
-    var h = L.length ? L.map(bulle).join("") : '<div class="msg ai">' + md(accueil()) + '</div><div class="props accueil-props">' + PROPS_ACC[S.esp].map(function (i) { var p = PROPS[i]; return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("") + "</div>";
+    var h = L.length ? L.map(bulle).join("") : '<div class="msg ai">' + md(accueil()) + '</div><div class="accueil-props">' + [0, 1, 2].map(function (r) { return '<div class="ap-row">' + PROPS_ACC[S.esp].filter(function (_, k) { return k % 3 === r; }).map(function (i) { var p = PROPS[i]; return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("") + "</div>"; }).join("") + "</div>";
     if (busy) h += '<div class="msg ai wait" aria-label="L\'assistant réfléchit"><span>●</span> <span>●</span> <span>●</span><em>' + (pj ? "Je lis ton document..." : "Je réfléchis...") + "</em></div>";
     chat.innerHTML = h;
     $("#sendBtn").disabled = busy;
@@ -586,7 +586,7 @@
     ["🗓️", "Mon agenda", "carte:agenda"],
     ["🗂️", "Ma mémoire", "carte:memoire"]
   ];
-  var PROPS_ACC = { perso: [11, 10, 1, 9, 13, 6, 4, 5, 7, 8, 14, 15, 0, 16], pro: [12, 6, 3, 2, 10, 11, 7, 8, 5, 4, 14, 0, 17, 18] };
+  var PROPS_ACC = { perso: [11, 10, 1, 9, 13, 6, 4, 5, 7, 8, 14, 15, 0, 16, 3, 2, 12, 17, 18, 19], pro: [12, 6, 3, 2, 10, 11, 7, 8, 5, 4, 14, 0, 17, 18, 19, 1, 9, 13, 15, 16] };
   $("#props").innerHTML = PROPS.map(function (p, i) { return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("");
   function fermeFeuille() { $("#feuille").hidden = true; $("#plusBtn").setAttribute("aria-expanded", "false"); $("#plusBtn").classList.remove("on"); }
   $("#plusBtn").addEventListener("click", function () { var o = $("#feuille").hidden; $("#feuille").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); this.classList.toggle("on", o); });
