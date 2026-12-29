@@ -90,6 +90,8 @@
       }).catch(function () { btn.disabled = false; btn.textContent = "Modifier"; V.toast("Pas de connexion, réessaie."); });
     }
   });
+  V.recharge = V.recharge || {};
+  V.recharge.outils = function () { try { O = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { O = []; } if (V.renderChat) V.renderChat(); vueListe(); };
   V.outilsVue = vueListe;
   V.outilVue = function () { if (actuel) vueOutil(actuel); };
   if (V.renderChat) { try { V.renderChat(); var h = location.hash; if (h === "#outils") V.go("outils"); } catch (e) {} }

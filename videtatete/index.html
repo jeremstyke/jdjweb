@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=16">
+<link rel="stylesheet" href="app.css?v=17">
 </head>
 <body>
 <div class="app" id="app">
@@ -41,15 +41,7 @@
       <button type="button" role="radio" data-esp="perso" aria-checked="true">Perso</button>
       <button type="button" role="radio" data-esp="pro" aria-checked="false">Pro</button>
     </div>
-    <div class="raccourcis">
-      <button type="button" data-carte="taches">Mes tâches</button>
-      <button type="button" data-carte="agenda">Mon agenda</button>
-      <button type="button" data-carte="memoire">Ma mémoire</button>
-      <button type="button" data-go="projets">Mes projets</button>
-      <button type="button" data-go="outils">Mes outils</button>
-      <button type="button" data-go="langue">Mes langues</button>
-      <button type="button" data-go="cv">Mon CV</button>
-    </div>
+    <button type="button" class="espace-btn" data-go="espace"><span aria-hidden="true">🗂️</span><b>Mon espace</b><small>Tâches, agenda, projets, mémoire, outils, CV, langues...</small></button>
     <p class="lab">Mes discussions</p>
     <ul class="liste petite" id="histList"></ul>
     <div class="bas-tiroir">
@@ -88,6 +80,8 @@
   <!-- AGENDA -->
   <main class="view" id="v-agenda" data-view="agenda" hidden>
     <div class="pad">
+      <div class="cv-top"><button type="button" class="lien back" data-go="espace">Mon espace</button></div>
+      <h1>Mon agenda</h1>
       <p class="date" id="today"></p>
       <div class="prio" id="prio">
         <p class="lbl">Ta priorité du jour</p>
@@ -110,6 +104,7 @@
   <!-- TÂCHES -->
   <main class="view" id="v-taches" data-view="taches" hidden>
     <div class="pad">
+      <div class="cv-top"><button type="button" class="lien back" data-go="espace">Mon espace</button></div>
       <h1>Mes tâches</h1>
       <div class="ajout">
         <label class="sr" for="newTask">Nouvelle tâche</label>
@@ -130,6 +125,7 @@
   <!-- MÉMOIRE -->
   <main class="view" id="v-memoire" data-view="memoire" hidden>
     <div class="pad">
+      <div class="cv-top"><button type="button" class="lien back" data-go="espace">Mon espace</button></div>
       <h1>Ma mémoire</h1>
       <label class="sr" for="cherche">Rechercher</label>
       <input id="cherche" class="cherche" type="search" placeholder="Rechercher dans ta mémoire">
@@ -149,7 +145,7 @@
   <!-- PROJET -->
   <main class="view" id="v-projets" data-view="projets" hidden>
     <div class="pad">
-      <div class="cv-top"><button type="button" class="lien back" data-go="assistant">Retour</button></div>
+      <div class="cv-top"><button type="button" class="lien back" data-go="espace">Mon espace</button></div>
       <h1>Mes projets</h1>
       <div class="pj-esp" role="tablist" aria-label="Espace"><button type="button" data-pjesp="perso">Perso</button><button type="button" data-pjesp="pro">Pro</button></div>
       <div id="pjListe"></div>
@@ -296,10 +292,19 @@
     </div>
   </main>
 
+  <!-- MON ESPACE : tout ce qui est à toi, au même endroit -->
+  <main class="view" id="v-espace" data-view="espace" hidden>
+    <div class="pad">
+      <div class="cv-top"><button type="button" class="lien back" data-go="assistant">Discussion</button></div>
+      <h1>Mon espace</h1>
+      <div class="es-grille" id="esGrille"></div>
+    </div>
+  </main>
+
   <!-- MES OUTILS (fabriqués par l'IA) -->
   <main class="view" id="v-outils" data-view="outils" hidden>
     <div class="pad">
-      <div class="cv-top"><button type="button" class="lien back" data-go="assistant">Retour</button></div>
+      <div class="cv-top"><button type="button" class="lien back" data-go="espace">Mon espace</button></div>
       <h1>Mes outils</h1>
       <p class="sub">Les outils que l'assistant t'a fabriqués. Demande-lui n'importe quel outil dans la discussion.</p>
       <ul class="liste" id="ofListe"></ul>
@@ -313,10 +318,19 @@
     </div>
   </main>
 
+  <!-- QR CODE -->
+  <main class="view" id="v-qr" data-view="qr" hidden>
+    <div class="pad">
+      <div class="cv-top"><button type="button" class="lien back" data-go="espace">Mon espace</button></div>
+      <h1>QR code</h1>
+      <div id="qpZone"></div>
+    </div>
+  </main>
+
   <!-- LANGUES -->
   <main class="view" id="v-langue" data-view="langue" hidden>
     <div class="pad">
-      <div class="cv-top"><button type="button" class="lien back" data-go="assistant">Retour</button></div>
+      <div class="cv-top"><button type="button" class="lien back" data-go="espace">Mon espace</button></div>
       <h1>Apprendre une langue</h1>
       <div id="lgZone"></div>
     </div>
@@ -325,7 +339,7 @@
   <!-- CREATEUR DE CV -->
   <main class="view" id="v-cv" data-view="cv" hidden>
     <div class="pad">
-      <div class="cv-top"><button type="button" class="lien back" data-go="assistant">Retour</button><button type="button" class="lien" id="cvNouveau">Nouveau CV</button></div>
+      <div class="cv-top"><button type="button" class="lien back" data-go="espace">Mon espace</button><button type="button" class="lien" id="cvNouveau">Nouveau CV</button></div>
       <h1>Ton CV</h1>
       <nav class="cv-steps" aria-label="Étapes"><button type="button" data-etape="modele">1. Modèle</button><button type="button" data-etape="infos">2. Infos</button><button type="button" data-etape="apercu">3. Aperçu</button></nav>
       <div id="cvZone"></div>
@@ -367,9 +381,11 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=18"></script>
-<script src="cv.js?v=2"></script>
-<script src="langue.js?v=1"></script>
-<script src="outils.js?v=2"></script>
+<script src="app.js?v=19"></script>
+<script src="cv.js?v=3"></script>
+<script src="langue.js?v=2"></script>
+<script src="outils.js?v=3"></script>
+<script src="qrpro.js?v=1"></script>
+<script src="sync.js?v=1"></script>
 </body>
 </html>

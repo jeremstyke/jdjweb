@@ -520,3 +520,34 @@ body.menu-ouvert .voile{opacity:1}
 .pj-barre{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:4px}.pj-barre i{display:block;height:100%;background:var(--iris);border-radius:999px}
 .pj-info{font-size:13px;font-weight:700;color:var(--soft)}.pj-proch{font-size:13.5px;color:var(--irisD);font-weight:700}
 #v-projets .btn.main{width:100%;flex:none;margin-top:4px}
+/* ---------- créateur de QR code ---------- */
+.qp-apercu{background:var(--card);border-radius:20px;padding:16px;display:grid;justify-items:center;gap:10px;margin-bottom:12px;box-shadow:0 1px 0 var(--line)}
+.qp-qr{width:220px;height:220px}.qp-qr canvas{width:100%!important;height:100%!important;border-radius:10px}.qp-qr.flou{opacity:.25;filter:blur(1px)}
+.qp-leg{margin:-4px 0 0;font-weight:800;font-size:18px}.qp-vide{margin:0;color:var(--soft);font-weight:700;text-align:center}
+.qp-alerte{margin:0;background:#FFF4D6;color:#7A4B00;border-radius:12px;padding:10px;font-size:14px}
+.qp-btns{display:grid;gap:8px;width:100%}.qp-btns.off{opacity:.45;pointer-events:none}.qp-btns .btn{width:100%}
+.qp-onglets{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 6px;scrollbar-width:none}.qp-onglets::-webkit-scrollbar{display:none}
+.qp-onglets button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer}
+.qp-onglets button[aria-selected=true]{background:var(--iris);border-color:var(--iris);color:#fff}
+.qp-champs{padding-top:14px}
+.qp-res{display:grid;gap:4px;background:var(--bg);border-radius:12px;padding:10px;font-size:14px;margin-bottom:10px}.qp-res .lien{justify-self:start}
+.qp-presets{display:flex;gap:10px;margin:4px 0 12px}
+.qp-presets button{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.qp-coul{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.qp-coul label{display:grid;gap:4px;font-size:13px;font-weight:800;color:var(--soft)}
+.qp-coul input{width:56px;height:40px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--card)}
+.qp-file{display:inline-flex;margin-bottom:10px}
+.qp-gal{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.qp-gal button{width:46px;height:46px;padding:4px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.qp-gal button[aria-pressed=true]{border-color:var(--iris);box-shadow:0 0 0 3px var(--irisL)}.qp-gal img{width:100%;height:100%;object-fit:contain}
+.qp-cap{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px;background:var(--bg)}
+#v-qr select,.qp-champs select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:11px 10px;font:inherit;font-size:16px;color:var(--ink)}
+/* ---------- Mon espace ---------- */
+.espace-btn{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;border:0;background:var(--card);border-radius:16px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 1px 0 var(--line)}
+.espace-btn span{grid-row:span 2;font-size:26px}.espace-btn b{font-size:16px}.espace-btn small{color:var(--soft);font-size:13px}
+.es-grille{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.es-tuile{display:grid;gap:3px;align-content:start;text-align:left;border:0;background:var(--card);border-radius:18px;padding:14px;min-height:112px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 1px 0 var(--line)}
+.es-tuile span{font-size:28px;line-height:1;margin-bottom:6px}.es-tuile b{font-size:15.5px}
+.es-tuile small{color:var(--soft);font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.es-tuile:active{transform:scale(.98)}
+.ouvre{display:block;margin:6px 0 0 4px;border:0;background:none;color:var(--iris);font:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:4px 0}

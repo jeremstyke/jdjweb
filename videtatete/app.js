@@ -170,6 +170,7 @@
     if (v === "langue" && window.VTT.langueVue) window.VTT.langueVue();
     if (v === "outils" && window.VTT.outilsVue) window.VTT.outilsVue();
     if (v === "projets") renderPageProjets();
+    if (v === "qr" && window.VTT.qrVue) window.VTT.qrVue();
     if (v === "outil" && window.VTT.outilVue) window.VTT.outilVue();
     if (push !== false && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
     if (v !== "assistant") window.scrollTo(0, 0); else bas(true);
@@ -207,8 +208,8 @@
         (i.due ? '<button type="button" class="cal" data-cal="' + esc(i.id) + '">' + ICAL + "Agenda</button>" : "") + "</li>";
     }).join("") + "</ul></div>";
     if (m.produits && m.produits.length) h += '<div class="prods">' + m.produits.map(function (p, i) { return '<a class="prod" href="https://www.amazon.fr/s?k=' + encodeURIComponent(p.recherche || p.nom) + '&tag=malistebebe-21" target="_blank" rel="noopener sponsored"><span class="pn">' + (i + 1) + '</span><span class="pt"><b>' + esc(p.nom) + "</b>" + (p.pourquoi ? "<small>" + esc(p.pourquoi) + "</small>" : "") + '<em>' + (p.prix ? esc(p.prix) + " · " : "") + 'Voir sur Amazon</em></span></a>'; }).join("") + '<p class="prodsnote">Liens partenaires Amazon.</p></div>';
-    if (CARTE_TXT[m.outil]) h += carteHtml(m.outil);
-    else if (m.outil === "qr" && m.param) h += qrHtml(k, m.param);
+    if (CARTE_TXT[m.outil]) h += carteHtml(m.outil) + '<button type="button" class="ouvre" data-go="' + m.outil + '">Ouvrir la page ' + ({ taches: "Mes tâches", agenda: "Mon agenda", memoire: "Ma mémoire", projets: "Mes projets" }[m.outil] || "") + "</button>";
+    else if (m.outil === "qr") h += window.VTT.qrCarte ? window.VTT.qrCarte(m.param || "") : "";
     else if (m.outil === "quiz" && m.jeu) h += quizHtml(k);
     else if (m.outil === "cv") h += window.VTT.cvCarte ? window.VTT.cvCarte(m.param || "") : "";
     else if (m.outil === "langue") h += window.VTT.langueCarte ? window.VTT.langueCarte(m.param || "") : "";
@@ -225,7 +226,7 @@
     $("#sendBtn").disabled = busy;
     $("#fineTxt").textContent = S.tok ? "Connecté : l'assistant se souvient de tout et c'est synchronisé." : "Sans compte, tout reste sur cet appareil. Crée un compte (menu ☰) pour que l'assistant se souvienne de tout.";
     if (L.length && L[L.length - 1].outil) initOutil(L[L.length - 1].outil);
-    L.forEach(function (m, k) { if (m.outil === "qr" && m.param) dessineQr(k); if (m.outil === "quiz" && m.jeu) quizRender(k); });
+    L.forEach(function (m, k) { if (m.outil === "quiz" && m.jeu) quizRender(k); });
   }
   // tout en bas de la page (la zone de saisie reste collée en bas, rien n'est caché dessous)
   function bas(now) { setTimeout(function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: now ? "auto" : "smooth" }); }, 30); }
@@ -449,37 +450,6 @@
     call("partager", { titre: m.doc ? m.doc.titre : "", contenu: c }).then(function (j) { if (!j.id) return toast("Partage impossible. Réessaie."); envoyerLien(BASE + "#p=" + j.id, m.doc ? m.doc.titre : "Regarde ce que Vide ta tête m'a préparé"); });
   }
 
-  /* ---------- QR codes ---------- */
-  var qrLib = null, QRC = ["#4C1D95", "#111827", "#0F766E", "#B91C1C", "#C2410C", "#1D4ED8"];
-  function chargeQr() { if (window.qrcode) return Promise.resolve(); if (!qrLib) qrLib = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); return qrLib; }
-  function qrHtml(k, txt) {
-    return '<div class="outil qrbox" data-qr="' + k + '"><p class="ot">Ton QR code</p><p class="ap">' + esc(txt.slice(0, 120)) + '</p><canvas width="600" height="600" class="qrcan"></canvas><div class="row3 qrc">' +
-      QRC.map(function (c, i) { return '<button type="button" class="pastille" style="background:' + c + '" data-qrcol="' + i + '" aria-label="Couleur ' + (i + 1) + '"></button>'; }).join("") +
-      '</div><div class="row3"><button type="button" class="cal" data-qrstyle="rond">Points ronds</button><button type="button" class="cal" data-qrstyle="carre">Carrés</button><button type="button" class="cal" data-qrdl="' + k + '">Télécharger</button></div></div>';
-  }
-  function dessineQr(k) {
-    var box = chat.querySelector('[data-qr="' + k + '"]'), m = S.chat[k]; if (!box || !m) return;
-    var can = box.querySelector("canvas"), col = QRC[m.qrcol || 0], rond = m.qrstyle !== "carre";
-    chargeQr().then(function () {
-      var q = window.qrcode(0, "M"); q.addData(unescape(encodeURIComponent(m.param))); q.make();
-      var n = q.getModuleCount(), g = can.getContext("2d"), W = can.width, marge = 40, s = (W - 2 * marge) / n;
-      g.fillStyle = "#fff"; g.fillRect(0, 0, W, W); g.fillStyle = col;
-      function oeil(x, y) { var a = marge + x * s, b = marge + y * s; g.beginPath(); g.roundRect ? g.roundRect(a, b, 7 * s, 7 * s, rond ? 2.2 * s : 0) : g.rect(a, b, 7 * s, 7 * s); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.roundRect ? g.roundRect(a + s, b + s, 5 * s, 5 * s, rond ? 1.6 * s : 0) : g.rect(a + s, b + s, 5 * s, 5 * s); g.fill(); g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(a + 2 * s, b + 2 * s, 3 * s, 3 * s, rond ? 1 * s : 0) : g.rect(a + 2 * s, b + 2 * s, 3 * s, 3 * s); g.fill(); }
-      function dansOeil(r, c) { return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7); }
-      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c) && !dansOeil(r, c)) {
-        if (rond) { g.beginPath(); g.arc(marge + (c + .5) * s, marge + (r + .5) * s, s * .46, 0, 7); g.fill(); } else g.fillRect(marge + c * s, marge + r * s, s + .5, s + .5);
-      }
-      oeil(0, 0); oeil(n - 7, 0); oeil(0, n - 7);
-    }).catch(function () { box.querySelector(".ap").textContent = "Le QR code n'a pas pu être créé. Vérifie ta connexion."; });
-  }
-  chat.addEventListener("click", function (e) {
-    var box = e.target.closest("[data-qr]"); if (!box) return;
-    var k = +box.dataset.qr, m = S.chat[k];
-    if (e.target.dataset.qrcol != null) { m.qrcol = +e.target.dataset.qrcol; save(); dessineQr(k); }
-    if (e.target.dataset.qrstyle) { m.qrstyle = e.target.dataset.qrstyle; save(); dessineQr(k); }
-    if (e.target.dataset.qrdl != null) box.querySelector("canvas").toBlob(function (bl) { telecharger("qr-code.png", bl); toast("QR code téléchargé."); });
-  });
-
   /* ---------- mini-jeux : quiz créé par l'IA, à jouer seul puis à partager avec ses amis ---------- */
   var QZ = {};
   function quizHtml(k) { return '<div class="outil quizbox" data-quiz="' + k + '"></div>'; }
@@ -613,7 +583,7 @@
     ["🧠", "Un quiz pour mes amis", "Crée un quiz de 8 questions pour jouer avec mes amis sur le thème : "],
     ["✉️", "Écris une lettre ou un mail", "Écris une lettre pour "],
     ["🎨", "Crée un logo ou une image", "Crée un logo pour "],
-    ["🔳", "Crée un QR code", "Crée un joli QR code pour ce lien : "],
+    ["🔳", "Crée un QR code", "va:qr"],
     ["🍽️", "Un resto près de moi", "Trouve-moi un bon resto près de moi"],
     ["📅", "Organise ma semaine", "Organise ma semaine à partir de ce que je dois faire"],
     ["😮‍💨", "Je suis débordé", "Je suis débordé, aide-moi à faire le tri"],
@@ -638,6 +608,7 @@
     if (a === "pj") { $("#pjInput").click(); return; }
     if (a === "ami") { creerPartie(); return; }
     if (a.indexOf("carte:") === 0) { montrerCarte(a.slice(6)); return; }
+    if (a.indexOf("va:") === 0) { go(a.slice(3)); return; }
     if (a === "outil:langue") { S.chat.push({ r: "ai", t: "On apprend une langue ensemble ! Des petites leçons chaque jour, je suis tes progrès et je te fais réviser les mots que tu rates.", outil: "langue", local: true }); save(); go("assistant"); renderChat(); debutReponse(); return; }
     if (a === "outil:cv") { S.chat.push({ r: "ai", t: "On fait ton CV ensemble. Choisis un modèle, je te guide pour remplir et l'IA t'aide à rédiger. À la fin, tu le télécharges en PDF.", outil: "cv", local: true }); save(); go("assistant"); renderChat(); debutReponse(); return; }
     if (/[:]\s*$|pour $/.test(a)) { dump.value = a; S.draft = a; grow(); dump.focus(); dump.setSelectionRange(a.length, a.length); return; }
@@ -828,6 +799,36 @@
     go("projet");
     if (!pjCur.id) $("#pNom").focus();
   }
+  /* ---------- Mon espace : tout ce qui est à elle, au même endroit ---------- */
+  function lsJson(k) { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } }
+  function renderEspace() {
+    var V0 = vivants().filter(dansEsp), auj = new Date().toISOString().slice(0, 10), lim = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+    var taches = V0.filter(function (i) { return i.genre === "tache" && !i.done; }).length;
+    var rdv = V0.filter(function (i) { return i.due && !i.done && i.due >= auj && i.due <= lim; }).sort(function (a, b) { return (a.due + (a.heure || "")) < (b.due + (b.heure || "")) ? -1 : 1; });
+    var mem = V0.filter(function (i) { return i.genre !== "tache" && i.genre !== "rdv"; }).length;
+    var pj = (S.projets || []).filter(function (p) { return !p.archive && (p.espace || "perso") === S.esp; }).length;
+    var outils = (lsJson("vtt.outils1") || []).length, cv = lsJson("vtt.cv1"), lg = lsJson("vtt.langue1");
+    var serie = lg && (lg.dernier === auj || lg.dernier === new Date(Date.now() - 864e5).toISOString().slice(0, 10)) ? lg.serie : 0;
+    var T = [
+      ["taches", "✅", "Mes tâches", taches ? taches + " à faire" : "Rien à faire"],
+      ["agenda", "🗓️", "Mon agenda", rdv.length ? "Prochain : " + rdv[0].txt : "Rien de prévu"],
+      ["projets", "🚀", "Mes projets", pj ? pj + " projet" + (pj > 1 ? "s" : "") : "Aucun projet"],
+      ["memoire", "🧠", "Ma mémoire", mem ? mem + " élément" + (mem > 1 ? "s" : "") : "Vide pour l'instant"],
+      ["outils", "🧩", "Mes outils", outils ? outils + " outil" + (outils > 1 ? "s" : "") : "Demande-m'en un"],
+      ["cv", "📄", "Mon CV", cv && (cv.prenom || cv.nom) ? ((cv.prenom || "") + " " + (cv.nom || "")).trim() : "Créer mon CV"],
+      ["langue", "🌍", "Mes langues", serie ? "🔥 " + serie + " jour" + (serie > 1 ? "s" : "") : "Commencer une langue"],
+      ["qr", "🔳", "QR code", "Créer un QR code"],
+      ["c:mail_jetable", "📮", "Mail jetable", "Une adresse en un clic"],
+      ["morpion", "🎮", "Morpion", "Contre l'ordi ou un ami"],
+      ["respirer", "🌿", "Respirer", "Une minute pour souffler"]
+    ];
+    $("#esGrille").innerHTML = T.map(function (x) { return '<button type="button" class="es-tuile" ' + (x[0].indexOf("c:") === 0 ? 'data-es-outil="' + x[0].slice(2) + '"' : 'data-go="' + x[0] + '"') + '><span aria-hidden="true">' + x[1] + "</span><b>" + x[2] + "</b><small>" + esc(x[3]) + "</small></button>"; }).join("");
+  }
+  $("#esGrille").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-es-outil]"); if (!b) return;
+    S.chat.push({ r: "ai", t: "Voici ton adresse e-mail jetable. Les messages arrivent juste en dessous.", outil: b.dataset.esOutil, local: true }); save(); go("assistant"); renderChat(); debutReponse();
+  });
+
   /* ---------- page Mes projets ---------- */
   var pjEsp = null;
   function renderPageProjets() {
@@ -894,6 +895,7 @@
       b.disabled = false;
       if (!j.token) return toast(j.error === "expire" ? "Ce code a expiré. Redemande-en un." : "Code incorrect.");
       S.tok = j.token; S.user = j.user; S.since = ""; save();
+      if (window.VTT.syncPlus) setTimeout(window.VTT.syncPlus, 500);
       toast(j.nouveau ? "Bienvenue ! Ton compte est créé." : "Te revoilà !");
       sync().then(function () { renderMoi(); });
     }).catch(function () { b.disabled = false; toast("Connexion impossible. Réessaie."); });
@@ -1071,6 +1073,7 @@
     if (cur === "assistant") renderChat();
     if (cur === "hist") renderHist();
     if (cur === "agenda") renderAgenda();
+    if (cur === "espace") renderEspace();
     if (cur === "taches") renderTaches();
     if (cur === "memoire") renderMemoire();
     if (cur === "moi") renderMoi();

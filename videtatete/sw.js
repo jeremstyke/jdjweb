@@ -1,6 +1,6 @@
 /* Vide ta tête : fonctionne hors ligne (Android et PC). */
-var C = "vtt-19";
-var FILES = ["./", "index.html", "app.css?v=16", "app.js?v=18", "cv.js?v=2", "langue.js?v=1", "outils.js?v=2", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo-96.png", "favicon-32.png"];
+var C = "vtt-20";
+var FILES = ["./", "index.html", "app.css?v=17", "app.js?v=19", "cv.js?v=3", "langue.js?v=2", "outils.js?v=3", "qrpro.js?v=1", "sync.js?v=1", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo-96.png", "favicon-32.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== C; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {

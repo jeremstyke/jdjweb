@@ -165,6 +165,8 @@
   function minis() { $$(".cv-mini").forEach(function (m) { var w = m.clientWidth; if (w) m.firstChild.style.setProperty("--k", w / 794); }); }
   new MutationObserver(function () { requestAnimationFrame(minis); }).observe(document.body, { childList: true, subtree: true });
   window.addEventListener("resize", minis);
+  window.VTT.recharge = window.VTT.recharge || {};
+  window.VTT.recharge.cv = function () { try { C = JSON.parse(localStorage.getItem(KEY)) || vide(); } catch (e) { C = vide(); } if (!document.getElementById("v-cv").hidden) vue(); };
   window.VTT.cvVue = vue;
 })();
 if (window.VTT && window.VTT.renderChat) { try { window.VTT.renderChat(); if (location.hash === "#cv") window.VTT.go("cv"); } catch (e) {} }

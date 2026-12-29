@@ -227,6 +227,8 @@
       '<div class="lg-mini">' + (sug ? [sug] : LANGUES.slice(0, 8)).map(function (x) { return '<button type="button" data-lg-ouvrir="' + x.id + '"><span>' + x.f + "</span>" + x.nom + "</button>"; }).join("") + (sug ? "" : '<button type="button" data-lg-ouvrir="">Autres</button>') + "</div>" +
       '<p class="ap">Leçons de 5 minutes, série de jours, points et révision des mots ratés, comme sur Duolingo.</p></div>';
   };
+  V.recharge = V.recharge || {};
+  V.recharge.langue = function () { try { G = JSON.parse(localStorage.getItem(KEY)) || G; } catch (e) {} if (!S && !document.getElementById("v-langue").hidden) vue(); };
   V.langueVue = vue;
   if (V.renderChat) { try { V.renderChat(); if (location.hash === "#langue") V.go("langue"); } catch (e) {} }
 })();
