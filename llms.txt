@@ -12,7 +12,6 @@
 - [PDF Démarches](https://jdjweb.app/pdfdemarches/): modèles de lettres et attestations administratives gratuits à remplir en ligne et à télécharger en PDF, pages de résiliation par marque (langues : fr)
 - [QR Code Panda](https://jdjweb.app/qrcodepanda/): générateur de QR codes gratuit (lien, Wi-Fi, vCard, réseaux sociaux), QR codes dynamiques modifiables (langues : fr, en)
 - [NoteCork](https://jdjweb.app/notecork/): murs de post-it en ligne gratuits, sans compte : notes, listes de courses, to-do, brainstorming, à garder pour soi ou à partager par un lien (langues : en, fr, es, de, it, pt)
-- [Hoplien](https://jdjweb.app/hoplien/): raccourcisseur de liens gratuit avec statistiques de clics et QR code (langues : fr)
 - [Jetbox Mail](https://jdjweb.app/jetboxmail/): adresse e-mail jetable gratuite (en anglais), aussi en extension Chrome, bot Telegram et appli iPhone (langues : en)
 - [CleanTab](https://jdjweb.app/cleantab/): extension pour nettoyer automatiquement son navigateur (cache, cookies, historique), avec des outils et guides de vie privée (en anglais) (langues : en)
 - [Les oiseaux du jardin](https://jdjweb.app/lesoiseauxdujardin/): guide des oiseaux du jardin : fiches espèces, nourrissage, nichoirs et mangeoires (langues : fr)
@@ -35,7 +34,6 @@
 - https://jdjweb.app/pdfdemarches/llms.txt
 - https://jdjweb.app/qrcodepanda/llms.txt
 - https://jdjweb.app/notecork/llms.txt
-- https://jdjweb.app/hoplien/llms.txt
 - https://jdjweb.app/jetboxmail/llms.txt
 - https://jdjweb.app/cleantab/llms.txt
 - https://jdjweb.app/lesoiseauxdujardin/llms.txt
@@ -55,7 +53,6 @@
 - [PDF Démarches](https://jdjweb.app/pdfdemarches/): free French administrative letter and certificate templates, filled in online and downloaded as PDF (languages: fr)
 - [QR Code Panda](https://jdjweb.app/qrcodepanda/): free QR code generator (link, Wi-Fi, vCard, social networks) and editable dynamic QR codes (languages: fr, en)
 - [NoteCork](https://jdjweb.app/notecork/): free online sticky note walls with no account: notes, shopping lists, to-dos, brainstorming, private or shared by link (languages: en, fr, es, de, it, pt)
-- [Hoplien](https://jdjweb.app/hoplien/): free link shortener with click stats and QR codes (languages: fr)
 - [Jetbox Mail](https://jdjweb.app/jetboxmail/): free disposable email address, also as a Chrome extension, Telegram bot and iPhone app (languages: en)
 - [CleanTab](https://jdjweb.app/cleantab/): browser extension that cleans cache, cookies and history automatically, with free privacy tools and guides (languages: en)
 - [Les oiseaux du jardin](https://jdjweb.app/lesoiseauxdujardin/): French guide to garden birds: species, feeding, nest boxes and feeders (languages: fr)
