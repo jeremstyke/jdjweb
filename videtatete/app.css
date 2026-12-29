@@ -322,3 +322,4 @@ body.menu-ouvert .voile{opacity:1}
 .jauge{height:6px}
 .ios{font-size:13.5px}
 .auth-form input#loginEmail,.auth-form input#loginOtp{border-radius:14px;border:1px solid var(--line)}
+.accueil-props{margin-top:2px}.accueil-props .prop{background:var(--card);box-shadow:0 1px 0 var(--line)}

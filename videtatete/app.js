@@ -182,7 +182,7 @@
   }
   function renderChat() {
     var L = S.chat;
-    var h = L.length ? L.map(bulle).join("") : '<div class="msg ai">' + md(accueil()) + '</div><div class="chips">' + SUGG[S.esp].map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
+    var h = L.length ? L.map(bulle).join("") : '<div class="msg ai">' + md(accueil()) + '</div><div class="props accueil-props">' + PROPS_ACC[S.esp].map(function (i) { var p = PROPS[i]; return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("") + "</div>";
     if (busy) h += '<div class="msg ai wait" aria-label="L\'assistant réfléchit"><span>●</span> <span>●</span> <span>●</span><em>' + (pj ? "Je lis ton document..." : "Je réfléchis...") + "</em></div>";
     chat.innerHTML = h;
     $("#sendBtn").disabled = busy;
@@ -586,10 +586,11 @@
     ["🗓️", "Mon agenda", "carte:agenda"],
     ["🗂️", "Ma mémoire", "carte:memoire"]
   ];
+  var PROPS_ACC = { perso: [11, 10, 1, 9, 13, 6, 4, 5, 7, 8, 14, 15, 0, 16], pro: [12, 6, 3, 2, 10, 11, 7, 8, 5, 4, 14, 0, 17, 18] };
   $("#props").innerHTML = PROPS.map(function (p, i) { return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("");
   function fermeFeuille() { $("#feuille").hidden = true; $("#plusBtn").setAttribute("aria-expanded", "false"); $("#plusBtn").classList.remove("on"); }
   $("#plusBtn").addEventListener("click", function () { var o = $("#feuille").hidden; $("#feuille").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); this.classList.toggle("on", o); });
-  $("#props").addEventListener("click", function (e) {
+  function clicProp(e) {
     var b = e.target.closest("[data-prop]"); if (!b) return;
     var a = PROPS[+b.dataset.prop][2]; fermeFeuille();
     if (a === "pj") { $("#pjInput").click(); return; }
@@ -597,7 +598,9 @@
     if (a.indexOf("carte:") === 0) { montrerCarte(a.slice(6)); return; }
     if (/[:]\s*$|pour $/.test(a)) { dump.value = a; S.draft = a; grow(); dump.focus(); dump.setSelectionRange(a.length, a.length); return; }
     dump.value = a; send();
-  });
+  }
+  $("#props").addEventListener("click", clicProp);
+  chat.addEventListener("click", function (e) { if (e.target.closest(".accueil-props")) clicProp(e); });
   document.addEventListener("click", function (e) { if (!$("#feuille").hidden && !e.target.closest("#feuille") && !e.target.closest("#plusBtn")) fermeFeuille(); });
 
   /* ---------- ajouter un rendez-vous à son agenda (iPhone, Google, Outlook) ---------- */
