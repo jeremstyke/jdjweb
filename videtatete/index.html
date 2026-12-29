@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=15">
+<link rel="stylesheet" href="app.css?v=16">
 </head>
 <body>
 <div class="app" id="app">
@@ -45,7 +45,7 @@
       <button type="button" data-carte="taches">Mes tâches</button>
       <button type="button" data-carte="agenda">Mon agenda</button>
       <button type="button" data-carte="memoire">Ma mémoire</button>
-      <button type="button" data-carte="projets">Mes projets</button>
+      <button type="button" data-go="projets">Mes projets</button>
       <button type="button" data-go="outils">Mes outils</button>
       <button type="button" data-go="langue">Mes langues</button>
       <button type="button" data-go="cv">Mon CV</button>
@@ -147,9 +147,19 @@
   </main>
 
   <!-- PROJET -->
+  <main class="view" id="v-projets" data-view="projets" hidden>
+    <div class="pad">
+      <div class="cv-top"><button type="button" class="lien back" data-go="assistant">Retour</button></div>
+      <h1>Mes projets</h1>
+      <div class="pj-esp" role="tablist" aria-label="Espace"><button type="button" data-pjesp="perso">Perso</button><button type="button" data-pjesp="pro">Pro</button></div>
+      <div id="pjListe"></div>
+      <button type="button" class="btn main" id="pjNouveau">Nouveau projet</button>
+    </div>
+  </main>
+
   <main class="view" id="v-projet" data-view="projet" hidden>
     <div class="pad">
-      <button type="button" class="lien back" data-go="assistant">Retour</button>
+      <button type="button" class="lien back" data-go="projets">Mes projets</button>
       <label class="sr" for="pNom">Nom du projet</label>
       <input id="pNom" class="titre-edit" maxlength="80">
       <label class="lab" for="pDesc">Description</label>
@@ -357,7 +367,7 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 <script src="cv.js?v=2"></script>
 <script src="langue.js?v=1"></script>
 <script src="outils.js?v=2"></script>

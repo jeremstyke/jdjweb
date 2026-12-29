@@ -169,6 +169,7 @@
     if (v === "cv" && window.VTT.cvVue) window.VTT.cvVue();
     if (v === "langue" && window.VTT.langueVue) window.VTT.langueVue();
     if (v === "outils" && window.VTT.outilsVue) window.VTT.outilsVue();
+    if (v === "projets") renderPageProjets();
     if (v === "outil" && window.VTT.outilVue) window.VTT.outilVue();
     if (push !== false && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
     if (v !== "assistant") window.scrollTo(0, 0); else bas(true);
@@ -817,7 +818,7 @@
   }
   var pjCur = null;
   function ouvrirProjet(id) {
-    pjCur = id ? (S.projets || []).filter(function (p) { return p.id === id; })[0] : { id: "", nom: "", description: "", objectifs: "", notes: "", espace: S.esp };
+    pjCur = id ? (S.projets || []).filter(function (p) { return p.id === id; })[0] : { id: "", nom: "", description: "", objectifs: "", notes: "", espace: pjEsp || S.esp };
     if (!pjCur) return;
     $("#pNom").value = pjCur.nom || ""; $("#pDesc").value = pjCur.description || ""; $("#pObj").value = pjCur.objectifs || ""; $("#pNotes").value = pjCur.notes || "";
     var it = vivants().filter(function (i) { return pjCur.id && i.projet_id === pjCur.id; }), f = it.filter(function (i) { return i.done; }).length;
@@ -827,6 +828,28 @@
     go("projet");
     if (!pjCur.id) $("#pNom").focus();
   }
+  /* ---------- page Mes projets ---------- */
+  var pjEsp = null;
+  function renderPageProjets() {
+    var esp = pjEsp || S.esp;
+    $$("[data-pjesp]").forEach(function (b) { b.classList.toggle("on", b.dataset.pjesp === esp); });
+    var L = (S.projets || []).filter(function (p) { return !p.archive && (p.espace || "perso") === esp; });
+    $("#pjNouveau").hidden = !S.tok;
+    if (!S.tok) { $("#pjListe").innerHTML = '<p class="ap">Les projets demandent un compte : ouvre le menu \u2630 puis Mon compte. Ensuite, parle-moi de tes projets, je les crée et je les suis pour toi.</p>'; return; }
+    $("#pjListe").innerHTML = L.length ? '<div class="pj-cartes">' + L.map(function (p) {
+      var it = vivants().filter(function (i) { return i.projet_id === p.id; }), f = it.filter(function (i) { return i.done; }).length, pc = it.length ? Math.round(100 * f / it.length) : 0;
+      var proch = it.filter(function (i) { return !i.done; }).sort(function (a, b) { return (a.due || "9") < (b.due || "9") ? -1 : 1; })[0];
+      return '<button type="button" class="pj-carte" data-pjo="' + esc(p.id) + '"><b>' + esc(p.nom) + "</b>" + (p.description ? "<small>" + esc(p.description) + "</small>" : "") +
+        '<div class="pj-barre"><i style="width:' + pc + '%"></i></div><span class="pj-info">' + (it.length ? f + " sur " + it.length + " fait" + (f > 1 ? "s" : "") + " · " + pc + " %" : "Aucune tâche liée") + "</span>" +
+        (proch ? '<span class="pj-proch">Prochaine étape : ' + esc(proch.txt) + (proch.due ? " (" + esc(dLab(proch.due, proch.heure)) + ")" : "") + "</span>" : "") + "</button>";
+    }).join("") + "</div>" : '<p class="ap">Aucun projet ' + (esp === "pro" ? "pro" : "perso") + ' pour l\'instant. Crée-en un, ou parle-moi d\'un projet dans la discussion (« je veux lancer... »), je le crée et je le suis pour toi.</p>';
+  }
+  $("#v-projets").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pjesp]"); if (b) { pjEsp = b.dataset.pjesp; renderPageProjets(); return; }
+    var c = e.target.closest("[data-pjo]"); if (c) { ouvrirProjet(c.dataset.pjo); return; }
+    if (e.target.id === "pjNouveau") ouvrirProjet("");
+  });
+
   $("#pItems").addEventListener("click", function (e) { actionLigne(e); if (pjCur) ouvrirProjet(pjCur.id); });
   $("#pSave").addEventListener("click", function () {
     var nom = $("#pNom").value.trim(); if (!nom) { toast("Donne un nom au projet."); return; }
@@ -846,7 +869,7 @@
   });
   $("#pDel").addEventListener("click", function () {
     if (!confirm("Supprimer ce projet ? Les tâches liées restent dans ta liste.")) return;
-    call("projet_del", { id: pjCur.id }).then(function () { S.projets = S.projets.filter(function (p) { return p.id !== pjCur.id; }); S.items.forEach(function (i) { if (i.projet_id === pjCur.id) i.projet_id = null; }); save(); toast("Projet supprimé."); montrerCarte("projets"); });
+    call("projet_del", { id: pjCur.id }).then(function () { S.projets = S.projets.filter(function (p) { return p.id !== pjCur.id; }); S.items.forEach(function (i) { if (i.projet_id === pjCur.id) i.projet_id = null; }); save(); toast("Projet supprimé."); go("projets"); });
   });
 
   /* ======================= MOI : compte, réglages, données ======================= */
