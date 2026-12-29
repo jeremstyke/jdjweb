@@ -50,7 +50,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; if (r.status === 401 && S.tok) deco(true); return j; }); });
   }
 
-  window.VTT = { call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); } };
+  window.VTT = { call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); }, save: function () { save(); } };
   Object.defineProperty(window.VTT, "S", { get: function () { return S; } });
   var toastT;
   function toast(m) { var t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3400); }
@@ -155,6 +155,8 @@
     render();
     if (v === "cv" && window.VTT.cvVue) window.VTT.cvVue();
     if (v === "langue" && window.VTT.langueVue) window.VTT.langueVue();
+    if (v === "outils" && window.VTT.outilsVue) window.VTT.outilsVue();
+    if (v === "outil" && window.VTT.outilVue) window.VTT.outilVue();
     if (push !== false && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
     if (v !== "assistant") window.scrollTo(0, 0); else bas(true);
   }
@@ -196,6 +198,7 @@
     else if (m.outil === "quiz" && m.jeu) h += quizHtml(k);
     else if (m.outil === "cv") h += window.VTT.cvCarte ? window.VTT.cvCarte(m.param || "") : "";
     else if (m.outil === "langue") h += window.VTT.langueCarte ? window.VTT.langueCarte(m.param || "") : "";
+    else if (m.outil === "app") h += window.VTT.outilCarte ? window.VTT.outilCarte(m, k) : "";
     else if (m.outil && k === L.length - 1) h += outilHtml(m.outil);
     if (m.choix && m.choix.length && k === L.length - 1 && !busy) h += '<div class="chips">' + m.choix.map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
     return h;
@@ -608,9 +611,10 @@
     ["🌿", "Respirer un moment", "J'ai besoin de souffler un peu"],
     ["✅", "Mes tâches", "carte:taches"],
     ["🗓️", "Mon agenda", "carte:agenda"],
-    ["🗂️", "Ma mémoire", "carte:memoire"]
+    ["🗂️", "Ma mémoire", "carte:memoire"],
+    ["🧩", "Fabrique-moi un outil", "Fabrique-moi un outil pour "]
   ];
-  var PROPS_ACC = { perso: [11, 10, 1, 14, 9, 2, 13, 6, 4, 5, 7, 8, 15, 16, 0, 17, 3, 12, 18, 19, 20], pro: [12, 6, 3, 2, 10, 11, 14, 7, 8, 5, 4, 15, 0, 18, 19, 20, 1, 9, 13, 16, 17] };
+  var PROPS_ACC = { perso: [11, 10, 21, 1, 14, 9, 2, 13, 6, 4, 5, 7, 8, 15, 16, 0, 17, 3, 12, 18, 19, 20], pro: [12, 6, 21, 3, 2, 10, 11, 14, 7, 8, 5, 4, 15, 0, 18, 19, 20, 1, 9, 13, 16, 17] };
   $("#props").innerHTML = PROPS.map(function (p, i) { return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("");
   function fermeFeuille() { $("#feuille").hidden = true; $("#plusBtn").setAttribute("aria-expanded", "false"); $("#plusBtn").classList.remove("on"); }
   $("#plusBtn").addEventListener("click", function () { var o = $("#feuille").hidden; $("#feuille").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); this.classList.toggle("on", o); });

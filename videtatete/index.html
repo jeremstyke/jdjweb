@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=14">
+<link rel="stylesheet" href="app.css?v=15">
 </head>
 <body>
 <div class="app" id="app">
@@ -46,6 +46,7 @@
       <button type="button" data-carte="agenda">Mon agenda</button>
       <button type="button" data-carte="memoire">Ma mémoire</button>
       <button type="button" data-carte="projets">Mes projets</button>
+      <button type="button" data-go="outils">Mes outils</button>
       <button type="button" data-go="langue">Mes langues</button>
       <button type="button" data-go="cv">Mon CV</button>
     </div>
@@ -285,6 +286,23 @@
     </div>
   </main>
 
+  <!-- MES OUTILS (fabriqués par l'IA) -->
+  <main class="view" id="v-outils" data-view="outils" hidden>
+    <div class="pad">
+      <div class="cv-top"><button type="button" class="lien back" data-go="assistant">Retour</button></div>
+      <h1>Mes outils</h1>
+      <p class="sub">Les outils que l'assistant t'a fabriqués. Demande-lui n'importe quel outil dans la discussion.</p>
+      <ul class="liste" id="ofListe"></ul>
+    </div>
+  </main>
+  <main class="view" id="v-outil" data-view="outil" hidden>
+    <div class="pad">
+      <div class="cv-top"><button type="button" class="lien back" data-go="outils">Mes outils</button><button type="button" class="lien" data-go="assistant">Discussion</button></div>
+      <h1 id="ofTitre"></h1>
+      <div id="ofZone"></div>
+    </div>
+  </main>
+
   <!-- LANGUES -->
   <main class="view" id="v-langue" data-view="langue" hidden>
     <div class="pad">
@@ -339,8 +357,9 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 <script src="cv.js?v=2"></script>
 <script src="langue.js?v=1"></script>
+<script src="outils.js?v=2"></script>
 </body>
 </html>
