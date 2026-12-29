@@ -197,7 +197,6 @@
     else if (m.outil === "cv") h += window.VTT.cvCarte ? window.VTT.cvCarte(m.param || "") : "";
     else if (m.outil === "langue") h += window.VTT.langueCarte ? window.VTT.langueCarte(m.param || "") : "";
     else if (m.outil && k === L.length - 1) h += outilHtml(m.outil);
-    if (m.outil && APP_OUTIL[m.outil] && k === L.length - 1) h += appCarte(m.outil);
     if (m.choix && m.choix.length && k === L.length - 1 && !busy) h += '<div class="chips">' + m.choix.map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
     return h;
   }
@@ -611,20 +610,6 @@
     ["🗓️", "Mon agenda", "carte:agenda"],
     ["🗂️", "Ma mémoire", "carte:memoire"]
   ];
-  /* ---------- applis de JDJWeb (menu et cartes dans la discussion) ---------- */
-  var IC = "https://jeremstyke.github.io/apps/";
-  var APPS = {
-    cvlibre: { nom: "CVLibre", d: "Ton CV sur iPhone", url: "https://apps.apple.com/app/id6846212912" },
-    quioffreaqui: { nom: "Qui offre à qui ?", d: "Tirage au sort de cadeaux", url: "https://apps.apple.com/app/id6846871174" },
-    qrcodepanda: { nom: "QR Code Panda", d: "Créer et scanner des QR codes", url: "https://apps.apple.com/app/id6850423748" },
-    jetboxmail: { nom: "Jetbox Mail", d: "Adresses e-mail jetables", url: "https://jdjweb.app/jetboxmail/" },
-    dailyblocks: { nom: "Daily Blocks", d: "Jeu de blocs, un défi par jour", url: "https://jdjweb.app/dailyblocks/" }
-  };
-  function appLien(k, petit) { var a = APPS[k]; return '<a class="appl' + (petit ? " petit" : "") + '" href="' + a.url + '" target="_blank" rel="noopener"><img src="' + IC + k + '/icon.png" alt="" width="40" height="40" loading="lazy"><span><b>' + esc(a.nom) + "</b><small>" + esc(a.d) + "</small></span></a>"; }
-  var APP_OUTIL = { tirage: "quioffreaqui", mail_jetable: "jetboxmail", qr: "qrcodepanda", morpion: "dailyblocks", quiz: "dailyblocks", cv: "cvlibre" };
-  function appCarte(o) { var k = APP_OUTIL[o]; return k ? '<div class="appcarte"><small>Aussi en appli</small>' + appLien(k, true) + "</div>" : ""; }
-  $("#nosApps").innerHTML = Object.keys(APPS).map(function (k) { return appLien(k); }).join("");
-
   var PROPS_ACC = { perso: [11, 10, 1, 14, 9, 2, 13, 6, 4, 5, 7, 8, 15, 16, 0, 17, 3, 12, 18, 19, 20], pro: [12, 6, 3, 2, 10, 11, 14, 7, 8, 5, 4, 15, 0, 18, 19, 20, 1, 9, 13, 16, 17] };
   $("#props").innerHTML = PROPS.map(function (p, i) { return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("");
   function fermeFeuille() { $("#feuille").hidden = true; $("#plusBtn").setAttribute("aria-expanded", "false"); $("#plusBtn").classList.remove("on"); }
