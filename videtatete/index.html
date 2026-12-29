@@ -13,7 +13,7 @@
 <meta property="og:title" content="Oyla">
 <meta property="og:description" content="Discute avec tes amis, tes groupes et l'IA. Simple et gratuit.">
 <meta property="og:image" content="https://jdjweb.app/videtatete/og.png">
-<link rel="stylesheet" href="app.css?v=34">
+<link rel="stylesheet" href="app.css?v=37">
 </head>
 <body>
 <div class="app" id="app">
@@ -333,27 +333,29 @@
     <div class="pad msgpad">
       <div class="wa-tete"><button type="button" class="tg-moi" id="msgMoi" data-onglet="profil" aria-label="Réglages"></button><h1>Messages</h1><button type="button" class="tg-rond bleu" id="msgNouvBtn" aria-label="Nouvelle conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h4l10-10-4-4L5 15z"/><path d="M13 7l4 4"/><path d="M4 4h7M4 4v7" opacity=".0"/></svg></button></div>
       <label class="msg-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="msgCherche" placeholder="Rechercher" autocomplete="off" enterkeyhint="search"></label>
-      <div class="msg-filtres" role="tablist"><button type="button" data-onglet="tout" class="on">Tout</button><button type="button" data-onglet="duo">Privés</button><button type="button" data-onglet="groupe">Groupes</button><button type="button" data-onglet="canal">Canaux</button></div>
+      <div class="msg-filtres" role="tablist"><button type="button" data-onglet="tout" class="on">Tout</button><button type="button" data-onglet="duo">Privés</button><button type="button" data-onglet="groupe">Groupes</button></div>
       <div class="msg-nouv" id="msgNouv" hidden><div class="mn-bg" data-nouvx></div><div class="mn-feuille">
         <div class="mn-tete"><button type="button" class="mn-g" data-nouvx id="mnAnnuler">Annuler</button><button type="button" class="mn-g" id="mnRetour" hidden>‹ Retour</button><b id="mnTitre">Nouveau message</b><button type="button" class="mn-d" id="nouvOk" hidden>Créer</button></div>
         <div id="mnE1">
           <label class="msg-qui"><span>🔎</span><input id="nouvQui" placeholder="@nom, téléphone ou e-mail" inputmode="email" autocapitalize="off" autocorrect="off" autocomplete="off"></label>
           <div class="tg-carte mn-act">
             <button type="button" class="tg-l" data-nouv="groupe"><i style="background:#5B4BC4" data-ic="👥"></i><span>Nouveau groupe</span></button>
-            <button type="button" class="tg-l" data-nouv="canal"><i style="background:#FF9500" data-ic="📣"></i><span>Nouveau canal</span></button>
             <button type="button" class="tg-l" data-nouv="duo"><i style="background:#34AADC" data-ic="🔗"></i><span>Inviter un ami</span></button>
           </div>
           <div id="nouvRes"></div>
         </div>
         <div id="nouvForm" hidden>
           <div class="tg-carte mn-nomph"><label class="mn-photo" aria-label="Choisir une photo"><input type="file" id="nouvPhoto" accept="image/*" hidden><span id="nouvPhotoV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></label><input id="nouvNom" class="tg-in" maxlength="60" placeholder="Nom du groupe"><textarea id="nouvDesc" class="tg-in" rows="2" maxlength="300" placeholder="Description (facultatif)" hidden></textarea></div>
+          <p class="tg-lab">Type de groupe</p>
+          <div class="mn-cats" id="nouvCats"></div>
+          <p class="tg-aide">Les outils du groupe s'adaptent au type (qui apporte quoi, présences, covoiturage...).</p>
           <p class="tg-lab">Qui peut entrer ?</p>
           <div class="tg-carte mn-vis" role="radiogroup">
             <button type="button" class="tg-l on" data-vis="prive"><span>Privé<small>Seulement avec le lien d'invitation</small></span><em class="ck">✓</em></button>
             <button type="button" class="tg-l" data-vis="public"><span>Public<small>Tout le monde le trouve avec son @nom</small></span><em class="ck">✓</em></button>
           </div>
           <div class="tg-carte" id="nouvHbox" hidden><span class="pf-at tg-in"><b>@</b><input id="nouvH" maxlength="30" placeholder="nom_public" autocapitalize="off" autocorrect="off" spellcheck="false"></span></div>
-          <div class="tg-carte"><label class="tg-l tir-p"><span id="nouvLierT">Créer aussi un canal d'annonces</span><input type="checkbox" id="nouvLier"></label></div>
+          <div class="tg-carte"><label class="tg-l tir-p"><span>Seuls les admins écrivent<small class="tir-s">Pour un groupe d'annonces</small></span><input type="checkbox" id="nouvAdm"></label></div>
           <p class="tg-aide" id="nouvVisAide">Tu pourras changer ce choix plus tard.</p>
         </div>
       </div></div>
@@ -376,7 +378,7 @@
         <div class="sl-rep" id="slRep" hidden></div>
         <div class="sl-rec" id="slRec" hidden><span class="pt"></span><b id="slRecT">0:00</b><span>Enregistrement...</span><button type="button" class="lien rouge" id="slRecX">Annuler</button><button type="button" class="btn main petit" id="slRecOk">Envoyer</button></div>
         <div class="sl-compose" id="slCompose"><button type="button" class="sl-jt" id="slJoint" aria-label="Photo, fichier, sondage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="sl-act-m" id="slActM" hidden></div><input type="file" id="slFichier" multiple hidden><div class="sl-pill"><textarea id="slTexte" rows="1" placeholder="Message" maxlength="4000"></textarea><button type="button" class="sl-iab" id="slIa" title="Demander à l'IA">@IA</button></div><button type="button" class="sl-env" id="slEnvoi" aria-label="Envoyer">➤</button></div>
-        <p class="sl-lecture" id="slLecture" hidden>Seuls les admins publient dans ce canal.</p>
+        <p class="sl-lecture" id="slLecture" hidden>Seuls les admins écrivent dans ce groupe.</p>
       </div>
     </div>
     <div class="sl-menu" id="slMenu" hidden></div>
@@ -391,6 +393,13 @@
         <button type="button" class="lien sd-plus" id="sdAjout">+ Ajouter une réponse</button>
         <div class="tg-carte"><label class="tg-l tir-p"><span>Plusieurs réponses possibles</span><input type="checkbox" id="sdMulti"></label></div>
       </div></div>
+    <div class="msg-nouv" id="outFeuille" hidden><div class="mn-bg" data-outx></div><div class="mn-feuille">
+        <div class="mn-tete"><button type="button" class="mn-g" data-outx>Annuler</button><b id="outT">Outil</b><button type="button" class="mn-d" id="outGo">Envoyer</button></div>
+        <div class="tg-carte tir-in"><input id="outTitre" class="tg-in" maxlength="120" placeholder="Titre"><input id="outQuand" class="tg-in" maxlength="80" placeholder="Quand ?"></div>
+        <div id="outListe"><p class="tg-lab" id="outLab">Éléments</p><div class="tg-carte tir-in" id="outItems"></div><button type="button" class="lien sd-plus" id="outAjout">+ Ajouter une ligne</button></div>
+        <div id="outEq" hidden><p class="tg-lab">Nombre d'équipes</p><div class="tg-carte tir-in"><select id="outN" class="tg-in"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          <p class="tg-lab">Joueurs</p><div class="tg-carte tir-liste" id="outMb"></div><div class="tg-carte tir-in"><input id="outNoms" class="tg-in" maxlength="300" placeholder="Autres joueurs, séparés par des virgules"></div></div>
+      </div></div>
     <div class="msg-nouv" id="tirFeuille" hidden><div class="mn-bg" data-tirx></div><div class="mn-feuille">
         <div class="mn-tete"><button type="button" class="mn-g" data-tirx>Annuler</button><b>Tirage au sort</b><button type="button" class="mn-d" id="tirGo">Lancer</button></div>
         <div class="tg-carte tir-in"><input id="tirNom" class="tg-in" maxlength="60" placeholder="Nom (ex. Noël en famille)"><input id="tirBudget" class="tg-in" maxlength="30" placeholder="Budget (ex. 20 €)"><input id="tirDate" class="tg-in" maxlength="40" placeholder="Date de l'échange (ex. 24 décembre)"><input id="tirMot" class="tg-in" maxlength="300" placeholder="Un mot pour tout le monde (facultatif)"></div>
@@ -403,7 +412,7 @@
     <nav class="msg-tabs" aria-label="Messages">
       <button type="button" data-onglet="tout" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Discussions</button>
       <button type="button" data-onglet="groupe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14.5 14.2c3.3-.6 6.5 1.4 6.5 4.8"/></svg>Groupes</button>
-      <button type="button" data-onglet="canal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17.5 9.5a4 4 0 0 1 0 5"/></svg>Canaux</button>
+      
       <button type="button" data-onglet="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages</button>
     </nav>
 
@@ -513,7 +522,7 @@
 <script src="outils.js?v=3"></script>
 <script src="qrpro.js?v=1"></script>
 <script src="sync.js?v=2"></script>
-<script src="chat.js?v=15"></script>
+<script src="chat.js?v=17"></script>
 <script src="installer.js?v=4"></script>
 </body>
 </html>

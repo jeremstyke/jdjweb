@@ -45,6 +45,28 @@
     var c = coul(nom || "?");
     return '<span class="av ' + (cl || "") + '" style="background:linear-gradient(180deg,' + c + 'bb,' + c + ')">' + initiale(nom) + "</span>";
   }
+  var OFF = '<svg class="off" viewBox="0 0 24 24" aria-label="Officiel"><path fill="#1D9BF0" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.2z"/><path d="M7.8 12.3l2.8 2.8 5.6-5.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CATS = [["famille", "👨‍👩‍👧", "Famille"], ["amis", "🎉", "Amis et sorties"], ["sport", "⚽", "Club de sport"], ["jeux", "🎮", "Jeux vidéo"], ["travail", "💼", "Travail et équipe"], ["asso", "🤝", "Association"], ["parents", "🏫", "Parents d'élèves"], ["coloc", "🏠", "Colocation"], ["voisins", "🏡", "Voisins"], ["autre", "💬", "Autre"]];
+  function catDe(k) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === k) return CATS[i]; return null; }
+  var OUT = {
+    apporter: { e: "🧺", n: "Qui apporte quoi", kind: "liste", mode: "prendre", titre: "Qui apporte quoi ?", ex: ["Boissons", "Dessert", "Chips"] },
+    gouter: { e: "🧃", n: "Qui apporte le goûter", kind: "liste", mode: "prendre", titre: "Qui apporte le goûter ?", ex: ["Gâteau", "Jus de fruits", "Eau"] },
+    courses: { e: "🛒", n: "Liste de courses", kind: "liste", mode: "cocher", titre: "Liste de courses", ex: ["Pain", "Lait", "Œufs"] },
+    taches: { e: "✅", n: "Tâches à se partager", kind: "liste", mode: "taches", titre: "Tâches à se partager", ex: ["Réserver la salle", "Préparer le budget"] },
+    menage: { e: "🧹", n: "Planning du ménage", kind: "liste", mode: "taches", titre: "Ménage de la semaine", ex: ["Cuisine", "Salle de bain", "Poubelles"] },
+    covoit: { e: "🚗", n: "Covoiturage", kind: "liste", mode: "prendre", titre: "Covoiturage", ex: ["Voiture de "], cap: true },
+    vient: { e: "🙋", n: "Qui vient ?", kind: "presence", titre: "Qui vient ?", quand: "Quand ? (ex. samedi 20h)" },
+    match: { e: "⚽", n: "Présences au match", kind: "presence", titre: "Présents au match", quand: "Quand ? (ex. dimanche 10h)" },
+    entrain: { e: "🏃", n: "Présences à l'entraînement", kind: "presence", titre: "Entraînement", quand: "Quand ? (ex. mercredi 18h)" },
+    cesoir: { e: "🎮", n: "Qui joue ce soir ?", kind: "presence", titre: "Qui joue ce soir ?", quand: "Heure et jeu (ex. 21h, Fortnite)" },
+    reunion: { e: "📅", n: "Réunion", kind: "presence", titre: "Réunion", quand: "Quand et où ?" },
+    equipes: { e: "🎲", n: "Équipes au hasard", kind: "equipes", titre: "Équipes" },
+    sd: { e: "📊", n: "Sondage" }, tir: { e: "🎁", n: "Tirage au sort de cadeaux" }
+  };
+  var OUT_CAT = { famille: ["apporter", "courses", "vient", "tir", "sd"], amis: ["vient", "apporter", "sd", "equipes", "tir"], sport: ["match", "entrain", "covoit", "gouter", "equipes", "sd"], jeux: ["cesoir", "equipes", "sd", "tir"],
+    travail: ["reunion", "taches", "apporter", "sd"], asso: ["reunion", "taches", "apporter", "sd"], parents: ["covoit", "apporter", "vient", "sd"], coloc: ["courses", "menage", "apporter", "sd"], voisins: ["apporter", "vient", "sd"],
+    autre: ["apporter", "vient", "sd", "courses", "equipes", "tir"], duo: ["apporter", "sd", "courses"] };
+  var annonceMode = false;
   function taille(o) { return o > 1048576 ? (o / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(o / 1024)) + " Ko"; }
   var LIEN = location.origin + location.pathname;
   // liens publics (avec la belle image d'aperçu) : à remplacer par le futur domaine
@@ -89,8 +111,8 @@
     try { if (navigator.setAppBadge) { if (n) navigator.setAppBadge(n); else navigator.clearAppBadge(); } } catch (e) {}
   }
   function apercuDernier(s) {
-    if (!s.dernier) return s.type === "canal" ? "Canal · " + s.membres + " abonné" + (s.membres > 1 ? "s" : "") : s.type === "duo" ? "Dis bonjour 👋" : "Invite tes amis avec le lien";
-    var d = s.dernier, pre = d.moi ? (d.lu ? '<i class="tk lu">✓✓</i>' : '<i class="tk">✓</i>') : (s.type !== "duo" && d.auteur !== "Toi" ? esc(d.auteur) + " : " : d.auteur === "IA" ? "IA : " : "");
+    if (!s.dernier) return s.type === "duo" ? "Dis bonjour 👋" : s.admins_seuls ? "Annonces" : "Invite tes amis avec le lien";
+    var d = s.dernier, pre = d.moi ? (d.lu ? '<i class="tk lu">✓✓</i>' : '<i class="tk">✓</i>') : (s.type !== "duo" && !s.admins_seuls && d.auteur !== "Toi" ? esc(d.auteur) + " : " : d.auteur === "IA" ? "IA : " : "");
     return pre + esc(d.texte.replace(/\*\*/g, ""));
   }
   function vueListe() {
@@ -99,7 +121,7 @@
     var ia = ""; var iaOld = '<button type="button" class="conv conv-ia" data-ianouv><span class="av ia"><img src="logo-96.png" alt=""></span><span class="ct"><b>IA</b><small>Nouvelle conversation : demande-lui ce que tu veux</small></span><span class="meta"><small class="ep">📌</small></span></button>';
     var notif = V.notifBandeau ? V.notifBandeau() : "";
     if (!V.S.tok) {
-      z.innerHTML = ia + '<div class="msg-vide"><p><b>Discute avec tes amis</b></p><p>Messages privés, groupes et canaux. Écris @IA dans une conversation et l\'IA aide tout le monde.</p><button type="button" class="btn main" data-go="moi">Créer mon compte gratuit</button></div>';
+      z.innerHTML = ia + '<div class="msg-vide"><p><b>Discute avec tes amis</b></p><p>Messages privés et groupes qui s\'organisent tout seuls. Écris @IA dans une conversation et l\'IA aide tout le monde.</p><button type="button" class="btn main" data-go="moi">Créer mon compte gratuit</button></div>';
       return;
     }
     if (pseudo === "") { z.innerHTML = ia + pseudoForm(); return; }
@@ -110,7 +132,6 @@
       if (s.type === "duo" && !s.autre) return false;
       if (onglet === "duo" && s.type !== "duo") return false;
       if (onglet === "groupe" && s.type !== "groupe") return false;
-      if (onglet === "canal" && s.type !== "canal") return false;
       return !q || (s.nom || "").toLowerCase().indexOf(q) >= 0 || (s.dernier && s.dernier.texte.toLowerCase().indexOf(q) >= 0);
     }).sort(function (x, y) { return (x.last_at || "") < (y.last_at || "") ? 1 : -1; });
     var P = pins(); L.forEach(function (x) { x.pin = P.indexOf(cleConv(x)); });
@@ -119,15 +140,15 @@
     var h = notif + ((onglet === "tout" || onglet === "duo") && !q ? ia : "");
     h += L.map(function (s) {
       if (s.iaconv) return '<button type="button" class="conv' + (s.pin >= 0 ? " epin" : "") + '" data-iaconv="' + esc(s.iaconv) + '" data-cle="' + esc(cleConv(s)) + '"><span class="av ia"><img src="logo-96.png" alt=""></span><span class="ct"><b>' + esc(s.nom) + '</b><small>✨ Conversation avec l\'IA</small></span><span class="meta"><small>' + (s.last_at ? quand(s.last_at) : "") + "</small>" + (s.pin >= 0 ? PIN : "") + "</span></button>";
-      return '<button type="button" class="conv' + (s.nonlus ? " nonlu" : "") + (s.pin >= 0 ? " epin" : "") + '" data-salon="' + esc(s.id) + '" data-cle="' + esc(cleConv(s)) + '">' + av(s.nom || s.id, s.avatar, s.type) + '<span class="ct"><b>' + esc(s.nom || "Conversation") + (s.type === "canal" ? ' <em class="ty">canal</em>' : "") + "</b><small>" + apercuDernier(s) + '</small></span><span class="meta"><small>' + (s.last_at ? quand(s.last_at) : "") + "</small>" + (s.nonlus ? '<i class="nl">' + (s.nonlus > 99 ? "99+" : s.nonlus) + "</i>" : s.pin >= 0 ? PIN : "") + "</span></button>";
+      return '<button type="button" class="conv' + (s.nonlus ? " nonlu" : "") + (s.pin >= 0 ? " epin" : "") + '" data-salon="' + esc(s.id) + '" data-cle="' + esc(cleConv(s)) + '">' + av(s.nom || s.id, s.avatar, s.type) + '<span class="ct"><b>' + esc(s.nom || "Conversation") + (s.officiel ? OFF : "") + "</b><small>" + apercuDernier(s) + '</small></span><span class="meta"><small>' + (s.last_at ? quand(s.last_at) : "") + "</small>" + (s.nonlus ? '<i class="nl">' + (s.nonlus > 99 ? "99+" : s.nonlus) + "</i>" : s.pin >= 0 ? PIN : "") + "</span></button>";
     }).join("");
     if (trouves && q.length >= 2) {
       if (trouves.gens.length) h += '<p class="lab msg-lab">Personnes</p>' + trouves.gens.map(function (g) { return '<button type="button" class="conv" data-duo="' + esc(g.id) + '">' + av(g.nom, g.avatar) + '<span class="ct"><b>' + esc(g.nom) + "</b><small>" + esc(g.statut || "Envoyer un message") + "</small></span></button>"; }).join("");
-      if (trouves.publics && trouves.publics.length) h += '<p class="lab msg-lab">Canaux et groupes publics</p>' + trouves.publics.map(function (g) { return '<button type="button" class="conv" data-public="' + esc(g.code) + '">' + av(g.nom, g.avatar, g.type) + '<span class="ct"><b>' + esc(g.nom) + "</b><small>@" + esc(g.handle || "") + (g.description ? " · " + esc(g.description) : "") + "</small></span></button>"; }).join("");
+      if (trouves.publics && trouves.publics.length) h += '<p class="lab msg-lab">Groupes publics</p>' + trouves.publics.map(function (g) { return '<button type="button" class="conv" data-public="' + esc(g.code) + '">' + av(g.nom, g.avatar, g.type) + '<span class="ct"><b>' + esc(g.nom) + (g.officiel ? OFF : "") + "</b><small>@" + esc(g.handle || "") + (g.description ? " · " + esc(g.description) : "") + "</small></span></button>"; }).join("");
     }
     if (!L.length && !(trouves && q.length >= 2 && (trouves.gens.length || (trouves.publics || []).length))) {
       h += q ? '<p class="sl-vide">Rien trouvé pour « ' + esc(cherche) + ' ».' + (q.length < 2 ? "" : " Essaie un autre pseudo.") + "</p>"
-        : '<div class="msg-vide"><p><b>' + (onglet === "groupe" ? "Aucun groupe" : onglet === "canal" ? "Aucun canal" : "Aucune conversation pour l'instant") + '</b></p><p>Touche « + Nouveau » pour trouver un ami par son pseudo, créer un groupe ou un canal, ou envoyer un lien d\'invitation.</p></div>';
+        : '<div class="msg-vide"><p><b>' + (onglet === "groupe" ? "Aucun groupe" : "Aucune conversation pour l'instant") + '</b></p><p>Touche « + Nouveau » pour trouver un ami par son pseudo, créer un groupe, ou envoyer un lien d\'invitation.</p></div>';
     }
     z.innerHTML = h;
   }
@@ -149,7 +170,7 @@
   function chargeListe() {
     if (!V.S.tok) { vueListe(); return; }
     if (V.monH == null) { V.monH = ""; appel("profil").then(function (j) { if (j && j.handle != null) V.monH = j.handle; }); }
-    appel("salons").then(function (j) {
+    appel("salons", { lang: (navigator.language || "fr").slice(0, 2) }).then(function (j) {
       if (!j.salons) return;
       salons = j.salons; pseudo = j.pseudo || ""; monAvatar = j.avatar; monStatut = j.statut || ""; monId = j.id || monId;
       lsSet(CL, { salons: salons, pseudo: pseudo, id: monId, canal: j.canal });
@@ -170,18 +191,18 @@
   /* ---------- nouvelle conversation ---------- */
   function etapeNouv(ty) {
     var e2 = !!ty; document.querySelector("#msgNouv .mn-feuille").classList.toggle("e2", e2); $("#mnE1").hidden = e2; $("#nouvForm").hidden = !e2; $("#mnAnnuler").hidden = e2; $("#mnRetour").hidden = !e2; $("#nouvOk").hidden = !e2;
-    $("#mnTitre").textContent = !ty ? "Nouveau message" : ty === "canal" ? "Nouveau canal" : "Nouveau groupe";
-    if (ty) { $("#nouvLierT").textContent = ty === "canal" ? "Créer aussi un groupe pour en discuter" : "Créer aussi un canal d'annonces"; $("#nouvLier").checked = ty === "canal";
-      $("#nouvForm").dataset.type = ty; $("#nouvDesc").hidden = ty !== "canal"; $("#nouvNom").placeholder = ty === "canal" ? "Nom du canal" : "Nom du groupe"; }
+    $("#mnTitre").textContent = !ty ? "Nouveau message" : "Nouveau groupe";
+    if (ty) { $("#nouvAdm").checked = false; $("#nouvForm").dataset.type = ty; $("#nouvDesc").hidden = true; $("#nouvNom").placeholder = "Nom du groupe"; nouvCat = "";
+      $("#nouvCats").innerHTML = CATS.map(function (c) { return '<button type="button" class="cat" data-cat="' + c[0] + '"><span>' + c[1] + "</span>" + esc(c[2]) + "</button>"; }).join(""); }
   }
-  var nouvPhotoB64 = null;
+  var nouvPhotoB64 = null, nouvCat = "";
   function photoNouvReset() { nouvPhotoB64 = null; var v = $("#nouvPhotoV"); if (v) { v.style.backgroundImage = ""; v.classList.remove("a"); } }
   function feuilleNouv(ouvre) { var f = $("#msgNouv"); if (f) f.hidden = !ouvre; document.body.classList.toggle("mn-ouvert", !!ouvre); if (ouvre) { window.scrollTo(0, 0); photoNouvReset(); etapeNouv(null); $("#nouvQui").value = ""; $("#nouvRes").innerHTML = ""; $("#nouvNom").value = ""; $("#nouvDesc").value = ""; $("#nouvH").value = ""; $("#nouvHbox").hidden = true; document.querySelectorAll("#nouvForm [data-vis]").forEach(function (x) { x.classList.toggle("on", x.dataset.vis === "prive"); }); $("#nouvVisAide").textContent = "Tu pourras changer ce choix plus tard."; } }
   function creer(type) {
     var nom = "";
     if (type !== "duo" && !$("#nouvHbox").hidden && ($("#nouvH").value || "").length < 4) { $("#nouvH").focus(); V.toast("Un groupe public a besoin d'un @nom (4 caractères minimum)."); return; }
-    if (type !== "duo") { nom = ($("#nouvNom").value || "").trim(); if (!nom) { $("#nouvNom").focus(); V.toast(type === "canal" ? "Donne un nom à ton canal." : "Donne un nom à ton groupe."); return; } }
-    appel("creer", { type: type, nom: nom, handle: type === "duo" || $("#nouvHbox").hidden ? "" : ($("#nouvH").value || ""), description: type === "canal" ? ($("#nouvDesc").value || "") : "", lier: type !== "duo" && $("#nouvLier").checked }).then(function (j) {
+    if (type !== "duo") { nom = ($("#nouvNom").value || "").trim(); if (!nom) { $("#nouvNom").focus(); V.toast("Donne un nom à ton groupe."); return; } if (!nouvCat) { V.toast("Choisis le type de groupe."); return; } }
+    appel("creer", { type: type, nom: nom, handle: type === "duo" || $("#nouvHbox").hidden ? "" : ($("#nouvH").value || ""), categorie: nouvCat || null, admins_seuls: type !== "duo" && $("#nouvAdm").checked }).then(function (j) {
       if (!j.id) { V.toast(j.error === "quota" ? "Trop de conversations créées aujourd'hui." : j.error === "pris" ? "Ce @nom est déjà pris." : j.error === "handle" ? "@nom : 4 à 30 caractères, lettres sans accent, chiffres ou _." : "Création impossible, réessaie."); return; }
       var ph = nouvPhotoB64; feuilleNouv(false);
       if (ph) appel("modifier", { salon: j.id, avatar: ph }).then(function () { chargeListe(); ouvrir(j.id, true); }); else ouvrir(j.id, true);
@@ -194,11 +215,11 @@
   /* ---------- conversation ---------- */
   var cour = null, msgs = [], dernier = 0, tPoll = null, info = null, envoi = false, repondA = null, edite = null, plusAnciens = false;
   function ouvrir(id, partager) {
-    cour = id; msgs = []; dernier = 0; info = null; repondA = null; edite = null; barreCompose();
+    cour = id; msgs = []; dernier = 0; info = null; repondA = null; edite = null; annonceMode = false; barreCompose();
     var dejaLa = V.cur() === "salon";
     V.go("salon");
     if (!dejaLa) glisse($("#v-salon"), "entre");
-    $("#slPanneau").hidden = true;
+    fermeGi();
     var c = cacheMsgs[id], s0 = salons.filter(function (x) { return x.id === id; })[0];
     if (c) { info = c.info; msgs = c.msgs.slice(); dernier = msgs.length ? msgs[msgs.length - 1].id : 0; enTete(); dessine(true); }
     else {
@@ -215,7 +236,7 @@
   function sousTitre() {
     if (!info) return ""; var s = info.salon, n = info.membres.length;
     if (s.type === "duo") { var o = autreDuo(); if (!o) return "Envoie le lien à ton ami"; var v = vu(o.vu); return v === "en ligne" ? "en ligne" : (o.statut || v || "Conversation privée"); }
-    return (s.type === "canal" ? (s.public && s.handle ? "@" + s.handle + " · " : "Canal · ") + n + " abonné" : "Groupe · " + n + " membre") + (n > 1 ? "s" : "");
+    var c = catDe(s.categorie); return (c ? c[1] + " " + c[2] : "Groupe") + " · " + n + " membre" + (n > 1 ? "s" : "");
   }
   var tEcrit = null;
   function ecritPar(nom) {
@@ -251,13 +272,13 @@
   }
   function enTete() {
     if (!info) return; var s = info.salon, o = autreDuo();
-    $("#slNom").textContent = s.type === "duo" ? (o ? o.nom : "En attente de ton ami") : s.nom;
+    $("#slNom").innerHTML = esc(s.type === "duo" ? (o ? o.nom : "En attente de ton ami") : s.nom) + (s.officiel ? OFF : "");
     $("#slAv").innerHTML = s.type === "duo" ? (o ? av(o.nom, o.avatar) : '<span class="av" style="background:#B9B3CC">👤</span>') : av(s.nom, s.avatar, s.type);
     if (!$("#slSous").classList.contains("ecrit")) $("#slSous").textContent = sousTitre();
     var lb = $("#slLie"), l = s.lie; lb.hidden = !l || s.type === "duo";
     if (l) { lb.querySelector(".sl-lie-i").innerHTML = l.type === "canal" ? ICA : ICD; $("#slLieN").textContent = l.type === "canal" ? "Annonces" : "Discussion"; $("#slLieT").textContent = l.type === "canal" ? (l.dernier ? l.dernier.texte : "Les annonces de " + s.nom) : "Discuter des annonces avec les membres"; }
     var ep = $("#slEp"); ep.hidden = !s.epingle; if (s.epingle) { ep.dataset.id = s.epingle.id; $("#slEpT").textContent = s.epingle.texte; }
-    var peut = s.type !== "canal" || s.role === "admin";
+    var peut = !(s.type === "canal" || s.admins_seuls) || s.role === "admin";
     $("#slCompose").hidden = !peut; $("#slLecture").hidden = peut;
   }
   function anciens() {
@@ -269,7 +290,7 @@
     });
   }
   function coches(m) {
-    if (!m.moi || !info || info.salon.type === "canal") return "";
+    if (!m.moi || !info || info.salon.type === "canal" || info.salon.admins_seuls) return "";
     if (m.envoi) return '<i class="tk">🕓</i>';
     var autres = info.membres.filter(function (x) { return !x.moi; });
     var lu = autres.length && autres.every(function (x) { return x.lu >= m.id; });
@@ -292,14 +313,34 @@
           return '<button type="button" class="sd-o' + (mien ? " mien" : "") + (me.ferme && n === mx && n > 0 ? " gagne" : "") + '" data-vote="' + i + '"' + (me.ferme ? " disabled" : "") + '><span class="sd-b" style="width:' + (me.moi.length || me.ferme ? pc : 0) + '%"></span><span class="sd-c">' + (mien ? "✓" : "") + '</span><span class="sd-t">' + esc(o) + "</span>" + (me.moi.length || me.ferme ? '<span class="sd-p">' + pc + "%</span>" : "") + "</button>"; }).join("") +
         '<p class="sd-f">' + tot + " vote" + (tot > 1 ? "s" : "") + (!me.ferme && (me.par || (info && info.salon.role === "admin")) ? ' · <button type="button" class="lien" data-sdfin="' + m.id + '">Terminer le sondage</button>' : "") + "</p></div>";
     }
+    else if (m.kind === "liste" && me.items) {
+      var md = me.mode, fait = me.items.filter(function (x) { return md === "cocher" ? x.ok : x.pris.length >= x.cap || x.ok; }).length;
+      h += '<div class="ol" data-ol="' + m.id + '"><p class="sd-q">' + esc(me.titre) + '</p><p class="sd-m">' + (me.ferme ? "Liste fermée" : md === "cocher" ? "Coche ce qui est fait" : md === "taches" ? "Prends une tâche, coche quand c'est fait" : "Touche ce que tu prends") + " · " + fait + "/" + me.items.length + "</p>" +
+        me.items.map(function (x, i) {
+          var ck = md !== "prendre" ? '<button type="button" class="ol-ck' + (x.ok ? " ok" : "") + '" data-lck="' + i + '"' + (me.ferme ? " disabled" : "") + ">" + (x.ok ? "✓" : "") + "</button>" : "";
+          var pr = md !== "cocher" ? '<button type="button" class="ol-pr' + (x.moi ? " moi" : "") + (x.pris.length >= x.cap && !x.moi ? " plein" : "") + '" data-lpr="' + i + '"' + (me.ferme ? " disabled" : "") + ">" + (x.pris.length ? esc(x.pris.join(", ")) : "Je prends") + (x.cap > 1 ? " · " + x.pris.length + "/" + x.cap : "") + "</button>" : "";
+          return '<div class="ol-i' + (x.ok ? " fait" : "") + '">' + ck + '<span class="ol-t">' + esc(x.t) + "</span>" + pr + "</div>";
+        }).join("") + (me.ferme ? "" : '<button type="button" class="lien ol-add" data-ladd>+ Ajouter</button>') + (me.par || (info && info.salon.role === "admin") ? '<button type="button" class="lien ol-fin" data-ofin="' + m.id + '">' + (me.ferme ? "Rouvrir" : "Fermer la liste") + "</button>" : "") + "</div>";
+    }
+    else if (m.kind === "presence" && me.oui) {
+      var R3 = [["oui", "✅ Oui"], ["peut", "🤔 Peut-être"], ["non", "❌ Non"]];
+      h += '<div class="op" data-op="' + m.id + '"><p class="sd-q">' + esc(me.titre) + "</p>" + (me.quand ? '<p class="sd-m">🕒 ' + esc(me.quand) + "</p>" : "") + '<div class="op-b">' +
+        R3.map(function (r) { return '<button type="button" class="' + (me.moi === r[0] ? "on" : "") + '" data-prep="' + r[0] + '"' + (me.ferme ? " disabled" : "") + ">" + r[1] + " <b>" + me[r[0]].length + "</b></button>"; }).join("") + "</div>" +
+        R3.filter(function (r) { return me[r[0]].length; }).map(function (r) { return '<p class="op-n">' + r[1].split(" ")[0] + " " + esc(me[r[0]].join(", ")) + "</p>"; }).join("") +
+        (me.par || (info && info.salon.role === "admin") ? '<button type="button" class="lien ol-fin" data-ofin="' + m.id + '">' + (me.ferme ? "Rouvrir" : "Clôturer") + "</button>" : "") + "</div>";
+    }
+    else if (m.kind === "equipes" && me.equipes) {
+      h += '<div class="oe"><p class="sd-q">🎲 ' + esc(me.titre) + "</p>" + me.equipes.map(function (e, i) { return '<p class="oe-e"><b>Équipe ' + (i + 1) + "</b> " + esc(e.join(", ")) + "</p>"; }).join("") + "</div>";
+    }
     else if (m.kind === "fichier") h += '<a class="bl-fic" href="' + esc(m.url) + '" target="_blank" rel="noopener" download><span>📄</span><b>' + esc(me.nom || m.texte || "Fichier") + "</b>" + (me.taille ? "<small>" + taille(me.taille) + "</small>" : "") + "</a>";
-    if (m.texte && m.kind !== "fichier" && m.kind !== "sondage") h += '<span class="tx">' + txt(m.texte) + "</span>";
+    if (m.meta && m.meta.annonce) h = '<span class="ann-l">📢 Annonce</span>' + h;
+    if (m.texte && ["fichier", "sondage", "liste", "presence", "equipes"].indexOf(m.kind) < 0) h += '<span class="tx">' + txt(m.texte) + "</span>";
     return h;
   }
   function dessine(bas) {
     var f = $("#slFil"), prev = null, h = "", jPrev = "";
     if (plusAnciens) h += '<button type="button" class="lien sl-plus" id="slPlus">Voir les messages plus anciens</button>';
-    if (!msgs.length) h += '<p class="sl-vide">' + (info && info.salon.type === "canal" ? "Publie le premier message de ton canal." : "Écris le premier message. Écris @IA pour faire intervenir l'IA.") + "</p>";
+    if (!msgs.length) h += '<p class="sl-vide">' + (info && info.salon.admins_seuls ? "Publie la première annonce du groupe." : "Écris le premier message. Écris @IA pour faire intervenir l'IA.") + "</p>";
     var duo = info && info.salon.type === "duo";
     msgs.forEach(function (m) {
       var j = jour(m.at); if (j !== jPrev) { h += '<p class="sl-jour">' + esc(j) + "</p>"; jPrev = j; prev = null; }
@@ -307,11 +348,11 @@
       var suite = prev && prev.uid === m.uid && prev.ia === m.ia && (new Date(m.at) - new Date(prev.at)) < 300000;
       var cl = m.moi ? "moi" : m.ia ? "ia" : "eux", media = m.kind === "photo" && !m.supprime;
       var reac = Object.keys(m.reac || {}).map(function (e) { return '<button type="button" class="rc' + (m.mareac === e ? " moi" : "") + '" data-rc="' + m.id + '" data-e="' + esc(e) + '">' + e + (m.reac[e] > 1 ? " " + m.reac[e] : "") + "</button>"; }).join("");
-      h += '<div class="bl ' + cl + (suite ? " suite" : "") + (media ? " media" : "") + '" data-m="' + m.id + '">' +
+      h += '<div class="bl ' + cl + (suite ? " suite" : "") + (media ? " media" : "") + (m.meta && m.meta.annonce ? " annonce" : "") + (["liste", "presence", "equipes", "sondage"].indexOf(m.kind) >= 0 ? " boutil" : "") + '" data-m="' + m.id + '">' +
         (!m.moi && !suite && (!duo || m.ia) ? '<span class="aut"' + (m.ia ? "" : ' style="color:' + coul(m.auteur) + '"') + (m.uid ? ' data-prof="' + esc(m.uid) + '"' : "") + ">" + esc(m.ia ? "✨ IA" : m.auteur) + "</span>" : "") +
         '<div class="bt">' + (m.cite ? '<button type="button" class="cite" data-va="' + m.cite.id + '"><b>' + esc(m.cite.auteur) + "</b><span>" + esc(m.cite.texte) + "</span></button>" : "") + corps(m) +
         '<span class="hm">' + (m.modifie ? "modifié · " : "") + heure(m.at) + coches(m) + "</span></div>" + (reac ? '<div class="rcs">' + reac + "</div>" : "") +
-        (info && info.salon.type === "canal" && info.salon.lie && !m.supprime ? '<button type="button" class="sl-disc" data-discuter="' + m.id + '">' + ICD + " Discuter</button>" : "") + "</div>";
+        "</div>";
       prev = m;
     });
     f.innerHTML = h;
@@ -336,6 +377,7 @@
     var b = $("#slRep"); if (!b) return;
     if (edite) { b.hidden = false; b.innerHTML = '<span><b>Modifier le message</b><small>' + esc(edite.texte.slice(0, 80)) + '</small></span><button type="button" class="x" id="slRepX" aria-label="Annuler">×</button>'; }
     else if (repondA) { b.hidden = false; b.innerHTML = '<span><b>Répondre à ' + esc(repondA.ia ? "l'IA" : repondA.moi ? "toi" : repondA.auteur) + '</b><small>' + esc((repondA.kind === "photo" ? "📷 Photo " : repondA.kind === "vocal" ? "🎤 Message vocal" : repondA.kind === "fichier" ? "📎 " : "") + (repondA.texte || "").slice(0, 80)) + '</small></span><button type="button" class="x" id="slRepX" aria-label="Annuler">×</button>'; }
+    else if (annonceMode) { b.hidden = false; b.innerHTML = '<span><b>📢 Annonce</b><small>Épinglée en haut et envoyée à tout le monde</small></span><button type="button" class="x" id="slRepX" aria-label="Annuler">×</button>'; }
     else b.hidden = true;
     boutonEnvoi();
   }
@@ -352,13 +394,13 @@
       return;
     }
     envoi = true; ta.value = ""; grandir();
-    var rep = repondA; repondA = null; barreCompose();
+    var rep = repondA, ann = annonceMode; repondA = null; annonceMode = false; barreCompose();
     var tmp = { id: dernier + 0.5, texte: t, kind: "texte", moi: true, uid: monId || "moi", auteur: "Toi", at: new Date().toISOString(), envoi: true, cite: rep ? { id: rep.id, auteur: rep.ia ? "IA" : rep.auteur, texte: rep.texte } : null };
     msgs.push(tmp); dessine(true);
     if (/(^|\s)@(ia|vide ?ta ?t[eê]te)\b/i.test(t)) ecritPar("IA");
-    appel("envoyer", { salon: cour, texte: t, reponse_a: rep ? rep.id : null }).then(function (j) {
+    appel("envoyer", { salon: cour, texte: t, reponse_a: rep ? rep.id : null, annonce: ann }).then(function (j) {
       envoi = false; msgs = msgs.filter(function (m) { return m !== tmp; });
-      if (!j.id) { ta.value = t; V.toast(j.error === "quota" ? "Tu as envoyé beaucoup de messages aujourd'hui." : j.error === "canal" ? "Seuls les admins publient dans ce canal." : "Message non envoyé, réessaie."); dessine(false); return; }
+      if (!j.id) { ta.value = t; V.toast(j.error === "quota" ? "Tu as envoyé beaucoup de messages aujourd'hui." : j.error === "canal" ? "Seuls les admins écrivent dans ce groupe." : "Message non envoyé, réessaie."); dessine(false); return; }
       charge(false);
     }).catch(function () { envoi = false; msgs = msgs.filter(function (m) { return m !== tmp; }); ta.value = t; dessine(false); V.toast("Pas de connexion."); });
   }
@@ -426,7 +468,7 @@
   /* ---------- menu d'un message ---------- */
   function menuMsg(id) {
     var m = msgDe(id); if (!m || m.envoi || m.sys) return;
-    var s = info.salon, peutEp = s.type === "duo" || s.role === "admin", peutRep = s.type !== "canal" || s.role === "admin";
+    var s = info.salon, peutEp = s.type === "duo" || s.role === "admin", peutRep = !(s.type === "canal" || s.admins_seuls) || s.role === "admin";
     var p = $("#slMenu");
     p.innerHTML = '<div class="mm-bg" data-mmx></div><div class="mm"><div class="mm-r">' + REACS.map(function (e) { return '<button type="button" data-mr="' + e + '"' + (m.mareac === e ? ' class="on"' : "") + ">" + e + "</button>"; }).join("") + "</div>" +
       (!m.supprime && peutRep ? '<button type="button" data-ma="rep">↩️ Répondre</button>' : "") +
@@ -465,8 +507,8 @@
   function inviter() {
     var l = lienInvite(); if (!l) return;
     var s = info.salon, moiN = pseudo || "moi";
-    var t = s.type === "duo" ? "👋 Rejoins-moi sur Oyla pour discuter !" : s.type === "canal" ? "📣 Abonne-toi à mon canal « " + s.nom + " » sur Oyla" : "👥 Rejoins notre groupe « " + s.nom + " » sur Oyla";
-    partager({ titre: s.type === "duo" ? "Invite ton ami" : s.type === "canal" ? "Partage ton canal" : "Invite tes amis dans le groupe", texte: t, lien: l, image: LIENS + "/og/" + (s.handle ? "@" + s.handle : "i/" + s.invite) + ".png?v=" + encodeURIComponent((s.nom || moiN) + (s.avatar || "").slice(-12)) });
+    var t = s.type === "duo" ? "👋 Rejoins-moi sur Oyla pour discuter !" : "👥 Rejoins notre groupe « " + s.nom + " » sur Oyla";
+    partager({ titre: s.type === "duo" ? "Invite ton ami" : "Invite tes amis dans le groupe", texte: t, lien: l, image: LIENS + "/og/" + (s.handle ? "@" + s.handle : "i/" + s.invite) + ".png?v=" + encodeURIComponent((s.nom || moiN) + (s.avatar || "").slice(-12)) });
   }
   function partagerMoi(h, nom) {
     partager({ titre: "Partage ton lien perso", texte: "👋 Discute avec moi sur Oyla", lien: LIENS + "/@" + h, image: LIENS + "/og/@" + h + ".png?v=" + Date.now().toString(36).slice(0, 6) });
@@ -475,33 +517,46 @@
     if (!info) return;
     var s = info.salon, adm = s.role === "admin", p = $("#slPanneau"), groupe = s.type !== "duo";
     if (!groupe) { var o = autreDuo(); if (o) { profil(o.id); return; } inviter(); return; }
-    p.innerHTML = '<div class="sl-inv"><div class="pf-tete">' + av(s.nom, s.avatar, s.type, "grand") + '<p class="ot">' + esc(s.nom) + "</p>" + (s.public && s.handle ? '<p class="ap">@' + esc(s.handle) + "</p>" : "") + "</div>" + (s.description ? '<p class="ap">' + esc(s.description) + "</p>" : "") +
-      (adm ? '<details class="pf-reg"><summary>Modifier ' + (s.type === "canal" ? "le canal" : "le groupe") + '</summary><label class="cv-f"><span>Photo</span><input type="file" accept="image/*" id="slPhoto"></label><label class="cv-f"><span>Nom</span><input id="slRen" maxlength="60" value="' + esc(s.nom || "") + '"></label><label class="cv-f"><span>Description</span><textarea id="slDesc" rows="2" maxlength="300">' + esc(s.description || "") + '</textarea></label>' +
-        '<div class="seg"><button type="button" data-vis="prive"' + (s.handle ? "" : ' class="on"') + '>🔒 Privé</button><button type="button" data-vis="public"' + (s.handle ? ' class="on"' : "") + '>🌍 Public</button></div><p class="ap petit" id="slVisAide">' + (s.handle ? "Tout le monde peut le trouver avec son @nom." : "Seules les personnes qui ont le lien d'invitation peuvent entrer.") + '</p><span class="pf-at" id="slHbox"' + (s.handle ? "" : " hidden") + '><b>@</b><input id="slHandle" maxlength="30" placeholder="nom_public" value="' + esc(s.handle || "") + '" autocapitalize="off" autocorrect="off" spellcheck="false"></span>' +
-        '<button type="button" class="btn main petit" id="slRenOk">Enregistrer</button><button type="button" class="lien" id="slNouvLien">Créer un nouveau lien d\'invitation (l\'ancien ne marchera plus)</button></details>' : "") +
-      (adm && !s.lie ? '<button type="button" class="btn ghost" id="slLier">' + (s.type === "canal" ? "Ajouter un groupe de discussion" : "Ajouter un canal d'annonces") + "</button>" : "") +
-      (s.invite ? '<button type="button" class="btn main" id="slInv">' + (s.handle ? "Partager le lien @" + esc(s.handle) : "Inviter avec un lien") + "</button>" : "") +
-      '<p class="lab">' + (s.type === "canal" ? "Abonnés" : "Membres") + " (" + info.membres.length + ')</p><ul class="sl-mb">' + info.membres.map(function (m) {
-        return '<li><button type="button" class="pf-l" data-prof="' + esc(m.id) + '">' + av(m.nom, m.avatar, null, "petit") + "<span><b>" + esc(m.nom) + (m.moi ? " (toi)" : "") + "</b>" + (m.statut ? "<small>" + esc(m.statut) + "</small>" : "") + "</span></button>" + (m.role === "admin" ? '<small class="adm">admin</small>' : "") +
-          (!m.moi && adm ? '<span class="sl-act"><button type="button" class="lien" data-admin="' + m.id + '" data-oui="' + (m.role === "admin" ? "0" : "1") + '">' + (m.role === "admin" ? "Retirer admin" : "Admin") + '</button><button type="button" class="lien" data-retirer="' + m.id + '">Retirer</button></span>' : "") + "</li>";
-      }).join("") + '</ul><button type="button" class="lien rouge" id="slQuitter">Quitter ' + (s.type === "canal" ? "le canal" : "le groupe") + '</button><button type="button" class="lien" id="slFermeP">Fermer</button></div>';
+    var cat = catDe(s.categorie), CHEV = '<em>›</em>';
+    p.innerHTML = '<div class="gi-in"><div class="gi-barre"><button type="button" class="gi-x" id="slFermeP" aria-label="Fermer">‹</button>' + (adm ? '<button type="button" class="gi-mod" id="giModif">Modifier</button>' : "") + "</div>" +
+      '<div class="gi-tete">' + av(s.nom, s.avatar, s.type, "grand") + "<h2>" + esc(s.nom) + (s.officiel ? OFF : "") + "</h2><p>" + (cat ? cat[1] + " " + esc(cat[2]) + " · " : "") + info.membres.length + " membre" + (info.membres.length > 1 ? "s" : "") + (s.public && s.handle ? " · @" + esc(s.handle) : "") + "</p></div>" +
+      '<div class="gi-acts">' + (s.invite ? '<button type="button" id="slInv"><i>' + window.OYI["🔗"] + "</i>Inviter</button>" : "") + '<button type="button" id="giIa"><i class="gi-ia">@IA</i>Demander</button>' + '<button type="button" id="giQuit2"><i class="gi-r">' + window.OYI["👤"] + "</i>Quitter</button></div>" +
+      (s.description ? '<div class="tg-carte gi-desc"><p>' + esc(s.description) + "</p></div>" : "") +
+      (s.admins_seuls ? '<p class="gi-note">📢 Seuls les admins écrivent dans ce groupe.</p>' : "") +
+      (adm ? '<div id="giEdit" hidden><p class="tg-lab">Infos</p><div class="tg-carte tir-in"><label class="gi-ph"><input type="file" accept="image/*" id="slPhoto" hidden><span>' + av(s.nom, s.avatar, s.type) + "</span>Changer la photo</label>" +
+        '<input id="slRen" class="tg-in" maxlength="60" placeholder="Nom du groupe" value="' + esc(s.nom || "") + '"><textarea id="slDesc" class="tg-in" rows="2" maxlength="300" placeholder="Description (facultatif)">' + esc(s.description || "") + "</textarea></div>" +
+        '<p class="tg-lab">Type de groupe</p><div class="tg-carte"><label class="tg-l gi-sel"><span>Type</span><select id="slCat"><option value="">Choisir</option>' + CATS.map(function (c) { return '<option value="' + c[0] + '"' + (s.categorie === c[0] ? " selected" : "") + ">" + c[1] + " " + esc(c[2]) + "</option>"; }).join("") + "</select>" + CHEV + "</label>" +
+        '<label class="tg-l tir-p"><span>Seuls les admins écrivent<small class="tir-s">Pour un groupe d\'annonces</small></span><input type="checkbox" id="slAdm"' + (s.admins_seuls ? " checked" : "") + "></label></div>" +
+        '<p class="tg-lab">Qui peut entrer ?</p><div class="tg-carte mn-vis"><button type="button" class="tg-l' + (s.handle ? "" : " on") + '" data-vis="prive"><span>Privé<small>Seulement avec le lien d\'invitation</small></span><em class="ck">✓</em></button><button type="button" class="tg-l' + (s.handle ? " on" : "") + '" data-vis="public"><span>Public<small>Tout le monde le trouve avec son @nom</small></span><em class="ck">✓</em></button></div>' +
+        '<div class="tg-carte" id="slHbox"' + (s.handle ? "" : " hidden") + '><span class="pf-at tg-in"><b>@</b><input id="slHandle" maxlength="30" placeholder="nom_public" value="' + esc(s.handle || "") + '" autocapitalize="off" autocorrect="off" spellcheck="false"></span></div><p class="tg-aide" id="slVisAide"></p>' +
+        '<button type="button" class="btn main" id="slRenOk">Enregistrer</button><div class="tg-carte"><button type="button" class="tg-l" id="slNouvLien"><span>Créer un nouveau lien d\'invitation</span>' + CHEV + "</button></div></div>" : "") +
+      '<p class="tg-lab">' + info.membres.length + " membre" + (info.membres.length > 1 ? "s" : "") + '</p><div class="tg-carte gi-mb">' + info.membres.map(function (m) {
+        return '<div class="gi-m"><button type="button" class="gi-mp" data-prof="' + esc(m.id) + '">' + av(m.nom, m.avatar, null, "petit") + "<span><b>" + esc(m.nom) + (m.moi ? " (toi)" : "") + "</b>" + (m.statut ? "<small>" + esc(m.statut) + "</small>" : "") + "</span></button>" + (m.role === "admin" ? '<small class="gi-adm">admin</small>' : "") +
+          (!m.moi && adm ? '<span class="gi-ma"><button type="button" data-admin="' + m.id + '" data-oui="' + (m.role === "admin" ? "0" : "1") + '">' + (m.role === "admin" ? "Retirer admin" : "Admin") + '</button><button type="button" class="r" data-retirer="' + m.id + '">Retirer</button></span>' : "") + "</div>";
+      }).join("") + '</div><div class="tg-carte"><button type="button" class="tg-l tg-rouge" id="slQuitter"><span>Quitter le groupe</span></button></div></div>';
+    p.classList.add("gi"); document.body.classList.add("mn-ouvert");
+    if ($("#giModif")) $("#giModif").onclick = function () { var e = $("#giEdit"), o = e.hidden; e.hidden = !o; this.textContent = o ? "Fermer" : "Modifier"; if (o) e.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    $("#giIa").onclick = function () { fermeGi(); var ta = $("#slTexte"); if (!/@IA/i.test(ta.value)) ta.value = "@IA " + ta.value; ta.focus(); };
+    $("#giQuit2").onclick = function () { $("#slQuitter").scrollIntoView({ block: "center" }); $("#slQuitter").click(); };
+    if ($("#slPhoto")) $("#slPhoto").onchange = function () { var f = this.files[0]; if (f) { var u = URL.createObjectURL(f); this.parentNode.querySelector("span").innerHTML = '<span class="av"><img src="' + u + '" alt=""></span>'; } };
     p.hidden = false; window.scrollTo({ top: 0 });
-    $("#slFermeP").onclick = function () { p.hidden = true; };
+    $("#slFermeP").onclick = fermeGi;
     if ($("#slInv")) $("#slInv").onclick = inviter;
     if ($("#slRenOk")) $("#slRenOk").onclick = function () {
       var n = $("#slRen").value.trim(); if (!n) return;
       var f = $("#slPhoto").files[0], go = function (b64) {
-        appel("modifier", { salon: cour, nom: n, description: $("#slDesc").value, handle: $("#slHbox").hidden ? "" : $("#slHandle").value, avatar: b64 }).then(function (j) {
+        appel("modifier", { salon: cour, nom: n, description: $("#slDesc").value, handle: $("#slHbox").hidden ? "" : $("#slHandle").value, avatar: b64, categorie: $("#slCat").value, admins_seuls: $("#slAdm").checked }).then(function (j) {
           if (j.error === "handle") { V.toast("@nom : 4 à 30 caractères, lettres sans accent, chiffres ou _."); return; } if (j.error === "pris") { V.toast("Ce @nom est déjà pris."); return; }
-          V.toast("Enregistré."); p.hidden = true; charge(true, false, true);
+          V.toast("Enregistré."); fermeGi(); charge(true, false, true);
         });
       };
       if (f) reduire(f, 512, 0.85).then(function (r) { return enB64(r.blob); }).then(go).catch(function () { go(undefined); }); else go(undefined);
     };
     if ($("#slNouvLien")) $("#slNouvLien").onclick = function () { appel("modifier", { salon: cour, nouveau_lien: true }).then(function () { V.toast("Nouveau lien créé."); charge(true, false, true); setTimeout(inviter, 600); }); };
   }
+  function fermeGi() { var p = $("#slPanneau"); p.hidden = true; p.classList.remove("gi"); document.body.classList.remove("mn-ouvert"); }
   function profil(uid) {
-    var p = $("#slPanneau"), dansSalon = V.cur() === "salon";
+    var p = $("#slPanneau"), dansSalon = V.cur() === "salon"; p.classList.remove("gi"); document.body.classList.remove("mn-ouvert");
     if (!dansSalon) { if (V.cur() !== "messages") V.go("messages"); p = $("#pfAutre2"); }
     p.innerHTML = '<p class="sl-charge">Chargement...</p>'; p.hidden = false; window.scrollTo({ top: 0 });
     appel("profil_de", { user: uid }).then(function (j) {
@@ -581,7 +636,7 @@
       var pub = b.dataset.vis === "public", box = b.closest("#nouvForm") ? "nouv" : "sl";
       b.parentNode.querySelectorAll("[data-vis]").forEach(function (x) { x.classList.toggle("on", x === b); });
       var ty2 = box === "nouv" ? $("#nouvForm").dataset.type : (info && info.salon.type);
-      var aide = $("#" + box + "VisAide"); if (aide) aide.textContent = pub ? (ty2 === "canal" ? "Tout le monde peut trouver ton canal avec son @nom et s'abonner." : "Tout le monde peut trouver le groupe avec son @nom et le rejoindre.") : "Seules les personnes qui ont le lien d'invitation peuvent entrer.";
+      var aide = $("#" + box + "VisAide"); if (aide) aide.textContent = pub ? "Tout le monde peut trouver le groupe avec son @nom et le rejoindre." : "Seules les personnes qui ont le lien d'invitation peuvent entrer.";
       var hb = $("#" + box + "Hbox"); if (hb) hb.hidden = !pub;
       var hi = box === "nouv" ? $("#nouvH") : $("#slHandle"), nm = box === "nouv" ? $("#nouvNom") : $("#slRen");
       if (pub && hi && !hi.value && nm && nm.value) hi.value = nm.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s-]+/g, "_").replace(/[^a-z0-9_]/g, "").slice(0, 30);
@@ -595,13 +650,16 @@
     if (t.closest("#slRecOk")) { if (rec) rec.stop(); return; }
     if (t.closest("#slJoint")) {
       var mm = $("#slActM"); if (!mm.hidden) { mm.hidden = true; return; }
-      var grp = info && info.salon.type !== "duo";
-      mm.innerHTML = '<button type="button" data-act="fic">' + window.OYI["📎"] + "<span>Photo ou fichier</span></button>" + '<button type="button" data-act="sd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Sondage</span></button>' + (grp && info.salon.type === "groupe" ? '<button type="button" data-act="tir">' + window.OYI["🎁"] + "<span>Tirage au sort de cadeaux</span></button>" : "");
+      var grp = info && info.salon.type !== "duo", L0 = OUT_CAT[grp ? (info.salon.categorie || "autre") : "duo"] || OUT_CAT.autre;
+      mm.innerHTML = '<button type="button" data-act="fic">' + window.OYI["📎"] + "<span>Photo ou fichier</span></button>" + (grp && info.salon.role === "admin" ? '<button type="button" data-act="annonce"><i class="emo">📢</i><span>Annonce</span></button>' : "") +
+        L0.map(function (k) { return '<button type="button" data-act="' + k + '"><i class="emo">' + OUT[k].e + "</i><span>" + esc(OUT[k].n) + "</span></button>"; }).join("");
       mm.hidden = false; return;
     }
     if ((b = t.closest("[data-act]"))) { $("#slActM").hidden = true; var ac = b.dataset.act;
       if (ac === "fic") $("#slFichier").click();
       if (ac === "sd") sdOuvrir();
+      if (ac === "annonce") { annonceMode = true; repondA = null; edite = null; barreCompose(); $("#slTexte").focus(); }
+      if (OUT[ac] && OUT[ac].kind) outOuvrir(ac);
       if (ac === "tir" && V.tirage) V.tirage(info.membres.filter(function (x) { return !x.moi; }).map(function (x) { return { id: x.id, nom: x.nom, avatar: x.avatar }; }));
       return; }
     if (!t.closest("#slActM") && $("#slActM") && !$("#slActM").hidden) $("#slActM").hidden = true;
@@ -612,12 +670,23 @@
       appel("voter", { salon: cour, id: mid, choix: ch }).then(function (j) { if (j.meta) { mm2.meta = j.meta; dessine(false); } });
       return;
     }
+    if ((b = t.closest("[data-lck]")) || (b = t.closest("[data-lpr]")) || (b = t.closest("[data-ladd]"))) {
+      var olb = b.closest("[data-ol]"), oid = +olb.dataset.ol, om = msgDe(oid); if (!om) return;
+      var op = b.dataset.lck != null ? "cocher" : b.dataset.lpr != null ? "prendre" : "ajout", corpsL = { salon: cour, id: oid, op: op, i: +(b.dataset.lck || b.dataset.lpr || 0) };
+      if (op === "ajout") { var nt = prompt("Ajouter quoi ?"); if (!nt || !nt.trim()) return; corpsL.t = nt.trim(); if (om.meta.items.some(function (x) { return x.cap > 1; })) corpsL.cap = +(prompt("Combien de places ?", "3") || 1); }
+      appel("liste_maj", corpsL).then(function (j) { if (j.meta) { om.meta = j.meta; dessine(false); } if (j.error === "complet") V.toast("C'est complet."); });
+      return;
+    }
+    if ((b = t.closest("[data-prep]"))) { var opb = b.closest("[data-op]"), pid = +opb.dataset.op, pm = msgDe(pid); if (!pm) return;
+      appel("presence_rep", { salon: cour, id: pid, r: b.dataset.prep }).then(function (j) { if (j.meta) { pm.meta = j.meta; dessine(false); } }); return; }
+    if ((b = t.closest("[data-ofin]"))) { var fm2 = msgDe(+b.dataset.ofin); appel("outil_fermer", { salon: cour, id: +b.dataset.ofin }).then(function (j) { if (j.meta && fm2) { fm2.meta = j.meta; dessine(false); } }); return; }
+    if ((b = t.closest("[data-cat]"))) { nouvCat = b.dataset.cat; document.querySelectorAll("[data-cat]").forEach(function (x) { x.classList.toggle("on", x === b); }); return; }
     if ((b = t.closest("[data-sdfin]"))) { var fm = msgDe(+b.dataset.sdfin); appel("sondage_fermer", { salon: cour, id: +b.dataset.sdfin }).then(function (j) { if (j.meta && fm) { fm.meta = j.meta; dessine(false); } }); return; }
     if (t.closest("[data-discuter]") || t.closest("#slLie")) { allerLie(); return; }
-    if (t.id === "slLier") { appel("lier", { salon: cour }).then(function (j) { if (j.id) { V.toast(info.salon.type === "canal" ? "Groupe de discussion créé." : "Canal d'annonces créé."); $("#slPanneau").hidden = true; chargeListe(); charge(true, false, true); } }); return; }
+    if (t.id === "slLier") { appel("lier", { salon: cour }).then(function (j) { if (j.id) { V.toast(info.salon.type === "canal" ? "Groupe de discussion créé." : "Canal d'annonces créé."); fermeGi(); chargeListe(); charge(true, false, true); } }); return; }
     if (t.id === "slIa") { var ta = $("#slTexte"); if (!/@IA/i.test(ta.value)) ta.value = "@IA " + ta.value; ta.focus(); grandir(); return; }
     if (t.closest("#slInfos") || t.closest("#slTitreB")) { infos(); return; }
-    if (t.closest("#slRepX")) { repondA = null; if (edite) { edite = null; $("#slTexte").value = ""; grandir(); } barreCompose(); return; }
+    if (t.closest("#slRepX")) { repondA = null; annonceMode = false; if (edite) { edite = null; $("#slTexte").value = ""; grandir(); } barreCompose(); return; }
     if (t.id === "slPlus") { anciens(); return; }
     if ((b = t.closest("#slEp"))) { var el = document.querySelector('[data-m="' + b.dataset.id + '"]'); if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 1500); } else V.toast("Message plus ancien : remonte la conversation."); return; }
     if ((b = t.closest("[data-va]"))) { var el2 = document.querySelector('[data-m="' + b.dataset.va + '"]'); if (el2) { el2.scrollIntoView({ block: "center", behavior: "smooth" }); el2.classList.add("flash"); setTimeout(function () { el2.classList.remove("flash"); }, 1500); } return; }
@@ -630,10 +699,10 @@
     if (t.closest("#slZoom")) { if (!t.closest("a")) $("#slZoom").hidden = true; return; }
     if ((b = t.closest("[data-prof]"))) { profil(b.dataset.prof); return; }
     if (t.closest("[data-pfx]")) { t.closest(".sl-panneau, .pf-autre").hidden = true; return; }
-    if ((b = t.closest("[data-bloquer]"))) { var u = b.dataset.bloquer; if (conf.b !== u) { conf.b = u; b.textContent = "Touche encore pour bloquer"; return; } appel("bloquer", { salon: cour, user: u }).then(function () { V.toast("Personne bloquée : tu ne vois plus ses messages."); $("#slPanneau").hidden = true; if (cour) charge(true); }); return; }
+    if ((b = t.closest("[data-bloquer]"))) { var u = b.dataset.bloquer; if (conf.b !== u) { conf.b = u; b.textContent = "Touche encore pour bloquer"; return; } appel("bloquer", { salon: cour, user: u }).then(function () { V.toast("Personne bloquée : tu ne vois plus ses messages."); fermeGi(); if (cour) charge(true); }); return; }
     if ((b = t.closest("[data-retirer]"))) { appel("retirer", { salon: cour, user: b.dataset.retirer }).then(function () { V.toast("Retiré."); charge(true, false, true); setTimeout(infos, 500); }); return; }
     if ((b = t.closest("[data-admin]"))) { appel("admin", { salon: cour, user: b.dataset.admin, oui: b.dataset.oui === "1" }).then(function () { charge(true, false, true); setTimeout(infos, 500); }); return; }
-    if (t.id === "slQuitter") { if (conf.q !== cour) { conf.q = cour; t.textContent = "Touche encore pour confirmer"; return; } appel("quitter", { salon: cour }).then(function () { $("#slPanneau").hidden = true; V.go("messages"); V.toast("Conversation quittée."); }); return; }
+    if (t.id === "slQuitter") { if (conf.q !== cour) { conf.q = cour; t.textContent = "Touche encore pour confirmer"; return; } appel("quitter", { salon: cour }).then(function () { fermeGi(); V.go("messages"); V.toast("Conversation quittée."); }); return; }
     if ((b = t.closest("[data-st]"))) { $("#pfSt").value = b.dataset.st; document.querySelectorAll("[data-st]").forEach(function (x) { x.classList.toggle("on", x === b); }); return; }
     if (t.id === "pfOk") { enregistrerProfil(); return; }
     if (t.closest("#pfModif") || t.closest("#pfModif2")) { if (pfEdit) enregistrerProfil(); else { pfEdit = true; vueProfil(); } return; }
@@ -676,6 +745,34 @@
   // appui long sur ordinateur : clic droit
   document.addEventListener("contextmenu", function (e) { var b = e.target.closest(".bl .bt"); if (b && V.cur() === "salon") { e.preventDefault(); menuMsg(+b.parentNode.dataset.m); } });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { if (V.cur() === "salon" && cour) charge(false); else chargeListe(); } });
+
+  /* ---------- outils de groupe : listes, présences, équipes ---------- */
+  var outK = null;
+  function outLigne(v, cap) { return '<div class="out-l"><input class="tg-in out-in" maxlength="100" placeholder="Élément" value="' + esc(v || "") + '">' + (cap ? '<input class="tg-in out-cap" type="number" min="1" max="20" value="3" aria-label="Places">' : "") + "</div>"; }
+  function outOuvrir(k) {
+    var o = OUT[k]; outK = k;
+    $("#outT").textContent = o.n; $("#outTitre").value = o.titre;
+    $("#outQuand").hidden = o.kind !== "presence"; $("#outQuand").value = ""; $("#outQuand").placeholder = o.quand || "Quand ?";
+    $("#outListe").hidden = o.kind !== "liste"; $("#outEq").hidden = o.kind !== "equipes";
+    $("#outLab").textContent = o.cap ? "Voitures et places" : "Éléments (on pourra en ajouter après)";
+    if (o.kind === "liste") $("#outItems").innerHTML = o.ex.map(function (x) { return outLigne(o.cap ? "" : "", o.cap).replace('placeholder="Élément"', 'placeholder="' + esc(x) + '"'); }).join("") + outLigne("", o.cap);
+    if (o.kind === "equipes") $("#outMb").innerHTML = info.membres.map(function (m) { return '<label class="tg-l tir-p"><span>' + esc(m.nom) + '</span><input type="checkbox" data-outmb="' + esc(m.id) + '" checked></label>'; }).join("");
+    $("#outFeuille").hidden = false; document.body.classList.add("mn-ouvert"); window.scrollTo(0, 0);
+  }
+  function outFerme() { $("#outFeuille").hidden = true; document.body.classList.remove("mn-ouvert"); }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t.closest || !t.closest("#outFeuille")) return;
+    if (t.closest("[data-outx]")) { outFerme(); return; }
+    if (t.id === "outAjout") { $("#outItems").insertAdjacentHTML("beforeend", outLigne("", OUT[outK].cap)); var L = document.querySelectorAll(".out-in"); L[L.length - 1].focus(); return; }
+    if (t.id === "outGo") {
+      var o = OUT[outK], corps = { salon: cour, kind: o.kind, titre: $("#outTitre").value.trim() || o.titre };
+      if (o.kind === "liste") { corps.mode = o.mode; corps.items = [].map.call(document.querySelectorAll(".out-l"), function (l) { var c = l.querySelector(".out-cap"); return { t: l.querySelector(".out-in").value.trim(), cap: c ? +c.value || 1 : 1 }; }).filter(function (x) { return x.t; }); if (!corps.items.length) { V.toast("Ajoute au moins un élément."); return; } }
+      if (o.kind === "presence") corps.quand = $("#outQuand").value.trim();
+      if (o.kind === "equipes") { corps.n = +$("#outN").value || 2; corps.ids = [].map.call(document.querySelectorAll("[data-outmb]:checked"), function (x) { return x.dataset.outmb; }); corps.noms = $("#outNoms").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean); if (corps.ids.length + corps.noms.length < corps.n) { V.toast("Pas assez de joueurs pour " + corps.n + " équipes."); return; } }
+      t.disabled = true;
+      appel("outil_creer", corps).then(function (j) { t.disabled = false; if (j.id) { outFerme(); charge(false); } else V.toast(j.error === "canal" ? "Seuls les admins écrivent dans ce groupe." : "Envoi impossible, réessaie."); });
+    }
+  });
 
   /* ---------- sondage ---------- */
   function sdLigne(v) { return '<input class="tg-in sd-in" maxlength="80" placeholder="Réponse" value="' + esc(v || "") + '">'; }
@@ -790,7 +887,7 @@
     t.el.style.transition = "transform .22s ease"; t.el.style.transform = "";
     setTimeout(function () { t.el.style.transition = ""; t.el.style.boxShadow = ""; }, 240);
     if (t.type === "retour" && t.dx > 90) { t.el.style.transition = ""; t.el.style.transform = ""; t.el.style.boxShadow = ""; retour(); }
-    if (t.type === "rep") { t.el.classList.remove("rep-pret"); if (t.dx <= -55) { var m = msgDe(+t.el.dataset.m); if (m && !m.sys && (info.salon.type !== "canal" || info.salon.role === "admin")) { repondA = m; edite = null; barreCompose(); $("#slTexte").focus(); if (navigator.vibrate) navigator.vibrate(10); } } }
+    if (t.type === "rep") { t.el.classList.remove("rep-pret"); if (t.dx <= -55) { var m = msgDe(+t.el.dataset.m); if (m && !m.sys && (!(info.salon.type === "canal" || info.salon.admins_seuls) || info.salon.role === "admin")) { repondA = m; edite = null; barreCompose(); $("#slTexte").focus(); if (navigator.vibrate) navigator.vibrate(10); } } }
   });
 
   /* ---------- lien d'invitation : #i=CODE, notification : #s=ID ---------- */
