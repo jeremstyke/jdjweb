@@ -57,19 +57,32 @@
 
   /* ---------- texte enrichi (gras, listes, liens) ---------- */
   function md(s) {
-    var lines = esc(s).split("\n"), out = [], list = null;
+    var lines = esc(s).split("\n"), out = [], list = null, tab = null;
     function inl(x) {
-      return x.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      return x.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,;:!?)]|$)/g, "$1<i>$2</i>")
         .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
         .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
     }
+    function finList() { if (list) { out.push("</" + list + ">"); list = null; } }
+    function finTab() {
+      if (!tab) return;
+      var rows = tab.filter(function (r) { return !/^\s*\|?\s*:?-{2,}/.test(r); }).map(function (r) { return r.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map(function (c) { return c.trim(); }); });
+      var head = rows.shift() || [];
+      out.push('<div class="mdtab"><table><thead><tr>' + head.map(function (c) { return "<th>" + inl(c) + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + inl(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>");
+      tab = null;
+    }
     lines.forEach(function (l) {
-      var m = l.match(/^\s*(?:[-•]|(\d+)[.)])\s+(.*)$/);
-      if (m) { var t = m[1] ? "ol" : "ul"; if (list !== t) { if (list) out.push("</" + list + ">"); out.push("<" + t + ">"); list = t; } out.push("<li>" + inl(m[2]) + "</li>"); return; }
-      if (list) { out.push("</" + list + ">"); list = null; }
+      if (/^\s*\|.*\|\s*$/.test(l)) { finList(); (tab = tab || []).push(l); return; }
+      finTab();
+      var h = l.match(/^\s*(#{1,4})\s+(.*)$/);
+      if (h) { finList(); out.push('<p class="mdh' + Math.min(h[1].length, 3) + '">' + inl(h[2].replace(/\s*#+\s*$/, "")) + "</p>"); return; }
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)) { finList(); out.push('<hr class="mdhr">'); return; }
+      var m = l.match(/^\s*(?:[-•*]|(\d+)[.)])\s+(.*)$/);
+      if (m) { var t = m[1] ? "ol" : "ul"; if (list !== t) { finList(); out.push("<" + t + ">"); list = t; } out.push("<li>" + inl(m[2]) + "</li>"); return; }
+      finList();
       out.push(l.trim() ? "<p>" + inl(l) + "</p>" : "");
     });
-    if (list) out.push("</" + list + ">");
+    finList(); finTab();
     return out.join("");
   }
 
@@ -141,6 +154,7 @@
     $$(".tabs button").forEach(function (b) { if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     render();
     if (v === "cv" && window.VTT.cvVue) window.VTT.cvVue();
+    if (v === "langue" && window.VTT.langueVue) window.VTT.langueVue();
     if (push !== false && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
     if (v !== "assistant") window.scrollTo(0, 0); else bas(true);
   }
@@ -176,11 +190,14 @@
       return '<li><i style="background:' + (COUL[i.tas] || "#C9B8F0") + '"></i><span>' + esc(i.txt) + "<small>" + esc(i.due ? dLab(i.due, i.heure) : (GNOM[i.genre] || "") + " · " + i.cat) + (i.certain ? "" : " · à confirmer") + "</small></span>" +
         (i.due ? '<button type="button" class="cal" data-cal="' + esc(i.id) + '">' + ICAL + "Agenda</button>" : "") + "</li>";
     }).join("") + "</ul></div>";
+    if (m.produits && m.produits.length) h += '<div class="prods">' + m.produits.map(function (p, i) { return '<a class="prod" href="https://www.amazon.fr/s?k=' + encodeURIComponent(p.recherche || p.nom) + '&tag=malistebebe-21" target="_blank" rel="noopener sponsored"><span class="pn">' + (i + 1) + '</span><span class="pt"><b>' + esc(p.nom) + "</b>" + (p.pourquoi ? "<small>" + esc(p.pourquoi) + "</small>" : "") + '<em>' + (p.prix ? esc(p.prix) + " · " : "") + 'Voir sur Amazon</em></span></a>'; }).join("") + '<p class="prodsnote">Liens partenaires Amazon.</p></div>';
     if (CARTE_TXT[m.outil]) h += carteHtml(m.outil);
     else if (m.outil === "qr" && m.param) h += qrHtml(k, m.param);
     else if (m.outil === "quiz" && m.jeu) h += quizHtml(k);
     else if (m.outil === "cv") h += window.VTT.cvCarte ? window.VTT.cvCarte(m.param || "") : "";
+    else if (m.outil === "langue") h += window.VTT.langueCarte ? window.VTT.langueCarte(m.param || "") : "";
     else if (m.outil && k === L.length - 1) h += outilHtml(m.outil);
+    if (m.outil && APP_OUTIL[m.outil] && k === L.length - 1) h += appCarte(m.outil);
     if (m.choix && m.choix.length && k === L.length - 1 && !busy) h += '<div class="chips">' + m.choix.map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
     return h;
   }
@@ -194,7 +211,10 @@
     if (L.length && L[L.length - 1].outil) initOutil(L[L.length - 1].outil);
     L.forEach(function (m, k) { if (m.outil === "qr" && m.param) dessineQr(k); if (m.outil === "quiz" && m.jeu) quizRender(k); });
   }
-  function bas(now) { setTimeout(function () { var last = chat.lastElementChild; if (last) last.scrollIntoView({ block: "end", behavior: now ? "auto" : "smooth" }); }, 30); }
+  // tout en bas de la page (la zone de saisie reste collée en bas, rien n'est caché dessous)
+  function bas(now) { setTimeout(function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: now ? "auto" : "smooth" }); }, 30); }
+  // début de la dernière réponse en haut de l'écran : on lit la réponse depuis son début, sans avoir à remonter ni redescendre
+  function debutReponse() { setTimeout(function () { var L = chat.querySelectorAll(".msg.ai"), m = L[L.length - 1]; if (!m) return bas(); var y = m.getBoundingClientRect().top + window.scrollY - ($(".top") ? $(".top").offsetHeight : 0) - 12; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }, 40); }
 
   chat.addEventListener("click", function (e) {
     var c = e.target.closest("[data-chip]");
@@ -255,11 +275,11 @@
       if (j._s === 429) { S.chat.pop(); dump.value = txt; S.draft = txt; save(); renderChat(); toast(S.tok ? "Tu as utilisé tes messages du jour. Ils reviennent demain." : "Tu as utilisé tes messages du jour. Crée un compte (menu ☰) pour en avoir plus."); return; }
       if (j._s !== 200 || !j.reponse) throw new Error("ai");
       var ids = (j.ranger || []).map(function (r) { return addItem(r, S.conv); });
-      S.chat.push({ r: "ai", t: j.reponse, id: j.mid || null, got: ids, aide: !!j.aide, choix: (j.choix || []).slice(0, 4), doc: j.document || null, outil: j.outil || null, param: j.param || null, jeu: j.jeu || null, img: j.image_url || null });
+      S.chat.push({ r: "ai", t: j.reponse, id: j.mid || null, got: ids, aide: !!j.aide, choix: (j.choix || []).slice(0, 4), doc: j.document || null, produits: j.produits || [], outil: j.outil || null, param: j.param || null, jeu: j.jeu || null, img: j.image_url || null });
       if (S.chat.length > 60) S.chat = S.chat.slice(-60);
       if (j.plein) toast("Ta mémoire est pleine : certaines infos n'ont pas été gardées.");
       if (j.sante && S.tok && !(S.user && S.user.consent_sante)) toast("Les infos de santé ne sont gardées que si tu l'acceptes (menu ☰, Mon compte).");
-      save(); renderChat(); bas();
+      save(); renderChat(); debutReponse();
       if (S.tok) setTimeout(sync, 800);
     }).catch(function () { busy = false; S.chat.pop(); dump.value = txt; S.draft = txt; if (fichier) { pj = fichier; renderPj(); } save(); renderChat(); toast("Je n'arrive pas à joindre l'assistant. Vérifie ta connexion et réessaie."); });
   }
@@ -278,7 +298,7 @@
 
   /* ---------- tes listes, affichées dans la discussion quand tu les demandes ---------- */
   var CARTE_TXT = { taches: "Voici tes tâches à faire :", agenda: "Voici ce qui arrive :", memoire: "Voici ta mémoire :", projets: "Voici tes projets :" };
-  function montrerCarte(c) { S.chat.push({ r: "ai", t: CARTE_TXT[c], outil: c, local: true }); save(); go("assistant"); renderChat(); bas(); }
+  function montrerCarte(c) { S.chat.push({ r: "ai", t: CARTE_TXT[c], outil: c, local: true }); save(); go("assistant"); renderChat(); debutReponse(); }
   var RX_CARTE = [[/^(montre[- ]?moi |affiche |voir |ouvre )?(mes |la liste de mes )?t[aâ]ches( à faire)?\s*[?!.]*$/i, "taches"], [/^(montre[- ]?moi |affiche |voir |ouvre )?(mon |l')?agenda\s*[?!.]*$|^(mes )?rendez-vous\s*[?!.]*$/i, "agenda"], [/^(montre[- ]?moi |affiche |voir |ouvre )?(ma )?m[ée]moire\s*[?!.]*$/i, "memoire"], [/^(montre[- ]?moi |affiche |voir |ouvre )?(mes )?projets\s*[?!.]*$/i, "projets"]];
   function carteHtml(c) {
     var L;
@@ -583,6 +603,7 @@
     ["😮‍💨", "Je suis débordé", "Je suis débordé, aide-moi à faire le tri"],
     ["💡", "Clarifier une idée de business", "Aide-moi à clarifier mon idée de business : "],
     ["🛒", "Liste de courses et menus", "Fais-moi les menus de la semaine et la liste de courses"],
+    ["🌍", "Apprendre une langue", "outil:langue"],
     ["📮", "Mail jetable", "J'ai besoin d'une adresse mail jetable"],
     ["🎲", "Tirage au sort de cadeaux", "Je veux faire un tirage au sort de cadeaux (Père Noël secret)"],
     ["🌿", "Respirer un moment", "J'ai besoin de souffler un peu"],
@@ -590,7 +611,21 @@
     ["🗓️", "Mon agenda", "carte:agenda"],
     ["🗂️", "Ma mémoire", "carte:memoire"]
   ];
-  var PROPS_ACC = { perso: [11, 10, 1, 9, 13, 6, 4, 5, 7, 8, 14, 15, 0, 16, 3, 2, 12, 17, 18, 19], pro: [12, 6, 3, 2, 10, 11, 7, 8, 5, 4, 14, 0, 17, 18, 19, 1, 9, 13, 15, 16] };
+  /* ---------- applis de JDJWeb (menu et cartes dans la discussion) ---------- */
+  var IC = "https://jeremstyke.github.io/apps/";
+  var APPS = {
+    cvlibre: { nom: "CVLibre", d: "Ton CV sur iPhone", url: "https://apps.apple.com/app/id6846212912" },
+    quioffreaqui: { nom: "Qui offre à qui ?", d: "Tirage au sort de cadeaux", url: "https://apps.apple.com/app/id6846871174" },
+    qrcodepanda: { nom: "QR Code Panda", d: "Créer et scanner des QR codes", url: "https://apps.apple.com/app/id6850423748" },
+    jetboxmail: { nom: "Jetbox Mail", d: "Adresses e-mail jetables", url: "https://jdjweb.app/jetboxmail/" },
+    dailyblocks: { nom: "Daily Blocks", d: "Jeu de blocs, un défi par jour", url: "https://jdjweb.app/dailyblocks/" }
+  };
+  function appLien(k, petit) { var a = APPS[k]; return '<a class="appl' + (petit ? " petit" : "") + '" href="' + a.url + '" target="_blank" rel="noopener"><img src="' + IC + k + '/icon.png" alt="" width="40" height="40" loading="lazy"><span><b>' + esc(a.nom) + "</b><small>" + esc(a.d) + "</small></span></a>"; }
+  var APP_OUTIL = { tirage: "quioffreaqui", mail_jetable: "jetboxmail", qr: "qrcodepanda", morpion: "dailyblocks", quiz: "dailyblocks", cv: "cvlibre" };
+  function appCarte(o) { var k = APP_OUTIL[o]; return k ? '<div class="appcarte"><small>Aussi en appli</small>' + appLien(k, true) + "</div>" : ""; }
+  $("#nosApps").innerHTML = Object.keys(APPS).map(function (k) { return appLien(k); }).join("");
+
+  var PROPS_ACC = { perso: [11, 10, 1, 14, 9, 2, 13, 6, 4, 5, 7, 8, 15, 16, 0, 17, 3, 12, 18, 19, 20], pro: [12, 6, 3, 2, 10, 11, 14, 7, 8, 5, 4, 15, 0, 18, 19, 20, 1, 9, 13, 16, 17] };
   $("#props").innerHTML = PROPS.map(function (p, i) { return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("");
   function fermeFeuille() { $("#feuille").hidden = true; $("#plusBtn").setAttribute("aria-expanded", "false"); $("#plusBtn").classList.remove("on"); }
   $("#plusBtn").addEventListener("click", function () { var o = $("#feuille").hidden; $("#feuille").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); this.classList.toggle("on", o); });
@@ -600,7 +635,8 @@
     if (a === "pj") { $("#pjInput").click(); return; }
     if (a === "ami") { creerPartie(); return; }
     if (a.indexOf("carte:") === 0) { montrerCarte(a.slice(6)); return; }
-    if (a === "outil:cv") { S.chat.push({ r: "ai", t: "On fait ton CV ensemble. Choisis un modèle, je te guide pour remplir et l'IA t'aide à rédiger. À la fin, tu le télécharges en PDF.", outil: "cv", local: true }); save(); go("assistant"); renderChat(); bas(); return; }
+    if (a === "outil:langue") { S.chat.push({ r: "ai", t: "On apprend une langue ensemble ! Des petites leçons chaque jour, je suis tes progrès et je te fais réviser les mots que tu rates.", outil: "langue", local: true }); save(); go("assistant"); renderChat(); debutReponse(); return; }
+    if (a === "outil:cv") { S.chat.push({ r: "ai", t: "On fait ton CV ensemble. Choisis un modèle, je te guide pour remplir et l'IA t'aide à rédiger. À la fin, tu le télécharges en PDF.", outil: "cv", local: true }); save(); go("assistant"); renderChat(); debutReponse(); return; }
     if (/[:]\s*$|pour $/.test(a)) { dump.value = a; S.draft = a; grow(); dump.focus(); dump.setSelectionRange(a.length, a.length); return; }
     dump.value = a; send();
   }
@@ -648,7 +684,7 @@
       call("msgs", { conv: o.dataset.conv }).then(function (j) {
         if (!j.msgs) return toast("Discussion introuvable.");
         S.conv = o.dataset.conv;
-        S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: m.content, id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, aide: !!x.aide, img: x.image_url || null, param: x.param || null, jeu: x.jeu || null, outil: x.outil || null }; });
+        S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: m.content, id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, produits: x.produits || [], aide: !!x.aide, img: x.image_url || null, param: x.param || null, jeu: x.jeu || null, outil: x.outil || null }; });
         save(); fermeMenu(); go("assistant");
       });
     }

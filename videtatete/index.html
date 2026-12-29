@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=12">
+<link rel="stylesheet" href="app.css?v=14">
 </head>
 <body>
 <div class="app" id="app">
@@ -46,9 +46,13 @@
       <button type="button" data-carte="agenda">Mon agenda</button>
       <button type="button" data-carte="memoire">Ma mémoire</button>
       <button type="button" data-carte="projets">Mes projets</button>
+      <button type="button" data-go="langue">Mes langues</button>
+      <button type="button" data-go="cv">Mon CV</button>
     </div>
     <p class="lab">Mes discussions</p>
     <ul class="liste petite" id="histList"></ul>
+    <p class="lab">Mes applis</p>
+    <div class="nosapps" id="nosApps"></div>
     <div class="bas-tiroir">
       <button type="button" class="install" id="installBtn" hidden>Installer l'appli</button>
       <button type="button" class="lien" data-go="moi">Mon compte et réglages</button>
@@ -283,6 +287,15 @@
     </div>
   </main>
 
+  <!-- LANGUES -->
+  <main class="view" id="v-langue" data-view="langue" hidden>
+    <div class="pad">
+      <div class="cv-top"><button type="button" class="lien back" data-go="assistant">Retour</button></div>
+      <h1>Apprendre une langue</h1>
+      <div id="lgZone"></div>
+    </div>
+  </main>
+
   <!-- CREATEUR DE CV -->
   <main class="view" id="v-cv" data-view="cv" hidden>
     <div class="pad">
@@ -328,7 +341,8 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=12"></script>
-<script src="cv.js?v=1" defer></script>
+<script src="app.js?v=14"></script>
+<script src="cv.js?v=2"></script>
+<script src="langue.js?v=1"></script>
 </body>
 </html>
