@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var V = window.VTT, API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/vtt-plus";
-  var CLES = { outils: "vtt.outils1", cv: "vtt.cv1", langue: "vtt.langue1" }, PAR_LS = {}, MK = "vtt.synct";
+  var CLES = { outils: "vtt.outils1", cv: "vtt.cv1", langue: "vtt.langue1", pins: "vtt.pins1" }, PAR_LS = {}, MK = "vtt.synct";
   Object.keys(CLES).forEach(function (c) { PAR_LS[CLES[c]] = c; });
   var M; try { M = JSON.parse(localStorage.getItem(MK)) || {}; } catch (e) { M = {}; }
   function noteM() { try { localStorage.setItem(MK, JSON.stringify(M)); } catch (e) {} }

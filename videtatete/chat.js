@@ -31,13 +31,19 @@
     if (m < 3) return "en ligne"; if (m < 60) return "vu il y a " + Math.round(m) + " min";
     return "vu " + (new Date(iso).toDateString() === new Date().toDateString() ? "à " + heure(iso) : quand(iso).toLowerCase() + " à " + heure(iso));
   }
-  function initiale(n) { return esc((n || "?").trim().charAt(0).toUpperCase()); }
+  function initiale(n) {
+    // comme Telegram : 1 ou 2 initiales (ou l'emoji du début du nom)
+    var m = Array.from(String(n || "?").trim()), mots = String(n || "").trim().split(/\s+/).filter(function (w) { return /^[\p{L}\p{N}]/u.test(w); });
+    if (m.length && !/[\p{L}\p{N}]/u.test(m[0])) return esc(m[0]);
+    return esc(((mots[0] || "?").charAt(0) + (mots[1] ? mots[1].charAt(0) : "")).toUpperCase());
+  }
   var COUL = ["#5B4BC4", "#0F766E", "#B45309", "#9B2C2C", "#1F4E79", "#7C3AED", "#BE185D"];
   function coul(s) { var h = 0; for (var i = 0; i < (s || "").length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return COUL[h % COUL.length]; }
-  var ICO = { groupe: "👥", canal: "📣" };
+  var ICO = {};
   function av(nom, img, type, cl) {
     if (img) return '<span class="av ' + (cl || "") + '"><img src="' + esc(img) + '" alt="" loading="lazy"></span>';
-    return '<span class="av ' + (cl || "") + '" style="background:' + coul(nom || "?") + '">' + (ICO[type] || initiale(nom)) + "</span>";
+    var c = coul(nom || "?");
+    return '<span class="av ' + (cl || "") + '" style="background:linear-gradient(180deg,' + c + 'bb,' + c + ')">' + initiale(nom) + "</span>";
   }
   function taille(o) { return o > 1048576 ? (o / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(o / 1024)) + " Ko"; }
   var LIEN = location.origin + location.pathname;
@@ -90,7 +96,7 @@
   function vueListe() {
     var z = $("#msgListe"); if (!z) return;
     document.querySelectorAll("[data-onglet]").forEach(function (b) { b.classList.toggle("on", b.dataset.onglet === onglet); });
-    var ia = '<button type="button" class="conv conv-ia" data-go="assistant"><span class="av ia"><img src="logo-96.png" alt=""></span><span class="ct"><b>Vide ta tête <em>IA</em></b><small>Ton assistant perso : demande-lui tout</small></span><span class="meta"><small>📌</small></span></button>';
+    var ia = '<button type="button" class="conv conv-ia" data-ianouv><span class="av ia"><img src="logo-96.png" alt=""></span><span class="ct"><b>IA</b><small>Nouvelle conversation : demande-lui ce que tu veux</small></span><span class="meta"><small class="ep">📌</small></span></button>';
     var notif = V.notifBandeau ? V.notifBandeau() : "";
     if (!V.S.tok) {
       z.innerHTML = ia + '<div class="msg-vide"><p><b>Discute avec tes amis</b></p><p>Conversations à deux, groupes et canaux, avec l\'IA que tu appelles en écrivant @IA.</p><button type="button" class="btn main" data-go="moi">Créer mon compte gratuit</button></div>';
@@ -98,15 +104,21 @@
     }
     if (pseudo === "") { z.innerHTML = ia + pseudoForm(); return; }
     var q = cherche.toLowerCase();
-    var L = salons.filter(function (s) {
+    var iaL = (onglet === "tout") ? (V.S.convs || []).filter(function (c) { return !c.deleted; }).map(function (c) { return { iaconv: c.id, nom: c.titre || "Conversation", last_at: c.updated_at, type: "ia" }; }) : [];
+    var L = salons.concat(iaL).filter(function (s) {
+      if (s.iaconv) return !q || (s.nom || "").toLowerCase().indexOf(q) >= 0;
       if (onglet === "duo" && s.type !== "duo") return false;
       if (onglet === "groupe" && s.type !== "groupe") return false;
       if (onglet === "canal" && s.type !== "canal") return false;
       return !q || (s.nom || "").toLowerCase().indexOf(q) >= 0 || (s.dernier && s.dernier.texte.toLowerCase().indexOf(q) >= 0);
-    });
+    }).sort(function (x, y) { return (x.last_at || "") < (y.last_at || "") ? 1 : -1; });
+    var P = pins(); L.forEach(function (x) { x.pin = P.indexOf(cleConv(x)); });
+    L = L.filter(function (x) { return x.pin >= 0; }).sort(function (a, b) { return a.pin - b.pin; }).concat(L.filter(function (x) { return x.pin < 0; }));
+    var PIN = '<small class="ep">📌</small>';
     var h = notif + ((onglet === "tout" || onglet === "duo") && !q ? ia : "");
     h += L.map(function (s) {
-      return '<button type="button" class="conv' + (s.nonlus ? " nonlu" : "") + '" data-salon="' + esc(s.id) + '">' + av(s.nom || s.id, s.avatar, s.type) + '<span class="ct"><b>' + esc(s.nom || "Conversation") + (s.type === "canal" ? ' <em class="ty">canal</em>' : "") + "</b><small>" + apercuDernier(s) + '</small></span><span class="meta"><small>' + (s.last_at ? quand(s.last_at) : "") + "</small>" + (s.nonlus ? '<i class="nl">' + (s.nonlus > 99 ? "99+" : s.nonlus) + "</i>" : "") + "</span></button>";
+      if (s.iaconv) return '<button type="button" class="conv' + (s.pin >= 0 ? " epin" : "") + '" data-iaconv="' + esc(s.iaconv) + '" data-cle="' + esc(cleConv(s)) + '"><span class="av ia"><img src="logo-96.png" alt=""></span><span class="ct"><b>' + esc(s.nom) + '</b><small>✨ Conversation avec l\'IA</small></span><span class="meta"><small>' + (s.last_at ? quand(s.last_at) : "") + "</small>" + (s.pin >= 0 ? PIN : "") + "</span></button>";
+      return '<button type="button" class="conv' + (s.nonlus ? " nonlu" : "") + (s.pin >= 0 ? " epin" : "") + '" data-salon="' + esc(s.id) + '" data-cle="' + esc(cleConv(s)) + '">' + av(s.nom || s.id, s.avatar, s.type) + '<span class="ct"><b>' + esc(s.nom || "Conversation") + (s.type === "canal" ? ' <em class="ty">canal</em>' : "") + "</b><small>" + apercuDernier(s) + '</small></span><span class="meta"><small>' + (s.last_at ? quand(s.last_at) : "") + "</small>" + (s.nonlus ? '<i class="nl">' + (s.nonlus > 99 ? "99+" : s.nonlus) + "</i>" : s.pin >= 0 ? PIN : "") + "</span></button>";
     }).join("");
     if (trouves && q.length >= 2) {
       if (trouves.gens.length) h += '<p class="lab msg-lab">Personnes</p>' + trouves.gens.map(function (g) { return '<button type="button" class="conv" data-duo="' + esc(g.id) + '">' + av(g.nom, g.avatar) + '<span class="ct"><b>' + esc(g.nom) + "</b><small>" + esc(g.statut || "Envoyer un message") + "</small></span></button>"; }).join("");
@@ -119,14 +131,30 @@
     z.innerHTML = h;
   }
   function pseudoForm() { return '<div class="msg-vide"><p><b>Choisis ton nom</b></p><p>C\'est le nom que tes amis verront. Ils pourront te trouver avec.</p><input id="psIn" class="ps-in" maxlength="30" placeholder="Ton prénom ou ton pseudo"><button type="button" class="btn main" id="psOk">C\'est parti</button></div>'; }
+  var CL = "vtt.salons", CM = "vtt.msgs", CP = "vtt.pins1";
+  function pins() { return lsGet(CP) || []; }
+  function cleConv(s) { return s.iaconv ? "ia:" + s.iaconv : "s:" + s.id; }
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var cacheMsgs = lsGet(CM) || {};
+  function garderMsgs(id) {
+    if (!info || !msgs.length) return;
+    cacheMsgs[id] = { info: info, msgs: msgs.filter(function (m) { return !m.envoi; }).slice(-40), t: Date.now() };
+    var ids = Object.keys(cacheMsgs).sort(function (a, b) { return cacheMsgs[b].t - cacheMsgs[a].t; });
+    ids.slice(20).forEach(function (k) { delete cacheMsgs[k]; });
+    lsSet(CM, cacheMsgs);
+  }
+  (function () { var c = lsGet(CL); if (c && V.S.tok) { salons = c.salons || []; pseudo = c.pseudo; monId = c.id; canal = c.canal; } })();
   function chargeListe() {
     if (!V.S.tok) { vueListe(); return; }
     appel("salons").then(function (j) {
       if (!j.salons) return;
       salons = j.salons; pseudo = j.pseudo || ""; monAvatar = j.avatar; monStatut = j.statut || ""; monId = j.id || monId;
+      lsSet(CL, { salons: salons, pseudo: pseudo, id: monId, canal: j.canal });
       if (j.canal && j.canal !== canal) { canal = j.canal; rtPersoOn(); }
       var mb = $("#msgMoi"); if (mb) mb.innerHTML = av(pseudo || "?", monAvatar, null, "petit");
-      badgeApp(salons.reduce(function (t, s) { return t + (s.nonlus || 0); }, 0));
+      var tot = salons.reduce(function (t, s) { return t + (s.nonlus || 0); }, 0); badgeApp(tot);
+      var sn = $("#slNl"); if (sn) { var autres = salons.reduce(function (t, s) { return t + (s.id !== cour ? s.nonlus || 0 : 0); }, 0); sn.hidden = !autres; sn.textContent = autres > 99 ? "99+" : autres; }
       if (V.cur() === "messages") vueListe();
     });
   }
@@ -155,10 +183,18 @@
   var cour = null, msgs = [], dernier = 0, tPoll = null, info = null, envoi = false, repondA = null, edite = null, plusAnciens = false;
   function ouvrir(id, partager) {
     cour = id; msgs = []; dernier = 0; info = null; repondA = null; edite = null; barreCompose();
+    var dejaLa = V.cur() === "salon";
     V.go("salon");
-    $("#slNom").textContent = "..."; $("#slSous").textContent = ""; $("#slAv").innerHTML = ""; $("#slEp").hidden = true;
-    $("#slFil").innerHTML = '<p class="sl-charge">Chargement...</p>'; $("#slPanneau").hidden = true;
-    charge(true, partager);
+    if (!dejaLa) glisse($("#v-salon"), "entre");
+    $("#slPanneau").hidden = true;
+    var c = cacheMsgs[id], s0 = salons.filter(function (x) { return x.id === id; })[0];
+    if (c) { info = c.info; msgs = c.msgs.slice(); dernier = msgs.length ? msgs[msgs.length - 1].id : 0; enTete(); dessine(true); }
+    else {
+      $("#slNom").textContent = s0 ? s0.nom : ""; $("#slSous").textContent = s0 ? (s0.type === "duo" ? "" : s0.membres + " membres") : ""; $("#slAv").innerHTML = s0 ? av(s0.nom, s0.avatar, s0.type) : ""; $("#slEp").hidden = true;
+      $("#slFil").innerHTML = '<div class="sl-squel"><i></i><i class="m"></i><i></i><i class="m"></i></div>';
+    }
+    charge(!c, partager);
+    if (c) charge(true, partager, true);
     rtSalonOn(id);
     clearInterval(tPoll); tPoll = setInterval(function () { if (V.cur() === "salon" && !document.hidden) charge(false); }, rtSalon ? 8000 : 3500);
     setTimeout(function () { clearInterval(tPoll); tPoll = setInterval(function () { if (V.cur() === "salon" && !document.hidden) charge(false); }, rtSalon ? 9000 : 3500); }, 4000);
@@ -180,13 +216,7 @@
       if (id !== cour) return;
       if (j._s === 403) { V.toast("Tu ne fais plus partie de cette conversation."); V.go("messages"); return; }
       if (!j.salon) return;
-      info = j; var s = j.salon, o = autreDuo();
-      $("#slNom").textContent = s.type === "duo" ? (o ? o.nom : "En attente de ton ami") : s.nom;
-      $("#slAv").innerHTML = s.type === "duo" ? av(o ? o.nom : "?", o && o.avatar) : av(s.nom, s.avatar, s.type);
-      if (!$("#slSous").classList.contains("ecrit")) $("#slSous").textContent = sousTitre();
-      var ep = $("#slEp"); ep.hidden = !s.epingle; if (s.epingle) { ep.dataset.id = s.epingle.id; $("#slEpT").textContent = s.epingle.texte; }
-      var peut = s.type !== "canal" || s.role === "admin";
-      $("#slCompose").hidden = !peut; $("#slLecture").hidden = peut;
+      info = j; var s = j.salon; enTete();
       var nouv = j.msgs.filter(function (m) { return m.id > dernier; });
       if (tout) { var anc = garder ? msgs.filter(function (m) { return j.msgs.length && m.id < j.msgs[0].id && !m.envoi; }) : []; msgs = anc.concat(j.msgs); plusAnciens = garder && anc.length ? plusAnciens : !!j.plus; }
       else msgs = msgs.concat(nouv);
@@ -195,8 +225,19 @@
       if (tout || nouv.length) dessine(garder ? enBas : (tout || nouv.length > 0));
       if (nouv.some(function (m) { return m.ia; })) { var el = $("#slSous"); el.classList.remove("ecrit"); el.textContent = sousTitre(); }
       if (dernier && !document.hidden) appel("lu", { salon: id, id: dernier });
-      if (partager || (tout && !garder && j.membres.length < 2 && s.invite && !msgs.filter(function (m) { return !m.sys; }).length)) inviter();
+      garderMsgs(id);
+      salons.forEach(function (x) { if (x.id === id) x.nonlus = 0; });
+      if (partager) inviter();
     });
+  }
+  function enTete() {
+    if (!info) return; var s = info.salon, o = autreDuo();
+    $("#slNom").textContent = s.type === "duo" ? (o ? o.nom : "En attente de ton ami") : s.nom;
+    $("#slAv").innerHTML = s.type === "duo" ? av(o ? o.nom : "?", o && o.avatar) : av(s.nom, s.avatar, s.type);
+    if (!$("#slSous").classList.contains("ecrit")) $("#slSous").textContent = sousTitre();
+    var ep = $("#slEp"); ep.hidden = !s.epingle; if (s.epingle) { ep.dataset.id = s.epingle.id; $("#slEpT").textContent = s.epingle.texte; }
+    var peut = s.type !== "canal" || s.role === "admin";
+    $("#slCompose").hidden = !peut; $("#slLecture").hidden = peut;
   }
   function anciens() {
     if (!msgs.length) return; var id = cour, h0 = document.documentElement.scrollHeight;
@@ -217,7 +258,12 @@
     if (m.supprime) return '<i class="sup">🚫 Message supprimé</i>';
     var me = m.meta || {}, h = "";
     if (m.kind === "photo") h += '<img class="bl-img" src="' + esc(m.url) + '" alt="Photo" loading="lazy" data-zoom' + (me.l && me.h ? ' style="aspect-ratio:' + me.l + "/" + me.h + '"' : "") + ">";
-    else if (m.kind === "vocal") h += '<audio class="bl-voc" controls preload="metadata" src="' + esc(m.url) + '"></audio>' + (me.duree ? '<small class="voc-d">🎤 ' + Math.floor(me.duree / 60) + ":" + String(Math.round(me.duree % 60)).padStart(2, "0") + "</small>" : "");
+    else if (m.kind === "vocal") {
+      // lecteur façon Telegram : bouton rond, onde, durée
+      var barres = "", g = m.id * 9301 + 49297; for (var k = 0; k < 30; k++) { g = (g * 9301 + 49297) % 233280; barres += '<i style="height:' + (5 + Math.round(g / 233280 * 17)) + 'px"></i>'; }
+      var d = me.duree || 0;
+      h += '<span class="voc" data-voc="' + esc(m.url) + '"><button type="button" class="voc-b" aria-label="Écouter"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><span class="voc-o">' + barres + '</span><small class="voc-d">' + Math.floor(d / 60) + ":" + String(Math.round(d % 60)).padStart(2, "0") + "</small></span>";
+    }
     else if (m.kind === "fichier") h += '<a class="bl-fic" href="' + esc(m.url) + '" target="_blank" rel="noopener" download><span>📄</span><b>' + esc(me.nom || m.texte || "Fichier") + "</b>" + (me.taille ? "<small>" + taille(me.taille) + "</small>" : "") + "</a>";
     if (m.texte && m.kind !== "fichier") h += '<span class="tx">' + txt(m.texte) + "</span>";
     return h;
@@ -240,7 +286,19 @@
       prev = m;
     });
     f.innerHTML = h;
+    var bls = f.querySelectorAll(".bl"); for (var k = 0; k < bls.length; k++) { var nx = bls[k].nextElementSibling; if (!nx || !nx.classList.contains("bl") || !nx.classList.contains("suite")) bls[k].classList.add("fin"); }
     if (bas) setTimeout(function () { window.scrollTo({ top: document.documentElement.scrollHeight }); }, 20);
+  }
+  var vocA = null, vocEl = null;
+  function vocJoue(el) {
+    var url = el.dataset.voc;
+    if (vocEl === el && vocA) { if (vocA.paused) vocA.play(); else vocA.pause(); return; }
+    if (vocA) { vocA.pause(); if (vocEl) vocEl.classList.remove("lit"); }
+    vocA = new Audio(url); vocEl = el; var bars = el.querySelectorAll(".voc-o i"), dEl = el.querySelector(".voc-d"), d0 = dEl.textContent;
+    vocA.onplay = function () { el.classList.add("lit"); }; vocA.onpause = function () { el.classList.remove("lit"); };
+    vocA.ontimeupdate = function () { var p = vocA.duration ? vocA.currentTime / vocA.duration : 0; for (var i = 0; i < bars.length; i++) bars[i].classList.toggle("on", i / bars.length < p); var t = Math.floor(vocA.currentTime); dEl.textContent = Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+    vocA.onended = function () { el.classList.remove("lit"); for (var i = 0; i < bars.length; i++) bars[i].classList.remove("on"); dEl.textContent = d0; };
+    vocA.play().catch(function () { V.toast("Lecture impossible."); });
   }
   function msgDe(id) { for (var i = 0; i < msgs.length; i++) if (msgs[i].id === id) return msgs[i]; return null; }
 
@@ -255,7 +313,7 @@
   function boutonEnvoi() {
     var v = ($("#slTexte") || {}).value || "", e = $("#slEnvoi");
     if (!e) return; var micro = !v.trim() && !edite && window.MediaRecorder;
-    e.textContent = micro ? "🎤" : "➤"; e.setAttribute("aria-label", micro ? "Message vocal" : "Envoyer"); e.dataset.mode = micro ? "micro" : "envoi";
+    e.innerHTML = micro ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>'; e.setAttribute("aria-label", micro ? "Message vocal" : "Envoyer"); e.dataset.mode = micro ? "micro" : "envoi";
   }
   function envoyer() {
     var ta = $("#slTexte"), t = ta.value.trim(); if (!t || envoi || !cour) return;
@@ -369,23 +427,11 @@
   /* ---------- infos, invitation, membres, profils ---------- */
   function lienInvite() { if (!info) return ""; var s = info.salon; return s.handle ? LIENS + "/@" + s.handle : s.invite ? LIENS + "/i/" + s.invite : ""; }
   function partager(o) {
-    // o : { titre, texte, lien, image, p (panneau) }
-    var p = o.p || $("#slPanneau"), l = o.lien, t = o.texte, tl = encodeURIComponent(t + " " + l), u = encodeURIComponent(l), mobile = /iPhone|iPad|Android/.test(navigator.userAgent);
-    var R = [
-      ["WhatsApp", "#25D366", "💬", "https://wa.me/?text=" + tl],
-      mobile ? ["Messenger", "#0084FF", "⚡", "fb-messenger://share/?link=" + u] : ["Facebook", "#1877F2", "f", "https://www.facebook.com/sharer/sharer.php?u=" + u],
-      ["Telegram", "#229ED9", "✈️", "https://t.me/share/url?url=" + u + "&text=" + encodeURIComponent(t)],
-      ["SMS", "#34C759", "✉️", "sms:" + (/iPhone|iPad/.test(navigator.userAgent) ? "&" : "?") + "body=" + tl],
-      mobile ? ["Facebook", "#1877F2", "f", "https://www.facebook.com/sharer/sharer.php?u=" + u] : ["Messenger", "#0084FF", "⚡", "https://www.messenger.com/"],
-      ["X", "#111", "𝕏", "https://twitter.com/intent/tweet?text=" + encodeURIComponent(t) + "&url=" + u],
-      ["E-mail", "#5B4BC4", "@", "mailto:?subject=" + encodeURIComponent(o.titre) + "&body=" + tl]
-    ];
-    p.innerHTML = '<div class="sl-inv"><p class="ot">' + esc(o.titre) + '</p><div class="pt-carte"><img src="' + esc(o.image) + '" alt="Aperçu du lien" loading="lazy"><p>' + esc(l) + '</p></div><div class="pt-grille">' +
-      R.map(function (x) { return '<a href="' + esc(x[3]) + '" target="_blank" rel="noopener"><i style="background:' + x[1] + '">' + x[2] + "</i>" + x[0] + "</a>"; }).join("") +
-      '<button type="button" id="ptPlus"><i style="background:#8E8AA3">⋯</i>Plus</button></div><button type="button" class="btn ghost" id="ptCopie">Copier le lien</button><button type="button" class="lien" data-pfx>Fermer</button></div>';
-    p.hidden = false; window.scrollTo({ top: 0 });
-    $("#ptPlus", p).onclick = function () { if (navigator.share) navigator.share({ title: o.titre, text: t, url: l }).catch(function () {}); else $("#ptCopie", p).click(); };
-    $("#ptCopie", p).onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function () { V.toast("Lien copié."); }).catch(function () { V.toast(l); }); };
+    // un seul geste : le partage du téléphone ou de l'ordinateur, sinon le lien est copié
+    var l = o.lien, t = o.texte;
+    var copie = function () { (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function () { V.toast("Lien copié 👍"); }).catch(function () { prompt("Copie ce lien :", l); }); };
+    if (navigator.share) navigator.share({ title: o.titre, text: t, url: l }).catch(function (e) { if (e && e.name !== "AbortError") copie(); });
+    else copie();
   }
   function inviter() {
     var l = lienInvite(); if (!l) return;
@@ -394,7 +440,7 @@
     partager({ titre: s.type === "duo" ? "Invite ton ami" : s.type === "canal" ? "Partage ton canal" : "Invite tes amis dans le groupe", texte: t, lien: l, image: LIENS + "/og/" + (s.handle ? "@" + s.handle : "i/" + s.invite) + ".png?v=" + encodeURIComponent((s.nom || moiN) + (s.avatar || "").slice(-12)) });
   }
   function partagerMoi(h, nom) {
-    partager({ p: $("#pfPart"), titre: "Partage ton lien perso", texte: "👋 Discute avec moi sur Vide ta tête", lien: LIENS + "/@" + h, image: LIENS + "/og/@" + h + ".png?v=" + Date.now().toString(36).slice(0, 6) });
+    partager({ titre: "Partage ton lien perso", texte: "👋 Discute avec moi sur Vide ta tête", lien: LIENS + "/@" + h, image: LIENS + "/og/@" + h + ".png?v=" + Date.now().toString(36).slice(0, 6) });
   }
   function infos() {
     if (!info) return;
@@ -452,11 +498,12 @@
       z.innerHTML = '<div class="pf-tete">' + av(j.pseudo || "?", j.avatar, null, "grand") + '<label class="btn ghost petit pf-ph">📷 Changer la photo<input type="file" accept="image/*" id="pfPhoto" hidden></label>' + (j.avatar ? '<button type="button" class="lien" id="pfPhotoX">Retirer la photo</button>' : "") + "</div>" +
         '<label class="cv-f"><span>Ton nom</span><input id="pfNom" maxlength="30" value="' + esc(j.pseudo || "") + '" placeholder="Ton prénom ou ton pseudo"></label>' +
         '<label class="cv-f"><span>Ton @nom (ton lien perso)</span><span class="pf-at"><b>@</b><input id="pfH" maxlength="30" value="' + esc(j.handle || "") + '" placeholder="jeremy" autocapitalize="off" autocorrect="off" spellcheck="false"></span></label><p class="pf-ok" id="pfHok">' + (j.handle ? "Ton lien : " + esc(LIENS.replace(/^https:\/\//, "")) + "/@" + esc(j.handle) : "4 à 30 caractères : lettres sans accent, chiffres ou _") + "</p>" +
-        (j.handle ? '<button type="button" class="btn main" id="pfPartBtn" data-h="' + esc(j.handle) + '">🔗 Partager mon lien perso</button><div class="sl-panneau" id="pfPart" hidden></div>' : "") +
+        (j.handle ? '<button type="button" class="btn main" id="pfPartBtn" data-h="' + esc(j.handle) + '">Partager mon lien</button>' : "") +
         '<p class="lab">Ton statut</p><div class="pf-chips">' + STATUTS.map(function (x) { return '<button type="button" class="chip' + (x === st ? " on" : "") + '" data-st="' + esc(x) + '">' + esc(x) + "</button>"; }).join("") + '</div><label class="cv-f"><span>Ou écris le tien</span><input id="pfSt" maxlength="80" value="' + esc(st) + '" placeholder="Exemple : 🎂 C\'est mon anniversaire"></label>' +
         '<label class="cv-f"><span>À propos de toi</span><textarea id="pfBio" rows="3" maxlength="300" placeholder="Quelques mots sur toi">' + esc(j.bio || "") + "</textarea></label>" +
         '<label class="pf-sw"><input type="checkbox" id="pfTrouv"' + (j.trouvable ? " checked" : "") + "><span>On peut me trouver avec mon nom</span></label>" +
         '<button type="button" class="btn main" id="pfOk">Enregistrer</button>' +
+        '<p class="lab">Plus</p><div class="pf-plus"><button type="button" data-go="assistant">✨ Discuter avec l\'IA</button><button type="button" data-go="espace">🗂️ Mon espace (tâches, agenda, outils...)</button><button type="button" data-go="moi">👤 Mon compte</button><a href="confidentialite/">🔒 Confidentialité</a></div>' +
         '<p class="lab">Sur ton téléphone</p><div class="pf-app">' + (V.notifLigne ? V.notifLigne() : "") + '<button type="button" class="btn ghost" data-installer>📲 Installer l\'appli sur mon écran d\'accueil</button></div>';
     });
   }
@@ -473,10 +520,17 @@
   document.addEventListener("click", function (e) {
     var b, t = e.target;
     if ((b = t.closest("[data-salon]"))) { ouvrir(b.dataset.salon); return; }
+    if (t.closest("[data-ianouv]")) { V.iaNouvelle(); glisse($("#v-assistant"), "entre"); return; }
+    if ((b = t.closest("[data-iaconv]"))) { V.iaOuvrir(b.dataset.iaconv); return; }
+    if (t.closest(".sl-tete [data-go=messages], .ia-tete [data-go=messages]")) { e.stopPropagation(); retour(); return; }
     if ((b = t.closest("[data-duo]"))) { duoAvec(b.dataset.duo); return; }
     if ((b = t.closest("[data-public]"))) { invitation(b.dataset.public); return; }
-    if ((b = t.closest("[data-onglet]"))) { if (b.dataset.onglet === "ia") { V.go("assistant"); return; } onglet = b.dataset.onglet; vueListe(); window.scrollTo({ top: 0 }); return; }
+    if ((b = t.closest("[data-onglet]"))) { if (b.dataset.onglet === "ia") { V.go("assistant"); return; } if (b.dataset.onglet === "profil") { if (!V.S.tok) { V.go("moi"); return; } V.go("profil"); return; } onglet = b.dataset.onglet; vueListe(); window.scrollTo({ top: 0 }); return; }
+    if (t.closest("#msgNouvBtn2")) { if (!V.S.tok) { V.go("moi"); return; } feuilleNouv(true); $("#nouvForm").hidden = false; $("#nouvForm").dataset.type = "groupe"; $("#nouvDesc").hidden = true; $("#nouvNom").placeholder = "Nom du groupe"; $("#nouvNom").focus(); return; }
     if (t.closest("#msgNouvBtn")) { if (!V.S.tok) { V.go("moi"); V.toast("Crée ton compte pour discuter avec tes amis."); return; } feuilleNouv($("#msgNouv").hidden); if (!$("#msgNouv").hidden) $("#nouvQui").focus(); return; }
+    if (t.closest("[data-menu]")) { $("#menuBtn").click(); return; }
+    if (t.closest("[data-iaplus]")) { var nc = $("#newChat"); if (nc) nc.click(); return; }
+    if (t.closest("[data-nouvx]")) { feuilleNouv(false); return; }
     if (t.closest("#msgMoi")) { if (!V.S.tok) { V.go("moi"); return; } V.go("profil"); return; }
     if ((b = t.closest("[data-nouv]"))) { var ty = b.dataset.nouv; if (ty === "duo") creer("duo"); else { $("#nouvForm").hidden = false; $("#nouvForm").dataset.type = ty; $("#nouvDesc").hidden = ty !== "canal"; $("#nouvNom").placeholder = ty === "canal" ? "Nom du canal" : "Nom du groupe"; $("#nouvNom").focus(); } return; }
     if (t.id === "nouvOk") { creer($("#nouvForm").dataset.type); return; }
@@ -491,6 +545,7 @@
     if (t.id === "slPlus") { anciens(); return; }
     if ((b = t.closest("#slEp"))) { var el = document.querySelector('[data-m="' + b.dataset.id + '"]'); if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 1500); } else V.toast("Message plus ancien : remonte la conversation."); return; }
     if ((b = t.closest("[data-va]"))) { var el2 = document.querySelector('[data-m="' + b.dataset.va + '"]'); if (el2) { el2.scrollIntoView({ block: "center", behavior: "smooth" }); el2.classList.add("flash"); setTimeout(function () { el2.classList.remove("flash"); }, 1500); } return; }
+    if ((b = t.closest(".voc"))) { vocJoue(b); return; }
     if ((b = t.closest("[data-rc]"))) { reagir(+b.dataset.rc, b.dataset.e); return; }
     if (t.closest("[data-mmx]")) { $("#slMenu").hidden = true; return; }
     if ((b = t.closest("[data-mr]"))) { var idm = +$("#slMenu").dataset.id; $("#slMenu").hidden = true; reagir(idm, b.dataset.mr); return; }
@@ -539,6 +594,62 @@
   // appui long sur ordinateur : clic droit
   document.addEventListener("contextmenu", function (e) { var b = e.target.closest(".bl .bt"); if (b && V.cur() === "salon") { e.preventDefault(); menuMsg(+b.parentNode.dataset.m); } });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { if (V.cur() === "salon" && cour) charge(false); else chargeListe(); } });
+
+  /* ---------- épingler une conversation (appui long) ---------- */
+  var appuiT = null, appuiFait = false;
+  function menuConv(cle, nom) {
+    var P = pins(), on = P.indexOf(cle) >= 0, p = $("#slMenu");
+    p.innerHTML = '<div class="mm-bg" data-mmx></div><div class="mm"><p class="mm-t">' + esc(nom || "") + '</p><button type="button" data-pin="' + esc(cle) + '">📌 ' + (on ? "Désépingler" : "Épingler en haut") + "</button>" + (cle.indexOf("ia:") === 0 ? '<button type="button" class="rouge" data-iasup="' + esc(cle.slice(3)) + '">🗑️ Supprimer la conversation</button>' : "") + "</div>";
+    p.hidden = false; if (navigator.vibrate) navigator.vibrate(12);
+  }
+  document.addEventListener("touchstart", function (e) {
+    var c = e.target.closest && e.target.closest("#msgListe [data-cle]"); if (!c) return;
+    appuiFait = false; clearTimeout(appuiT);
+    appuiT = setTimeout(function () { appuiFait = true; menuConv(c.dataset.cle, $(".ct b", c).textContent); }, 480);
+  }, { passive: true });
+  ["touchend", "touchmove", "touchcancel"].forEach(function (ev) { document.addEventListener(ev, function () { clearTimeout(appuiT); }, { passive: true }); });
+  document.addEventListener("click", function (e) { if (appuiFait && e.target.closest("#msgListe [data-cle]")) { e.stopPropagation(); e.preventDefault(); appuiFait = false; } }, true);
+  document.addEventListener("contextmenu", function (e) { var c = e.target.closest("#msgListe [data-cle]"); if (c) { e.preventDefault(); menuConv(c.dataset.cle, $(".ct b", c).textContent); } });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pin]");
+    if (b) {
+      var P = pins(), k = b.dataset.pin, i = P.indexOf(k);
+      if (i >= 0) P.splice(i, 1); else { if (P.length >= 5) { V.toast("5 conversations épinglées au maximum."); return; } P.push(k); }
+      localStorage.setItem(CP, JSON.stringify(P)); $("#slMenu").hidden = true; vueListe(); return;
+    }
+    var d = e.target.closest("[data-iasup]");
+    if (d) {
+      if (d.dataset.ok !== "1") { d.dataset.ok = "1"; d.textContent = "Touche encore pour supprimer"; return; }
+      var id = d.dataset.iasup; $("#slMenu").hidden = true;
+      V.call("conv_del", { id: id }).then(function () { V.S.convs = (V.S.convs || []).filter(function (c) { return c.id !== id; }); if (V.S.conv === id) { V.S.conv = ""; V.S.chat = []; } V.save(); vueListe(); V.toast("Conversation supprimée."); });
+    }
+  });
+
+  /* ---------- fluidité façon Telegram : glissements ---------- */
+  function glisse(el, sens) { if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; el.classList.remove("entre", "revient"); void el.offsetWidth; el.classList.add(sens); setTimeout(function () { el.classList.remove(sens); }, 320); }
+  V.glisse = glisse;
+  function retour() { V.go("messages"); glisse($("#v-messages"), "revient"); }
+  var tg = null;
+  document.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) return; var x = e.touches[0].clientX, y = e.touches[0].clientY, v = V.cur();
+    var bl = e.target.closest && e.target.closest(".bl");
+    if ((v === "salon" || v === "assistant" || v === "profil") && x < 28) tg = { type: "retour", x: x, y: y, el: document.getElementById("v-" + v) };
+    else if (v === "salon" && bl && !bl.classList.contains("envoi") && !e.target.closest("audio")) tg = { type: "rep", x: x, y: y, el: bl };
+    else tg = null;
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!tg) return; var dx = e.touches[0].clientX - tg.x, dy = e.touches[0].clientY - tg.y;
+    if (!tg.go) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { tg = null; return; } if (Math.abs(dx) < 8) return; tg.go = true; }
+    if (tg.type === "retour") { tg.dx = Math.max(0, dx); tg.el.style.transition = "none"; tg.el.style.transform = "translateX(" + tg.dx + "px)"; tg.el.style.boxShadow = "-8px 0 24px rgba(0,0,0,.12)"; }
+    else { tg.dx = Math.max(-70, Math.min(0, dx)); tg.el.style.transition = "none"; tg.el.style.transform = "translateX(" + tg.dx + "px)"; tg.el.classList.toggle("rep-pret", tg.dx <= -55); }
+  }, { passive: true });
+  document.addEventListener("touchend", function () {
+    if (!tg || !tg.go) { tg = null; return; } var t = tg; tg = null;
+    t.el.style.transition = "transform .22s ease"; t.el.style.transform = "";
+    setTimeout(function () { t.el.style.transition = ""; t.el.style.boxShadow = ""; }, 240);
+    if (t.type === "retour" && t.dx > 90) { t.el.style.transition = ""; t.el.style.transform = ""; t.el.style.boxShadow = ""; retour(); }
+    if (t.type === "rep") { t.el.classList.remove("rep-pret"); if (t.dx <= -55) { var m = msgDe(+t.el.dataset.m); if (m && !m.sys && (info.salon.type !== "canal" || info.salon.role === "admin")) { repondA = m; edite = null; barreCompose(); $("#slTexte").focus(); if (navigator.vibrate) navigator.vibrate(10); } } }
+  });
 
   /* ---------- lien d'invitation : #i=CODE, notification : #s=ID ---------- */
   var KI = "vtt.invite";
@@ -595,8 +706,11 @@
     if (d.vtt === "push") { if (V.cur() === "salon" && cour === d.salon) charge(false); else { chargeListe(); if (d.titre) V.toast(d.titre + " : " + (d.corps || "").slice(0, 60)); } }
   });
 
+  ["#slMenu", "#slZoom"].forEach(function (k) { var el = $(k); if (el) document.body.appendChild(el); });
   V.messagesVue = function () { feuilleNouv(false); vueListe(); chargeListe(); clearInterval(tListe); tListe = setInterval(function () { if (!document.hidden) chargeListe(); }, rtOk ? 60000 : 15000); };
   V.profilVue = vueProfil;
+  V.messagesRafraichir = function () { if (V.cur() === "messages") vueListe(); };
+  V.recharge = V.recharge || {}; V.recharge.pins = function () { if (V.cur() === "messages") vueListe(); };
   V.chatSalon = function () { return V.cur() === "salon" ? cour : null; };
   V.apresConnexion = function () {
     pseudo = null; chargeListe(); if (V.notifSilence) V.notifSilence();

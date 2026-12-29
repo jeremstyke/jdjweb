@@ -50,7 +50,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; if (r.status === 401 && S.tok) deco(true); return j; }); });
   }
 
-  window.VTT = { call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); }, save: function () { save(); }, cur: function () { return cur; } };
+  window.VTT = { iaNouvelle: function () { nouvelle(); }, iaOuvrir: function (id) { iaOuvrir(id); }, iaTitre: function () { iaTitre(); }, call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); }, save: function () { save(); }, cur: function () { return cur; } };
   Object.defineProperty(window.VTT, "S", { get: function () { return S; } });
   var toastT;
   function toast(m) { var t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3400); }
@@ -162,6 +162,7 @@
   function go(v, push) {
     if (!document.getElementById("v-" + v)) v = "assistant";
     cur = v;
+    document.body.classList.toggle("vue-msg", v === "messages" || v === "salon" || v === "assistant");
     $$(".view").forEach(function (el) { el.hidden = el.dataset.view !== v; });
     var tab = TAB[v] || v;
     $$(".tabs button").forEach(function (b) { if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
@@ -300,11 +301,34 @@
       if (j.plein) toast("Ta mémoire est pleine : certaines infos n'ont pas été gardées.");
       if (j.sante && S.tok && !(S.user && S.user.consent_sante)) toast("Les infos de santé ne sont gardées que si tu l'acceptes (menu ☰, Mon compte).");
       save(); renderChat(); debutReponse();
-      if (S.tok) setTimeout(sync, 800);
+      if (S.tok) {
+        S.convs = S.convs || []; var cc = S.convs.filter(function (x) { return x.id === S.conv; })[0];
+        if (cc) cc.updated_at = new Date().toISOString(); else S.convs.unshift({ id: S.conv, titre: txt.slice(0, 50), espace: S.esp, updated_at: new Date().toISOString() });
+        var nb = S.chat.filter(function (m) { return m.r === "me"; }).length; if (nb === 1 || nb === 3) setTimeout(nommer, 300);
+        setTimeout(sync, 800);
+      }
     }).catch(function () { busy = false; S.chat.pop(); dump.value = txt; S.draft = txt; if (fichier) { pj = fichier; renderPj(); } save(); renderChat(); toast("Je n'arrive pas à joindre l'assistant. Vérifie ta connexion et réessaie."); });
   }
   $("#sendBtn").addEventListener("click", send);
-  function nouvelle() { S.chat = []; S.conv = ""; save(); fermeMenu(); go("assistant"); dump.focus(); }
+  function nouvelle() { S.chat = []; S.conv = ""; save(); fermeMenu(); go("assistant"); iaTitre(); dump.focus(); }
+  function iaTitre() { var dz = document.getElementById("dump"); if (dz) dz.placeholder = "Message"; var el = document.getElementById("iaNom"); if (!el) return; var c = (S.convs || []).filter(function (x) { return x.id === S.conv; })[0]; el.textContent = S.conv && c && c.titre ? c.titre : (S.chat.length ? "IA" : "Nouvelle conversation"); }
+  function iaOuvrir(id) {
+    call("msgs", { conv: id }).then(function (j) {
+      if (!j.msgs) return toast("Discussion introuvable.");
+      S.conv = id;
+      S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: me ? m.content : propreTxt(m.content), id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, produits: x.produits || [], aide: !!x.aide, img: x.image_url || null, param: x.param || null, jeu: x.jeu || null, outil: x.outil || null }; });
+      save(); go("assistant"); iaTitre(); if (window.VTT.glisse) window.VTT.glisse(document.getElementById("v-assistant"), "entre");
+    });
+  }
+  // l'IA donne un nom à la conversation d'après ce qui s'y dit
+  function nommer() {
+    if (!S.tok || !S.conv) return; var conv = S.conv;
+    fetch(API.replace(/\/vtt$/, "/vtt-titre"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ t: S.tok, conv: conv }) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.titre) return; S.convs = S.convs || []; var c = S.convs.filter(function (x) { return x.id === conv; })[0];
+      if (c) { c.titre = j.titre; c.updated_at = new Date().toISOString(); } else S.convs.unshift({ id: conv, titre: j.titre, espace: S.esp, updated_at: new Date().toISOString() });
+      save(); iaTitre(); if (window.VTT.messagesRafraichir) window.VTT.messagesRafraichir();
+    }).catch(function () {});
+  }
   $("#newChat").addEventListener("click", nouvelle);
   $("#newChat2").addEventListener("click", nouvelle);
 

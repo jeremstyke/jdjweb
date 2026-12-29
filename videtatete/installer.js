@@ -177,7 +177,7 @@
     if (!V.S.tok) return "";
     var x = false; try { x = localStorage.getItem("vtt.notifX") === "1"; } catch (e) {} if (x) return "";
     var e = etat();
-    if (e === "installer") return '<div class="notif-b"><span>🔔</span><p><b>Reçois tes messages comme sur WhatsApp</b>Ajoute l\'appli à ton écran d\'accueil pour avoir les notifications.</p><button type="button" class="btn main petit" data-installer>Voir comment</button><button type="button" class="x" data-notifx aria-label="Fermer">×</button></div>';
+    if (e === "installer") return '<div class="notif-b"><span>🔔</span><p><b>Active les notifications</b>Ajoute d\'abord l\'appli à ton écran d\'accueil.</p><button type="button" class="btn main petit" data-installer>Comment</button><button type="button" class="x" data-notifx aria-label="Fermer">×</button></div>';
     if (e === "demander") return '<div class="notif-b"><span>🔔</span><p><b>Ne rate aucun message</b>Active les notifications.</p><button type="button" class="btn main petit" data-notif>Activer</button><button type="button" class="x" data-notifx aria-label="Fermer">×</button></div>';
     return "";
   };

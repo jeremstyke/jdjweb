@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=20">
+<link rel="stylesheet" href="app.css?v=21">
 </head>
 <body>
 <div class="app" id="app">
@@ -55,7 +55,7 @@
   <!-- ASSISTANT -->
   <main class="view" id="v-assistant" data-view="assistant">
     <div class="pad chatpad">
-      <button type="button" class="lien back iaback" data-go="messages">Messages</button>
+      <div class="sl-tete ia-tete"><button type="button" class="tg-pill back" data-go="messages" aria-label="Retour aux messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sl-titre"><span class="sl-tt"><b id="iaNom">IA</b><small>✨ IA</small></span></div><button type="button" class="tg-rond" data-iaplus aria-label="Nouvelle discussion avec l'IA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h4l10-10-4-4L5 15z"/><path d="M13 7l4 4"/></svg></button></div>
       <div class="chat" id="chat" aria-live="polite"></div>
       <div class="compose">
         <div class="feuille" id="feuille" hidden>
@@ -63,7 +63,7 @@
           <div class="props" id="props"></div>
         </div>
         <label class="sr" for="dump">Ton message</label>
-        <textarea id="dump" rows="2" placeholder="Vide ta tête, je m'occupe du reste."></textarea>
+        <textarea id="dump" rows="1" placeholder="Vide ta tête, je m'occupe du reste."></textarea>
         <div class="pj" id="pjBox" hidden><span id="pjNom"></span><button type="button" class="x2" id="pjX" aria-label="Retirer le document">×</button></div>
         <div class="row">
           <button type="button" class="mic plus" id="plusBtn" aria-label="Tout ce que je peux faire" aria-expanded="false"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -318,37 +318,37 @@
   <!-- MESSAGES : accueil de l'appli -->
   <main class="view" id="v-messages" data-view="messages" hidden>
     <div class="pad msgpad">
-      <div class="msg-tete"><h1>Messages</h1><button type="button" class="btn main petit" id="msgNouvBtn">+ Nouveau</button><button type="button" class="msg-moi" id="msgMoi" aria-label="Mon profil"><span class="av petit">🙂</span></button></div>
-      <div class="msg-ch"><input type="search" id="msgCherche" placeholder="Rechercher une conversation, un ami, un canal" autocomplete="off" enterkeyhint="search"></div>
-      <div class="msg-nouv" id="msgNouv" hidden>
+      <div class="wa-tete"><span class="tg-vide" aria-hidden="true"></span><h1>Messages</h1><button type="button" class="tg-rond" id="msgNouvBtn2" aria-label="Créer un groupe ou un canal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></button><button type="button" class="tg-rond bleu" id="msgNouvBtn" aria-label="Nouvelle conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h4l10-10-4-4L5 15z"/><path d="M13 7l4 4"/><path d="M4 4h7M4 4v7" opacity=".0"/></svg></button></div>
+      <label class="msg-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="msgCherche" placeholder="Rechercher" autocomplete="off" enterkeyhint="search"></label>
+      <div class="msg-nouv" id="msgNouv" hidden><div class="mn-bg" data-nouvx></div><div class="mn-feuille"><p class="mn-t">Nouvelle conversation <button type="button" class="x" data-nouvx aria-label="Fermer">×</button></p>
         <label class="msg-qui"><span>🔎</span><input id="nouvQui" placeholder="Trouver un ami par son nom" autocomplete="off"></label>
         <div id="nouvRes"></div>
         <button type="button" data-nouv="duo"><span>🔗</span><b>Inviter un ami avec un lien</b><small>Il n'a pas encore l'appli ? Envoie-lui le lien</small></button>
         <button type="button" data-nouv="groupe"><span>👥</span><b>Créer un groupe</b><small>Tout le monde écrit, l'IA aide si on l'appelle</small></button>
         <button type="button" data-nouv="canal"><span>📣</span><b>Créer un canal</b><small>Tu publies, les abonnés lisent</small></button>
         <div id="nouvForm" hidden><input id="nouvNom" maxlength="60" placeholder="Nom du groupe"><span class="pf-at"><b>@</b><input id="nouvH" maxlength="30" placeholder="lien perso (option) : ex. copains_foot" autocapitalize="off" autocorrect="off" spellcheck="false"></span><textarea id="nouvDesc" rows="2" maxlength="300" placeholder="Description (option)" hidden></textarea><button type="button" class="btn main" id="nouvOk">Créer</button></div>
-      </div>
+      </div></div>
       <div class="sl-panneau pf-autre" id="pfAutre2" hidden></div>
       <div id="msgListe"></div>
     </div>
     <nav class="msg-tabs" aria-label="Messages">
-      <button type="button" data-onglet="tout" class="on"><span>💬</span>Discussions</button>
-      <button type="button" data-onglet="groupe"><span>👥</span>Groupes</button>
-      <button type="button" data-onglet="canal"><span>📣</span>Canaux</button>
-      <button type="button" data-onglet="ia"><span>✨</span>IA</button>
+      <button type="button" data-onglet="tout" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Discussions</button>
+      <button type="button" data-onglet="groupe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14.5 14.2c3.3-.6 6.5 1.4 6.5 4.8"/></svg>Groupes</button>
+      <button type="button" data-onglet="canal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17.5 9.5a4 4 0 0 1 0 5"/></svg>Canaux</button>
+      <button type="button" data-onglet="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages</button>
     </nav>
   </main>
 
   <main class="view" id="v-salon" data-view="salon" hidden>
     <div class="pad slpad">
-      <div class="sl-tete"><button type="button" class="lien back" data-go="messages" aria-label="Retour aux messages">‹</button><button type="button" class="sl-titre" id="slTitreB"><span id="slAv"></span><span class="sl-tt"><b id="slNom"></b><small id="slSous"></small></span></button><button type="button" class="cal" id="slInfos">Infos</button></div>
+      <div class="sl-tete"><button type="button" class="tg-pill back" data-go="messages" aria-label="Retour aux messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><i class="nl" id="slNl" hidden></i></button><button type="button" class="sl-titre" id="slTitreB"><span class="sl-tt"><b id="slNom"></b><small id="slSous"></small></span></button><button type="button" class="sl-avb" id="slInfos" aria-label="Infos"><span id="slAv"></span></button></div>
       <button type="button" class="sl-ep" id="slEp" hidden><span>📌</span><span id="slEpT"></span></button>
       <div class="sl-panneau" id="slPanneau" hidden></div>
       <div class="sl-fil" id="slFil"></div>
       <div class="sl-bas">
         <div class="sl-rep" id="slRep" hidden></div>
         <div class="sl-rec" id="slRec" hidden><span class="pt"></span><b id="slRecT">0:00</b><span>Enregistrement...</span><button type="button" class="lien rouge" id="slRecX">Annuler</button><button type="button" class="btn main petit" id="slRecOk">Envoyer</button></div>
-        <div class="sl-compose" id="slCompose"><button type="button" class="sl-jt" id="slJoint" aria-label="Envoyer une photo ou un fichier">📎</button><input type="file" id="slFichier" multiple hidden><button type="button" class="sl-iab" id="slIa" title="Demander à l'IA">@IA</button><textarea id="slTexte" rows="1" placeholder="Message" maxlength="4000"></textarea><button type="button" class="sl-env" id="slEnvoi" aria-label="Envoyer">➤</button></div>
+        <div class="sl-compose" id="slCompose"><button type="button" class="sl-jt" id="slJoint" aria-label="Envoyer une photo ou un fichier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7-7l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4l8.2-8.2"/></svg></button><input type="file" id="slFichier" multiple hidden><div class="sl-pill"><textarea id="slTexte" rows="1" placeholder="Message" maxlength="4000"></textarea><button type="button" class="sl-iab" id="slIa" title="Demander à l'IA">@IA</button></div><button type="button" class="sl-env" id="slEnvoi" aria-label="Envoyer">➤</button></div>
         <p class="sl-lecture" id="slLecture" hidden>Seuls les admins publient dans ce canal.</p>
       </div>
     </div>
@@ -459,13 +459,13 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 <script src="cv.js?v=3"></script>
 <script src="langue.js?v=2"></script>
 <script src="outils.js?v=3"></script>
 <script src="qrpro.js?v=1"></script>
-<script src="sync.js?v=1"></script>
-<script src="chat.js?v=3"></script>
-<script src="installer.js?v=1"></script>
+<script src="sync.js?v=2"></script>
+<script src="chat.js?v=4"></script>
+<script src="installer.js?v=2"></script>
 </body>
 </html>

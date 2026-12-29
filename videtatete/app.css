@@ -729,3 +729,153 @@ body.menu-ouvert .voile{opacity:1}
 .doigt.tap{animation:tap .4s}@keyframes tap{50%{width:22px;height:22px;margin:3px;background:rgba(91,75,196,.7)}}
 .lien.blanc{color:#fff;text-decoration:underline;font-weight:800;background:none;border:0;padding:0;font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.doigt,.ph-feuille,.ph-menu,.ph-dialog{transition:none}.ph-home.vis .app,.mm,.ins-boite{animation:none}}
+/* ---------- style messagerie (plein écran, façon Telegram iOS) ---------- */
+body.vue-msg .top,body.vue-msg #iosBar{display:none!important}
+body.vue-msg #v-messages,body.vue-msg #v-messages .pad{background:#fff}
+body.vue-msg #v-messages .pad{padding:0 0 120px}
+.tg-pill,.tg-rond{flex:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);background:#F2F1F6;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.tg-pill{height:44px;min-width:56px;padding:0 14px;border-radius:22px;gap:4px;font:inherit;font-weight:700;font-size:17px}
+.tg-rond{width:44px;height:44px;border-radius:50%}
+.tg-rond.bleu{background:var(--iris);color:#fff;box-shadow:0 2px 10px rgba(91,75,196,.4)}
+.tg-pill svg,.tg-rond svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.tg-pill .nl{font-size:12px;min-width:20px;height:20px}
+.wa-tete{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:max(10px,env(safe-area-inset-top)) 14px 8px}
+.wa-tete h1{flex:1;margin:0;text-align:center;font-size:19px;font-weight:800}
+.wa-tete h1{padding-right:0}
+body.vue-msg .msg-ch{display:flex;align-items:center;gap:8px;margin:4px 14px 6px;background:#F0EFF5;border-radius:12px;padding:0 12px}
+.msg-ch svg{width:18px;height:18px;flex:none;fill:none;stroke:#8E8A9C;stroke-width:2.2;stroke-linecap:round}
+body.vue-msg .msg-ch input{flex:1;border:0;background:none;box-shadow:none;padding:9px 0;font-size:16px;outline:none;min-width:0}
+body.vue-msg #msgListe .conv{background:#fff;border-radius:0;margin:0;box-shadow:none;padding:9px 14px 9px 12px;gap:12px;position:relative;align-items:flex-start}
+body.vue-msg #msgListe .conv::after{content:"";position:absolute;left:86px;right:14px;bottom:0;height:1px;background:#E9E8EE}
+body.vue-msg #msgListe .conv:active{background:#F2F1F6}
+body.vue-msg #msgListe .conv .av{width:62px;height:62px;font-size:24px;margin-top:1px}
+body.vue-msg #msgListe .conv-ia{border:0;background:#F7F6FB}
+body.vue-msg #msgListe .conv-ia .av.ia img{width:62px;height:62px;border-radius:50%}
+body.vue-msg #msgListe .ct{padding-top:3px;gap:1px}
+body.vue-msg #msgListe .ct b{font-size:17px;font-weight:800}
+body.vue-msg #msgListe .ct small{font-size:15.5px;color:#8E8A9C;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+body.vue-msg #msgListe .meta{padding-top:4px;align-self:stretch;grid-template-rows:auto 1fr;align-items:center}
+body.vue-msg #msgListe .meta small{font-size:14px;color:#8E8A9C}
+body.vue-msg #msgListe .nl{background:var(--iris);min-width:24px;height:24px;font-size:13px;align-self:center}
+body.vue-msg #msgListe .conv.nonlu .meta small{color:var(--iris)}
+body.vue-msg .msg-vide{margin:16px;box-shadow:none;background:#F6F5FA}
+body.vue-msg .notif-b{margin:4px 14px 8px}
+body.vue-msg .msg-lab{margin:14px 16px 4px}
+body.vue-msg #pfAutre2{margin:10px 14px}
+/* barre d'onglets flottante */
+body.vue-msg .msg-tabs{left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 28px);max-width:452px;border:1px solid rgba(255,255,255,.7);border-radius:34px;padding:6px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 30px rgba(36,31,58,.18)}
+body.vue-msg .msg-tabs button{border-radius:26px;min-height:54px;font-size:12px;color:var(--ink);gap:3px}
+body.vue-msg .msg-tabs button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.vue-msg .msg-tabs button.on{background:rgba(91,75,196,.12);color:var(--iris)}
+body.vue-msg .msg-tabs button.on svg{fill:rgba(91,75,196,.18)}
+/* feuille « Nouvelle conversation » */
+#msgNouv{position:fixed;inset:0;z-index:20;display:flex!important;align-items:flex-end;justify-content:center;margin:0}
+#msgNouv[hidden]{display:none!important}
+.mn-bg{position:absolute;inset:0;background:rgba(36,31,58,.4)}
+.mn-feuille{position:relative;width:100%;max-width:480px;max-height:88vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:10px 14px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px;animation:monte .2s ease-out}
+.mn-t{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 4px;font-weight:800;font-size:18px}.mn-t .x{border:0;background:none;font-size:26px;color:var(--soft);cursor:pointer;width:40px;height:40px}
+.mn-feuille>button{background:#F6F5FA!important;box-shadow:none!important}
+.mn-feuille .msg-qui{background:#F0EFF5;box-shadow:none}
+/* conversation */
+body.vue-msg #v-salon{background:#E6E0F3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23DCD3EE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 22h24v15H24l-8 6z'/%3E%3Cpath d='M100 20c4-6 14-2 10 6l-10 10-10-10c-4-8 6-12 10-6z'/%3E%3Ccircle cx='34' cy='100' r='10'/%3E%3Cpath d='M92 92l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z'/%3E%3Cpath d='M62 60h12M68 54v12'/%3E%3Cpath d='M120 70l6 6M126 70l-6 6'/%3E%3C/g%3E%3C/svg%3E")}
+body.vue-msg #v-salon .slpad{padding:0 8px}
+body.vue-msg .sl-tete{position:sticky;top:0;z-index:5;margin:0 -8px;padding:max(10px,env(safe-area-inset-top)) 12px 8px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.06);gap:8px}
+body.vue-msg .sl-titre{flex:1;min-width:0;justify-content:center;text-align:center}
+body.vue-msg .sl-tt{text-align:center;justify-items:center}
+body.vue-msg .sl-tt b{font-size:17px;font-weight:800}
+body.vue-msg .sl-tt small{font-size:13px}
+.sl-avb{flex:none;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.sl-avb .av{width:44px;height:44px;font-size:18px}
+body.vue-msg .sl-ep{top:calc(62px + env(safe-area-inset-top));margin:0 -8px 6px;width:calc(100% + 16px);border-radius:0;border-left:0;border-bottom:1px solid rgba(0,0,0,.06);box-shadow:none;background:rgba(255,255,255,.9)}
+body.vue-msg .sl-fil{padding:8px 4px 10px;gap:2px}
+body.vue-msg .sl-jour{background:rgba(70,55,130,.28);color:#fff;font-weight:700}
+body.vue-msg .sl-sys{background:rgba(70,55,130,.28);color:#fff}
+body.vue-msg .bl{max-width:80%;margin-top:6px}body.vue-msg .bl.suite{margin-top:2px}
+body.vue-msg .bt{border-radius:18px;padding:6px 11px 6px;font-size:16px;box-shadow:0 1px 1px rgba(0,0,0,.08);background:#fff}
+body.vue-msg .bl.moi .bt{background:#DCD3FF;color:var(--ink)}
+body.vue-msg .bl.moi .bt a{color:#3E3290}
+body.vue-msg .bl.moi .hm,body.vue-msg .bl.moi .hm .tk{color:#6C62A8}
+body.vue-msg .tk.lu,body.vue-msg .bl.moi .hm .tk.lu{color:var(--iris)}
+body.vue-msg .bl.ia .bt{background:#fff;border:0}
+body.vue-msg .bl.fin .bt::before{content:"";position:absolute;bottom:0;width:12px;height:16px}
+body.vue-msg .bl.eux.fin .bt,body.vue-msg .bl.ia.fin .bt{border-bottom-left-radius:4px}
+body.vue-msg .bl.moi.fin .bt{border-bottom-right-radius:4px}
+body.vue-msg .bl.eux.fin .bt::before,body.vue-msg .bl.ia.fin .bt::before{left:-6px;background:#fff;clip-path:path("M12 0 C12 9 9 14 0 16 L12 16 Z")}
+body.vue-msg .bl.moi.fin .bt::before{right:-6px;background:#DCD3FF;clip-path:path("M0 0 C0 9 3 14 12 16 L0 16 Z")}
+body.vue-msg .bl.moi .cite{background:rgba(91,75,196,.12);border-left-color:var(--iris)}
+body.vue-msg .bl.moi .bl-fic{background:rgba(91,75,196,.1)}
+body.vue-msg .aut{margin:0 0 2px 10px}
+body.vue-msg .bl-voc{width:240px}
+body.vue-msg .sl-bas{background:transparent;margin:0 -8px;padding:0 8px}
+body.vue-msg .sl-compose{border-top:0;background:transparent;padding:6px 0 max(10px,env(safe-area-inset-bottom));align-items:flex-end;gap:8px}
+.sl-pill{flex:1;min-width:0;display:flex;align-items:flex-end;background:#fff;border-radius:24px;padding:2px 4px 2px 6px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.sl-pill textarea{flex:1;min-width:0;border:0!important;box-shadow:none!important;background:none!important;padding:11px 8px!important;min-height:44px!important;font-size:16px;resize:none;outline:none}
+.sl-pill .sl-iab{height:34px;margin:5px 0;padding:0 9px;font-size:13px;border-radius:17px}
+body.vue-msg .sl-jt{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;color:#6C6880;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.sl-jt svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.vue-msg .sl-env{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--iris);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.sl-env svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sl-env[data-mode="envoi"] svg{fill:#fff;stroke-width:1.5}
+body.vue-msg .sl-rep{margin:6px 0 0;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+body.vue-msg .sl-rec{box-shadow:0 1px 4px rgba(0,0,0,.1)}
+body.vue-msg .sl-lecture{background:rgba(255,255,255,.9);margin:0 -8px;border-top:1px solid rgba(0,0,0,.06)}
+body.vue-msg .sl-panneau{margin:8px 0;box-shadow:0 2px 12px rgba(36,31,58,.15)}
+body.vue-msg .rcs{margin:-4px 8px 0}
+body.vue-msg .bl.moi .rcs{justify-content:flex-end}
+@media (min-width:640px){body.vue-msg .app{background:#fff}}
+body.vue-msg .notif-b{padding:8px 10px;border-radius:14px;gap:8px}body.vue-msg .notif-b>span{font-size:20px}body.vue-msg .notif-b p{font-size:13px}body.vue-msg .notif-b p b{font-size:14px}body.vue-msg .notif-b .btn{min-height:36px;padding:0 12px}
+.av{letter-spacing:-.5px}
+.tg-vide{flex:none;width:98px}
+.pf-plus{display:grid;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line)}.pf-plus button,.pf-plus a{display:block;color:inherit;text-decoration:none;border:0;background:none;text-align:left;padding:14px 16px;font:inherit;font-size:16px;cursor:pointer;border-bottom:1px solid var(--line)}.pf-plus>:last-child{border-bottom:0}
+body.vue-msg ~ * .tg-vide{display:block}
+/* l'IA : une conversation comme les autres */
+body.vue-msg #msgListe .conv-ia{background:#fff}
+.ia-tete{display:none}
+body.vue-msg #v-assistant .ia-tete{display:flex;margin:0 -16px 6px}
+body.vue-msg #v-assistant .ia-tete .sl-titre{display:flex}
+
+#msgListe .meta .ep{filter:grayscale(1);opacity:.5;font-size:13px}
+body.vue-msg #v-assistant{background:#E6E0F3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23DCD3EE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 22h24v15H24l-8 6z'/%3E%3Cpath d='M100 20c4-6 14-2 10 6l-10 10-10-10c-4-8 6-12 10-6z'/%3E%3Ccircle cx='34' cy='100' r='10'/%3E%3Cpath d='M92 92l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z'/%3E%3Cpath d='M62 60h12M68 54v12'/%3E%3Cpath d='M120 70l6 6M126 70l-6 6'/%3E%3C/g%3E%3C/svg%3E")}
+body.vue-msg #v-assistant .compose{background:transparent}
+body.vue-msg #v-assistant .ia-tete{background:rgba(255,255,255,.9)}
+body.vue-msg #v-assistant .chatpad{padding-top:0}
+body.vue-msg #v-assistant .ia-tete{position:sticky;top:0;z-index:5}
+/* fluidité */
+.view.entre{animation:vEntre .3s cubic-bezier(.2,.8,.2,1)}
+.view.revient{animation:vRevient .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes vEntre{from{transform:translateX(100%);box-shadow:-10px 0 30px rgba(0,0,0,.12)}to{transform:none}}
+@keyframes vRevient{from{transform:translateX(-25%);opacity:.7}to{transform:none;opacity:1}}
+body.vue-msg #msgListe .conv{transition:background .15s}
+.bl{position:relative}
+.bl::after{content:"↩";position:absolute;right:-34px;top:50%;transform:translateY(-50%) scale(.6);opacity:0;width:28px;height:28px;border-radius:50%;background:rgba(70,55,130,.3);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;transition:opacity .15s,transform .15s}
+.bl.rep-pret::after{opacity:1;transform:translateY(-50%) scale(1)}
+.sl-squel{display:grid;gap:10px;padding:16px 4px}.sl-squel i{display:block;height:38px;width:58%;border-radius:18px;background:rgba(255,255,255,.7);animation:squel 1.2s infinite}.sl-squel i.m{justify-self:end;width:46%;background:rgba(220,211,255,.8)}
+@keyframes squel{50%{opacity:.55}}
+html{-webkit-tap-highlight-color:transparent}
+body.vue-msg{overscroll-behavior-y:none}
+.voc{display:flex;align-items:center;gap:10px;min-width:210px;padding:2px 0;cursor:pointer}
+.voc-b{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--iris);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.voc-b svg{width:20px;height:20px;fill:#fff;margin-left:2px}
+.voc.lit .voc-b svg{margin:0}.voc.lit .voc-b svg path{d:path("M7 5h3.5v14H7zM13.5 5H17v14h-3.5z")}
+.voc-o{display:flex;align-items:center;gap:2px;flex:1;height:24px}.voc-o i{display:block;width:3px;border-radius:2px;background:rgba(91,75,196,.35)}.voc-o i.on{background:var(--iris)}
+.voc-d{font-size:12px;color:var(--soft);flex:none}
+.bl.moi .voc-b{background:var(--iris)}
+/* conversation avec l'IA : rien d'autre que la conversation */
+body.vue-msg #v-assistant .accueil-props,body.vue-msg #v-assistant #plusBtn,body.vue-msg #v-assistant #feuille,body.vue-msg #v-assistant #fineTxt{display:none!important}
+body.vue-msg #v-assistant .compose{position:sticky;bottom:0;display:flex;align-items:flex-end;gap:8px;padding:6px 0 max(10px,env(safe-area-inset-bottom));border:0;box-shadow:none;margin:0}
+body.vue-msg #v-assistant #dump{flex:1;min-width:0;min-height:44px;max-height:140px;border:0;border-radius:24px;padding:11px 16px;font-size:16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1);resize:none}
+body.vue-msg #v-assistant .compose .row{display:flex;gap:8px;margin:0;flex:none}
+body.vue-msg #v-assistant #micBtn{width:46px;height:46px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+body.vue-msg #v-assistant #sendBtn{width:46px;height:46px;min-height:0;padding:0;border-radius:50%;font-size:0;background:var(--iris) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l16-8-6 16-2.5-6.5z' fill='white'/%3E%3C/svg%3E") center/22px no-repeat}
+body.vue-msg #v-assistant .msg.ai{background:#fff;border-radius:18px 18px 18px 4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+body.vue-msg #v-assistant .msg.me{background:#DCD3FF;color:var(--ink);border-radius:18px 18px 4px 18px}
+body.vue-msg #v-assistant .pj{margin:0}
+body.vue-msg #v-assistant .compose{flex-direction:row!important;flex-wrap:nowrap!important;grid-template-columns:none}
+body.vue-msg #v-assistant #dump{width:auto;flex:1 1 auto}
+body.vue-msg #v-assistant .compose .row{width:auto}
+body.vue-msg #v-assistant .compose .pj{position:absolute;bottom:100%;left:0}
+body.vue-msg #msgListe .conv .av.ia img{width:62px;height:62px;border-radius:50%}
+body.vue-msg #msgListe .conv.epin{background:#F7F6FB}
+.mm-t{margin:0 10px 6px;font-weight:800;color:var(--soft);font-size:14px}
+#msgListe .conv{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.vue-msg #v-assistant #dump{height:44px}
