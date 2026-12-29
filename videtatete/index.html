@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=17">
+<link rel="stylesheet" href="app.css?v=18">
 </head>
 <body>
 <div class="app" id="app">
@@ -36,7 +36,8 @@
 
   <div class="voile" id="voile" hidden></div>
   <aside class="tiroir" id="tiroir" aria-label="Menu" hidden>
-    <button type="button" class="btn main" id="newChat2">Nouvelle discussion</button>
+    <button type="button" class="espace-btn" data-go="messages"><span aria-hidden="true">💬</span><b>Messages <i class="nl" id="msgBadge" hidden></i></b><small>Tes amis, tes groupes, tes canaux</small></button>
+    <button type="button" class="btn main" id="newChat2">Nouvelle discussion avec l'IA</button>
     <div class="espace" role="radiogroup" aria-label="Espace">
       <button type="button" role="radio" data-esp="perso" aria-checked="true">Perso</button>
       <button type="button" role="radio" data-esp="pro" aria-checked="false">Pro</button>
@@ -54,6 +55,7 @@
   <!-- ASSISTANT -->
   <main class="view" id="v-assistant" data-view="assistant">
     <div class="pad chatpad">
+      <button type="button" class="lien back iaback" data-go="messages">Messages</button>
       <div class="chat" id="chat" aria-live="polite"></div>
       <div class="compose">
         <div class="feuille" id="feuille" hidden>
@@ -292,6 +294,37 @@
     </div>
   </main>
 
+  <!-- MESSAGES : accueil de l'appli -->
+  <main class="view" id="v-messages" data-view="messages" hidden>
+    <div class="pad">
+      <div class="msg-tete"><h1>Messages</h1><button type="button" class="btn main petit" id="msgNouvBtn">+ Nouveau</button></div>
+      <div class="msg-nouv" id="msgNouv" hidden>
+        <button type="button" data-nouv="duo"><span>💬</span><b>Discuter avec un ami</b><small>Conversation privée à deux</small></button>
+        <button type="button" data-nouv="groupe"><span>👥</span><b>Créer un groupe</b><small>Tout le monde écrit, l'IA aide si on l'appelle</small></button>
+        <button type="button" data-nouv="canal"><span>📣</span><b>Créer un canal</b><small>Tu publies, les abonnés lisent</small></button>
+        <div id="nouvForm" hidden><input id="nouvNom" maxlength="60" placeholder="Nom du groupe"><textarea id="nouvDesc" rows="2" maxlength="300" placeholder="Description (option)" hidden></textarea><button type="button" class="btn main" id="nouvOk">Créer</button></div>
+      </div>
+      <div id="msgListe"></div>
+    </div>
+  </main>
+
+  <!-- UNE CONVERSATION -->
+  <main class="view" id="v-salon" data-view="salon" hidden>
+    <div class="pad slpad">
+      <div class="sl-tete"><button type="button" class="lien back" data-go="messages">Messages</button><div class="sl-titre"><b id="slNom"></b><small id="slSous"></small></div><button type="button" class="cal" id="slInfos">Infos</button></div>
+      <div class="sl-panneau" id="slPanneau" hidden></div>
+      <div class="sl-fil" id="slFil"></div>
+      <p class="sl-ia" id="slIaAttente" hidden>✨ L'IA écrit...</p>
+      <div class="sl-compose" id="slCompose"><button type="button" class="sl-iab" id="slIa" title="Demander à l'IA">@IA</button><textarea id="slTexte" rows="1" placeholder="Message" maxlength="4000"></textarea><button type="button" class="sl-env" id="slEnvoi" aria-label="Envoyer">➤</button></div>
+      <p class="sl-lecture" id="slLecture" hidden>Seuls les admins publient dans ce canal.</p>
+    </div>
+  </main>
+
+  <!-- INVITATION -->
+  <main class="view" id="v-invite" data-view="invite" hidden>
+    <div class="pad"><div id="invZone"></div></div>
+  </main>
+
   <!-- MON ESPACE : tout ce qui est à toi, au même endroit -->
   <main class="view" id="v-espace" data-view="espace" hidden>
     <div class="pad">
@@ -381,11 +414,12 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 <script src="cv.js?v=3"></script>
 <script src="langue.js?v=2"></script>
 <script src="outils.js?v=3"></script>
 <script src="qrpro.js?v=1"></script>
 <script src="sync.js?v=1"></script>
+<script src="chat.js?v=2"></script>
 </body>
 </html>

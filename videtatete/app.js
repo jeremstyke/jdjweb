@@ -50,7 +50,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; if (r.status === 401 && S.tok) deco(true); return j; }); });
   }
 
-  window.VTT = { call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); }, save: function () { save(); } };
+  window.VTT = { call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); }, save: function () { save(); }, cur: function () { return cur; } };
   Object.defineProperty(window.VTT, "S", { get: function () { return S; } });
   var toastT;
   function toast(m) { var t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3400); }
@@ -171,11 +171,12 @@
     if (v === "outils" && window.VTT.outilsVue) window.VTT.outilsVue();
     if (v === "projets") renderPageProjets();
     if (v === "qr" && window.VTT.qrVue) window.VTT.qrVue();
+    if (v === "messages" && window.VTT.messagesVue) window.VTT.messagesVue();
     if (v === "outil" && window.VTT.outilVue) window.VTT.outilVue();
     if (push !== false && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
     if (v !== "assistant") window.scrollTo(0, 0); else bas(true);
   }
-  window.addEventListener("popstate", function () { go((location.hash || "#assistant").slice(1), false); });
+  window.addEventListener("popstate", function () { if (/^#i=/.test(location.hash)) return; go((location.hash || "#messages").slice(1), false); });
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
   /* ---------- espaces Perso / Pro ---------- */
@@ -896,6 +897,7 @@
       if (!j.token) return toast(j.error === "expire" ? "Ce code a expiré. Redemande-en un." : "Code incorrect.");
       S.tok = j.token; S.user = j.user; S.since = ""; save();
       if (window.VTT.syncPlus) setTimeout(window.VTT.syncPlus, 500);
+      if (window.VTT.apresConnexion) setTimeout(window.VTT.apresConnexion, 300);
       toast(j.nouveau ? "Bienvenue ! Ton compte est créé." : "Te revoilà !");
       sync().then(function () { renderMoi(); });
     }).catch(function () { b.disabled = false; toast("Connexion impossible. Réessaie."); });
@@ -1082,7 +1084,7 @@
   }
   save(); renderEsp(); grow();
   var h0 = (location.hash || "").slice(1);
-  if (!ouvrirLien()) go(["assistant", "moi", "respirer", "morpion"].indexOf(h0) >= 0 ? h0 : "assistant", false);
+  if (!ouvrirLien() && !/^i=/.test(h0)) go(document.getElementById("v-" + h0) && ["salon", "invite", "partie", "partage", "outil", "projet"].indexOf(h0) < 0 ? h0 : "messages", false);
   window.addEventListener("hashchange", function () { ouvrirLien(); });
   rappelJour();
   if (S.tok) sync();
