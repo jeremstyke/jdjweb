@@ -194,9 +194,7 @@
   dump.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer:fine)").matches) { e.preventDefault(); send(); } });
 
   function accueil() {
-    return S.esp === "pro"
-      ? "Bonjour ! Je suis ton assistant pro. Dis-moi ce qui t'occupe : un client, un devis, un mail à écrire, une idée de business, une journée trop chargée... Je réponds, je range, je te rappelle les échéances."
-      : "Bonjour ! Vide ta tête, je m'occupe du reste. Rendez-vous, courses, papiers, famille, idées, soucis : dis-moi tout, dans le désordre. Je réponds, je range et je te rappelle ce qu'il ne faut pas oublier.";
+    return "Salut ! Pose-moi une question, demande-moi un texte, un conseil, une idée. Le bouton + ouvre mes outils : CV, langues, QR code, mail jetable, et des mini-outils que je fabrique pour toi.";
   }
   var SUGG = { perso: ["Je suis débordé, aide-moi à trier", "Organise ma semaine", "Trouve un resto près de moi", "Écris une lettre de réclamation"], pro: ["Aide-moi à clarifier mon idée de business", "Écris un mail de relance client", "Fais le point sur mes projets", "Trouve-moi des offres d'emploi"] };
 
@@ -206,13 +204,13 @@
     if (m.img) h += '<div class="imgbox"><img src="' + esc(m.img) + '" alt="Image créée par l\'assistant" loading="lazy"><div class="row3"><button type="button" class="cal" data-imgdl="' + k + '">Télécharger</button><button type="button" class="cal" data-part="' + k + '">Partager</button></div></div>';
     if (m.aide) h += '<div class="help">Tu n\'es pas seul. Appelle le <a href="tel:3114">3114</a>, gratuit, 24 h/24, pour parler à quelqu\'un. En cas d\'urgence : <a href="tel:15">15</a> ou <a href="tel:112">112</a>.</div>';
     if (m.doc) h += '<div class="docu"><p><b>' + esc(m.doc.titre) + '</b></p><p class="ap">' + esc(m.doc.contenu.slice(0, 220)) + (m.doc.contenu.length > 220 ? "..." : "") + '</p><div class="row3"><button type="button" class="cal" data-doc="pdf" data-k="' + k + '">PDF</button><button type="button" class="cal" data-doc="word" data-k="' + k + '">Word</button><button type="button" class="cal" data-doc="copie" data-k="' + k + '">Copier</button>' + (navigator.share ? '<button type="button" class="cal" data-doc="part" data-k="' + k + '">Partager</button>' : "") + "</div></div>";
-    var got = (m.got || []).map(byId).filter(function (i) { return i && !i.deleted; });
+    var got = [];
     if (got.length) h += '<div class="got"><p>J\'ai rangé pour toi :</p><ul>' + got.map(function (i) {
       return '<li><i style="background:' + (COUL[i.tas] || "#C9B8F0") + '"></i><span>' + esc(i.txt) + "<small>" + esc(i.due ? dLab(i.due, i.heure) : (GNOM[i.genre] || "") + " · " + i.cat) + (i.certain ? "" : " · à confirmer") + "</small></span>" +
         (i.due ? '<button type="button" class="cal" data-cal="' + esc(i.id) + '">' + ICAL + "Agenda</button>" : "") + "</li>";
     }).join("") + "</ul></div>";
     if (m.produits && m.produits.length) h += '<div class="prods">' + m.produits.map(function (p, i) { return '<a class="prod" href="https://www.amazon.fr/s?k=' + encodeURIComponent(p.recherche || p.nom) + '&tag=malistebebe-21" target="_blank" rel="noopener sponsored"><span class="pn">' + (i + 1) + '</span><span class="pt"><b>' + esc(p.nom) + "</b>" + (p.pourquoi ? "<small>" + esc(p.pourquoi) + "</small>" : "") + '<em>' + (p.prix ? esc(p.prix) + " · " : "") + 'Voir sur Amazon</em></span></a>'; }).join("") + '<p class="prodsnote">Liens partenaires Amazon.</p></div>';
-    if (CARTE_TXT[m.outil]) h += carteHtml(m.outil) + '<button type="button" class="ouvre" data-go="' + m.outil + '">Ouvrir la page ' + ({ taches: "Mes tâches", agenda: "Mon agenda", memoire: "Ma mémoire", projets: "Mes projets" }[m.outil] || "") + "</button>";
+    if (false) h += carteHtml(m.outil) + '<button type="button" class="ouvre" data-go="' + m.outil + '">Ouvrir la page ' + ({ taches: "Mes tâches", agenda: "Mon agenda", memoire: "Ma mémoire", projets: "Mes projets" }[m.outil] || "") + "</button>";
     else if (m.outil === "qr") h += window.VTT.qrCarte ? window.VTT.qrCarte(m.param || "") : "";
     else if (m.outil === "quiz" && m.jeu) h += quizHtml(k);
     else if (m.outil === "cv") h += window.VTT.cvCarte ? window.VTT.cvCarte(m.param || "") : "";
@@ -224,11 +222,11 @@
   }
   function renderChat() {
     var L = S.chat;
-    var h = L.length ? L.map(bulle).join("") : '<div class="msg ai">' + md(accueil()) + '</div><div class="accueil-props">' + [0, 1, 2].map(function (r) { return '<div class="ap-row">' + PROPS_ACC[S.esp].filter(function (_, k) { return k % 3 === r; }).map(function (i) { var p = PROPS[i]; return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("") + "</div>"; }).join("") + "</div>";
+    var h = L.length ? L.map(bulle).join("") : '<div class="msg ai">' + md(accueil()) + '</div>';
     if (busy) h += '<div class="msg ai wait" aria-label="L\'assistant réfléchit"><span>●</span> <span>●</span> <span>●</span><em>' + (pj ? "Je lis ton document..." : "Je réfléchis...") + "</em></div>";
     chat.innerHTML = h;
     $("#sendBtn").disabled = busy;
-    $("#fineTxt").textContent = S.tok ? "Connecté : l'assistant se souvient de tout et c'est synchronisé." : "Sans compte, tout reste sur cet appareil. Crée un compte (menu ☰) pour que l'assistant se souvienne de tout.";
+    $("#fineTxt").textContent = "";
     if (L.length && L[L.length - 1].outil) initOutil(L[L.length - 1].outil);
     L.forEach(function (m, k) { if (m.outil === "quiz" && m.jeu) quizRender(k); });
   }
@@ -602,30 +600,13 @@
 
   /* ---------- bouton + : tout ce que l'assistant sait faire ---------- */
   var PROPS = [
-    ["📎", "Joindre un document ou une photo", "pj"],
-    ["🎁", "Trouve-moi un cadeau", "Aide-moi à trouver un cadeau. Pour qui : "],
-    ["📄", "Fais-moi un CV", "outil:cv"],
-    ["💼", "Trouve-moi un emploi", "Trouve-moi des offres d'emploi. Métier et ville : "],
-    ["🎮", "Morpion avec un ami", "ami"],
-    ["🧠", "Un quiz pour mes amis", "Crée un quiz de 8 questions pour jouer avec mes amis sur le thème : "],
-    ["✉️", "Écris une lettre ou un mail", "Écris une lettre pour "],
-    ["🎨", "Crée un logo ou une image", "Crée un logo pour "],
-    ["🔳", "Crée un QR code", "va:qr"],
-    ["🍽️", "Un resto près de moi", "Trouve-moi un bon resto près de moi"],
-    ["📅", "Organise ma semaine", "Organise ma semaine à partir de ce que je dois faire"],
-    ["😮‍💨", "Je suis débordé", "Je suis débordé, aide-moi à faire le tri"],
-    ["💡", "Clarifier une idée de business", "Aide-moi à clarifier mon idée de business : "],
-    ["🛒", "Liste de courses et menus", "Fais-moi les menus de la semaine et la liste de courses"],
+    ["📎", "Joindre une photo ou un document", "pj"],
+    ["📄", "Créer mon CV", "outil:cv"],
     ["🌍", "Apprendre une langue", "outil:langue"],
-    ["📮", "Mail jetable", "J'ai besoin d'une adresse mail jetable"],
-    ["🎲", "Tirage au sort de cadeaux", "Je veux faire un tirage au sort de cadeaux (Père Noël secret)"],
-    ["🌿", "Respirer un moment", "J'ai besoin de souffler un peu"],
-    ["✅", "Mes tâches", "carte:taches"],
-    ["🗓️", "Mon agenda", "carte:agenda"],
-    ["🗂️", "Ma mémoire", "carte:memoire"],
-    ["🧩", "Fabrique-moi un outil", "Fabrique-moi un outil pour "]
+    ["🔳", "Créer un QR code", "va:qr"],
+    ["📮", "Adresse mail jetable", "J'ai besoin d'une adresse mail jetable"],
+    ["🧩", "Fabrique-moi un mini-outil", "Fabrique-moi un outil pour "]
   ];
-  var PROPS_ACC = { perso: [11, 10, 21, 1, 14, 9, 2, 13, 6, 4, 5, 7, 8, 15, 16, 0, 17, 3, 12, 18, 19, 20], pro: [12, 6, 21, 3, 2, 10, 11, 14, 7, 8, 5, 4, 15, 0, 18, 19, 20, 1, 9, 13, 16, 17] };
   $("#props").innerHTML = PROPS.map(function (p, i) { return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("");
   function fermeFeuille() { $("#feuille").hidden = true; $("#plusBtn").setAttribute("aria-expanded", "false"); $("#plusBtn").classList.remove("on"); }
   $("#plusBtn").addEventListener("click", function () { var o = $("#feuille").hidden; $("#feuille").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); this.classList.toggle("on", o); });

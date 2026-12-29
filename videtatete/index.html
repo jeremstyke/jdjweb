@@ -321,9 +321,9 @@
       <div class="wa-tete"><span class="tg-vide" aria-hidden="true"></span><h1>Messages</h1><button type="button" class="tg-rond" id="msgNouvBtn2" aria-label="Créer un groupe ou un canal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></button><button type="button" class="tg-rond bleu" id="msgNouvBtn" aria-label="Nouvelle conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h4l10-10-4-4L5 15z"/><path d="M13 7l4 4"/><path d="M4 4h7M4 4v7" opacity=".0"/></svg></button></div>
       <label class="msg-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="msgCherche" placeholder="Rechercher" autocomplete="off" enterkeyhint="search"></label>
       <div class="msg-nouv" id="msgNouv" hidden><div class="mn-bg" data-nouvx></div><div class="mn-feuille"><p class="mn-t">Nouvelle conversation <button type="button" class="x" data-nouvx aria-label="Fermer">×</button></p>
-        <label class="msg-qui"><span>🔎</span><input id="nouvQui" placeholder="Trouver un ami par son nom" autocomplete="off"></label>
+        <label class="msg-qui"><span>🔎</span><input id="nouvQui" placeholder="@nom, téléphone ou e-mail" inputmode="email" autocapitalize="off" autocorrect="off" autocomplete="off"></label>
         <div id="nouvRes"></div>
-        <button type="button" data-nouv="duo"><span>🔗</span><b>Inviter un ami avec un lien</b><small>Il n'a pas encore l'appli ? Envoie-lui le lien</small></button>
+        <button type="button" data-nouv="duo"><span>🔗</span><b>Inviter un ami</b><small>Il n'a pas encore l'appli ? Envoie-lui ton lien perso</small></button>
         <button type="button" data-nouv="groupe"><span>👥</span><b>Créer un groupe</b><small>Tout le monde écrit, l'IA aide si on l'appelle</small></button>
         <button type="button" data-nouv="canal"><span>📣</span><b>Créer un canal</b><small>Tu publies, les abonnés lisent</small></button>
         <div id="nouvForm" hidden><input id="nouvNom" maxlength="60" placeholder="Nom du groupe"><div class="seg" role="radiogroup"><button type="button" data-vis="prive" class="on">🔒 Privé</button><button type="button" data-vis="public">🌍 Public</button></div><p class="ap petit" id="nouvVisAide">Seules les personnes qui ont le lien d'invitation peuvent entrer.</p><span class="pf-at" id="nouvHbox" hidden><b>@</b><input id="nouvH" maxlength="30" placeholder="nom_public" autocapitalize="off" autocorrect="off" spellcheck="false"></span><textarea id="nouvDesc" rows="2" maxlength="300" placeholder="Description (option)" hidden></textarea><button type="button" class="btn main" id="nouvOk">Créer</button></div>
@@ -457,13 +457,13 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=26"></script>
 <script src="cv.js?v=3"></script>
 <script src="langue.js?v=2"></script>
 <script src="outils.js?v=3"></script>
 <script src="qrpro.js?v=1"></script>
 <script src="sync.js?v=2"></script>
-<script src="chat.js?v=5"></script>
+<script src="chat.js?v=7"></script>
 <script src="installer.js?v=2"></script>
 </body>
 </html>
