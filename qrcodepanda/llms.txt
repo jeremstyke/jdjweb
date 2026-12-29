@@ -8,14 +8,10 @@
 - [App Store](https://apps.apple.com/app/id6850423748)
 
 ## Guides
-- [Alternative gratuite à QR Code Generator, sans essai de 14 jours](https://jdjweb.app/qrcodepanda/guides/alternative-qr-code-generator/)
-- [Alternative à QR Code Monkey : ce qui change vraiment](https://jdjweb.app/qrcodepanda/guides/alternative-qr-code-monkey/)
 - [Comment scanner un QR code avec son téléphone](https://jdjweb.app/qrcodepanda/guides/comment-scanner-un-qr-code/)
 - [Couleurs d'un QR code : ce qui marche, ce qu'il faut éviter](https://jdjweb.app/qrcodepanda/guides/couleurs-qr-code/)
 - [Plus d'avis Google avec un QR code : la méthode et les règles à respecter](https://jdjweb.app/qrcodepanda/guides/plus-d-avis-google-qr-code/)
-- [QR code Canva : expiration, logo et la bonne méthode](https://jdjweb.app/qrcodepanda/guides/qr-code-canva/)
 - [Mettre un QR code sur son CV : le guide](https://jdjweb.app/qrcodepanda/guides/qr-code-cv/)
-- [Mon QR code ne marche plus : pourquoi, et comment réparer](https://jdjweb.app/qrcodepanda/guides/qr-code-ne-marche-plus/)
 - [Quelle taille pour un QR code imprimé ?](https://jdjweb.app/qrcodepanda/guides/taille-qr-code/)
 
 ## JDJWeb
