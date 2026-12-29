@@ -1,0 +1,13 @@
+# Daily Blocks
+
+> Jeu de puzzle de blocs gratuit pour iPhone et iPad (français et anglais), par JDJWeb. Un défi du jour avec les mêmes pièces pour tout le monde, un mode Classique illimité, des niveaux avec des images à collectionner, trois bonus (marteau, bombe, rotation) et un classement en ligne par pays.
+
+- [Présentation](https://jdjweb.app/dailyblocks/)
+- [Comment jouer](https://jdjweb.app/dailyblocks/comment-jouer/)
+- [English](https://jdjweb.app/dailyblocks/en/)
+- [How to play](https://jdjweb.app/dailyblocks/en/how-to-play/)
+- [Confidentialité](https://jdjweb.app/dailyblocks/confidentialite/)
+- [Privacy](https://jdjweb.app/dailyblocks/en/privacy/)
+
+## JDJWeb
+- Ce site fait partie de JDJWeb (https://jdjweb.app/), qui réunit des outils, des guides et des applis gratuits. Liste complète : https://jdjweb.app/llms.txt

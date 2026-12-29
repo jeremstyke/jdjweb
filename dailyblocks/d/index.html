@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily Blocks : un ami te défie !</title>
+<meta name="description" content="Un ami te défie sur Daily Blocks : mêmes pièces, même image cachée. Feras-tu mieux ?">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Daily Blocks">
+<meta property="og:title" content="⚔️ Un ami te défie sur Daily Blocks"><meta property="og:description" content="Mêmes pièces, même image cachée. Feras-tu mieux ?">
+<meta property="og:image" content="https://jdjweb.app/dailyblocks/a/og-defi.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un ami te défie sur Daily Blocks. A friend challenges you on Daily Blocks.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jdjweb.app/dailyblocks/a/og-defi.jpg">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ff9ad5">
+<link rel="icon" type="image/png" href="/dailyblocks/a/icon-64.png"><link rel="apple-touch-icon" href="/dailyblocks/a/icon-180.png">
+<link rel="preload" href="/dailyblocks/a/baloo-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(/dailyblocks/a/baloo-800.woff2) format("woff2")}@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(/dailyblocks/a/nunito-700.woff2) format("woff2")}@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(/dailyblocks/a/nunito-900.woff2) format("woff2")}
+:root{--r:#f43f5e;--y:#fbbf24;--b:#3b82f6;--g:#1fc997;--v:#a855f7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 18px calc(28px + env(safe-area-inset-bottom));
+font:700 17px/1.5 Nunito,system-ui,-apple-system,sans-serif;color:#fff;background:linear-gradient(165deg,#ff9ad5 0%,#d98bff 48%,#7b5cff 100%);overflow-x:hidden}
+.b{position:fixed;border-radius:50%;width:var(--s);height:var(--s);pointer-events:none;
+background:radial-gradient(circle at 33% 27%,#fff 0 11%,transparent 13%),radial-gradient(circle at 45% 35%,color-mix(in srgb,var(--c) 75%,#fff) 0,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%);
+box-shadow:inset 0 calc(var(--s)*-.12) 0 rgba(0,0,0,.14),0 10px 20px rgba(60,10,90,.25);animation:flotte 6s ease-in-out infinite alternate}
+@keyframes flotte{to{transform:translateY(-14px)}}
+main{width:100%;max-width:420px;text-align:center;position:relative}
+.logo{display:inline-flex;align-items:center;gap:10px;font:800 26px/1 "Baloo 2",sans-serif;color:#fff;text-decoration:none;margin-bottom:62px}
+.logo img{width:46px;height:46px;border-radius:13px;box-shadow:0 6px 16px rgba(60,10,90,.3)}
+.carte{background:#fff;color:#2b1440;border-radius:34px;padding:30px 24px 24px;box-shadow:0 14px 0 rgba(255,255,255,.35),0 30px 60px rgba(60,10,100,.35);position:relative;animation:entre .6s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes entre{from{transform:translateY(30px) scale(.94);opacity:0}}
+.av{width:78px;height:78px;margin:-70px auto 12px;border-radius:50%;display:grid;place-items:center;font:800 38px/1 "Baloo 2",sans-serif;color:#fff;
+background:radial-gradient(circle at 33% 27%,#fff 0 9%,transparent 11%),radial-gradient(circle at 45% 35%,#ff7a95,var(--r) 50%,#a3182f);box-shadow:0 0 0 6px #fff,0 10px 22px rgba(120,20,60,.3)}
+.qui{font:800 30px/1.1 "Baloo 2",sans-serif;margin:0}
+.qui span{color:#a12bd8}
+.lab{margin:18px 0 0;font-weight:900;color:#7a5b98;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.score{font:800 clamp(72px,24vw,104px)/1 "Baloo 2",sans-serif;margin:2px 0 4px;background:linear-gradient(180deg,#ff5fa2,#8b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sous{margin:0 0 22px;color:#5b3a80}
+.mini{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:#f3e9fc;border-radius:16px;padding:9px;margin:0 auto 22px;max-width:260px}
+.mini i{aspect-ratio:1;border-radius:6px;background:#e6d6f7}
+.mini i.o{border-radius:50%;background:radial-gradient(circle at 33% 27%,#fff 0 12%,transparent 14%),radial-gradient(circle at 45% 35%,color-mix(in srgb,var(--c) 75%,#fff) 0,var(--c) 50%,color-mix(in srgb,var(--c) 70%,#000) 100%)}
+.btn{display:block;width:100%;min-height:62px;border:0;border-radius:20px;font:900 20px/62px Nunito,sans-serif;text-decoration:none;color:#3d1d00;
+background:linear-gradient(#ffd75e,#ffbe0b);box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 12px 26px rgba(255,170,0,.35);animation:pouls 1.8s ease-in-out 1s 3}
+@keyframes pouls{50%{transform:scale(1.035)}}
+.btn:focus-visible,.store:focus-visible{outline:3px solid #2b1440;outline-offset:3px}
+.store{display:none;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:20px;background:#f6effd;color:#2b1440;text-decoration:none;text-align:left}
+.store.on{display:flex}.store img{width:52px;height:52px;border-radius:13px;flex:none}
+.store b{display:block;font-weight:900}.store small{display:block;color:#6b4d8a;font-size:14px;line-height:1.35;margin-top:2px}
+.note{margin:18px 0 0;color:#fff;font-size:15px;opacity:.92}
+.liens{margin-top:20px;font-size:14px}.liens a{color:#fff;font-weight:900}
+@media(prefers-reduced-motion:reduce){.b,.carte,.btn{animation:none}}
+</style></head><body>
+<i class="b" style="--c:var(--r);--s:58px;left:6%;top:8%"></i><i class="b" style="--c:var(--y);--s:40px;right:8%;top:14%;animation-delay:-2s"></i>
+<i class="b" style="--c:var(--b);--s:50px;right:5%;bottom:12%;animation-delay:-4s"></i><i class="b" style="--c:var(--g);--s:34px;left:9%;bottom:16%;animation-delay:-1s"></i>
+<main>
+ <a class="logo" href="/dailyblocks/" id="home"><img src="/dailyblocks/a/icon-180.png" alt="" width="46" height="46">Daily Blocks</a>
+ <div class="carte">
+  <div class="av" id="av" aria-hidden="true">?</div>
+  <h1 class="qui" id="qui"></h1>
+  <p class="lab" id="lab"></p>
+  <div class="score" id="score">0</div>
+  <p class="sous" id="sous"></p>
+  <div class="mini" aria-hidden="true" id="mini"></div>
+  <a class="btn" id="go" href="#"></a>
+  <a class="store" id="store" href="https://apps.apple.com/app/id6849673246"><img src="/dailyblocks/a/icon-180.png" alt="" width="52" height="52"><span><b id="storeT"></b><small id="storeS"></small></span></a>
+ </div>
+ <p class="note" id="note"></p>
+ <p class="liens"><a id="decouvrir" href="/dailyblocks/"></a></p>
+</main>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search);
+ var EN=(q.get("l")||navigator.language||"fr").slice(0,2).toLowerCase()!=="fr";
+ var T=function(fr,en){return EN?en:fr};
+ document.documentElement.lang=EN?"en":"fr";
+ var s=q.get("s")||"",p=Math.max(0,parseInt(q.get("p"),10)||0),n=(q.get("n")||"").replace(/[^\p{L}\p{N} _.\-]/gu,"").trim().slice(0,16);
+ var ok=/^(bloc-\d{4}-\d{2}-\d{2}|libre-0\.\d{4,20})$/.test(s);
+ var qui=n||T("Un ami","A friend");
+ document.title=T("Daily Blocks : "+qui+" te défie !","Daily Blocks: "+qui+" challenges you!");
+ var $=function(i){return document.getElementById(i)};
+ $("av").textContent=n?n.charAt(0).toUpperCase():"⚔";
+ $("qui").innerHTML="";var sp=document.createElement("span");sp.textContent=qui;$("qui").appendChild(sp);$("qui").appendChild(document.createTextNode(" "+T("te défie !","challenges you!")));
+ $("lab").textContent=T("Score à battre","Score to beat");
+ $("sous").textContent=T("Mêmes pièces, même image cachée. Feras-tu mieux ?","Same pieces, same hidden picture. Can you do better?");
+ $("go").textContent=T("Relever le défi","Accept the challenge");
+ $("storeT").textContent=T("Pas encore le jeu ?","Don't have the game yet?");
+ $("storeS").textContent=T("Télécharge Daily Blocks, gratuit sur iPhone et iPad, puis reviens sur ce lien.","Get Daily Blocks, free on iPhone and iPad, then come back to this link.");
+ $("decouvrir").textContent=T("Découvrir Daily Blocks","Discover Daily Blocks");
+ if(EN){$("home").href="/dailyblocks/en/";$("decouvrir").href="/dailyblocks/en/"}
+ // le score défile jusqu'au total
+ var el=$("score"),fmt=new Intl.NumberFormat(EN?"en-US":"fr-FR"),t0=null,dur=900;
+ var red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(red||!p){el.textContent=fmt.format(p)}else{requestAnimationFrame(function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur);el.textContent=fmt.format(Math.round(p*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)})}
+ // petit plateau tiré du défi (toujours le même pour un même lien)
+ var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;var rnd=function(){h=(h*1103515245+12345)>>>0;return h/4294967296};
+ var C=["var(--r)","var(--y)","var(--b)","var(--g)","var(--v)"],m=$("mini");
+ for(var r=0;r<8;r++)for(var c=0;c<8;c++){var x=document.createElement("i");if(r>2&&rnd()<.25+r*.06){x.className="o";x.style.setProperty("--c",C[Math.floor(rnd()*5)])}m.appendChild(x)}
+ var store=$("store"),go=$("go");
+ if(!ok){go.style.display="none";$("lab").textContent="";el.textContent="";$("sous").textContent=T("Ce lien de défi n'est pas valide. Demande à ton ami de te le renvoyer.","This challenge link is not valid. Ask your friend to send it again.");store.classList.add("on");return}
+ var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ if(!ios){go.style.display="none";store.classList.add("on");$("note").textContent=T("Daily Blocks se joue sur iPhone et iPad : ouvre ce lien sur ton iPhone pour relever le défi.","Daily Blocks is played on iPhone and iPad: open this link on your iPhone to accept the challenge.");return}
+ go.href="dailyblocks://defi?s="+encodeURIComponent(s)+"&p="+p+"&n="+encodeURIComponent(n);
+ go.addEventListener("click",function(){setTimeout(function(){if(!document.hidden)store.classList.add("on")},1400)});
+})();
+</script></body></html>
