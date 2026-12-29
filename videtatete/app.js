@@ -56,8 +56,21 @@
   function toast(m) { var t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3400); }
 
   /* ---------- texte enrichi (gras, listes, liens) ---------- */
+  // retire les blocs techniques « ### {...} » que l'IA laisse parfois dans son texte
+  function propreTxt(s) {
+    s = String(s || ""); var out = "", i = 0;
+    while (i < s.length) {
+      var k = s.indexOf("###", i); if (k < 0) { out += s.slice(i); break; }
+      var j = k + 3; while (j < s.length && /\s/.test(s[j])) j++;
+      if (s[j] !== "{") { out += s.slice(i, j); i = j; continue; }
+      var d = 0, q = false, e = j;
+      for (; e < s.length; e++) { var c = s[e]; if (q) { if (c === "\\") e++; else if (c === '"') q = false; } else if (c === '"') q = true; else if (c === "{") d++; else if (c === "}") { d--; if (!d) break; } }
+      out += s.slice(i, k); i = e + 1;
+    }
+    return out.replace(/```(json)?/g, "").replace(/\n{3,}/g, "\n\n").trim();
+  }
   function md(s) {
-    var lines = esc(s).split("\n"), out = [], list = null, tab = null;
+    var lines = esc(propreTxt(s)).split("\n"), out = [], list = null, tab = null;
     function inl(x) {
       return x.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,;:!?)]|$)/g, "$1<i>$2</i>")
         .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
@@ -277,7 +290,7 @@
       if (j._s === 429) { S.chat.pop(); dump.value = txt; S.draft = txt; save(); renderChat(); toast(S.tok ? "Tu as utilisé tes messages du jour. Ils reviennent demain." : "Tu as utilisé tes messages du jour. Crée un compte (menu ☰) pour en avoir plus."); return; }
       if (j._s !== 200 || !j.reponse) throw new Error("ai");
       var ids = (j.ranger || []).map(function (r) { return addItem(r, S.conv); });
-      S.chat.push({ r: "ai", t: j.reponse, id: j.mid || null, got: ids, aide: !!j.aide, choix: (j.choix || []).slice(0, 4), doc: j.document || null, produits: j.produits || [], outil: j.outil || null, param: j.param || null, jeu: j.jeu || null, img: j.image_url || null });
+      S.chat.push({ r: "ai", t: propreTxt(j.reponse), id: j.mid || null, got: ids, aide: !!j.aide, choix: (j.choix || []).slice(0, 4), doc: j.document || null, produits: j.produits || [], outil: j.outil || null, param: j.param || null, jeu: j.jeu || null, img: j.image_url || null });
       if (S.chat.length > 60) S.chat = S.chat.slice(-60);
       if (j.plein) toast("Ta mémoire est pleine : certaines infos n'ont pas été gardées.");
       if (j.sante && S.tok && !(S.user && S.user.consent_sante)) toast("Les infos de santé ne sont gardées que si tu l'acceptes (menu ☰, Mon compte).");
@@ -673,7 +686,7 @@
       call("msgs", { conv: o.dataset.conv }).then(function (j) {
         if (!j.msgs) return toast("Discussion introuvable.");
         S.conv = o.dataset.conv;
-        S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: m.content, id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, produits: x.produits || [], aide: !!x.aide, img: x.image_url || null, param: x.param || null, jeu: x.jeu || null, outil: x.outil || null }; });
+        S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: me ? m.content : propreTxt(m.content), id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, produits: x.produits || [], aide: !!x.aide, img: x.image_url || null, param: x.param || null, jeu: x.jeu || null, outil: x.outil || null }; });
         save(); fermeMenu(); go("assistant");
       });
     }
