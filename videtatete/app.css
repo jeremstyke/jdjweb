@@ -1072,3 +1072,8 @@ body.vue-msg .bl.moi .voc-o i.on{background:#fff!important}
 body.vue-msg .bl.moi .voc-b{background:#fff!important;color:var(--iris)!important}
 body.vue-msg .bl.moi .voc-b svg{fill:var(--iris)!important}
 body.vue-msg .bl.moi .voc-d{color:rgba(255,255,255,.85)!important}
+.tg-rouge span{color:#FF3B30;font-weight:600;text-align:center;flex:1}
+/* feuilles : toujours sous la barre du navigateur, jamais cachées dessous */
+#msgNouv,#tirFeuille{top:var(--vvt,0px)!important;bottom:auto!important;height:var(--vvh,100dvh)!important}
+.mn-feuille{height:calc(100% - 10px)!important;max-height:calc(100% - 10px)!important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body.mn-ouvert{overflow:hidden}

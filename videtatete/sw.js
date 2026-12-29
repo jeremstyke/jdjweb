@@ -1,6 +1,6 @@
 /* Oyla : fonctionne hors ligne, et reçoit les notifications de la messagerie. */
-var C = "vtt-36";
-var FILES = ["./", "index.html", "app.css?v=29", "app.js?v=33", "cv.js?v=3", "langue.js?v=2", "outils.js?v=3", "qrpro.js?v=1", "sync.js?v=2", "chat.js?v=11", "installer.js?v=4", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo-96.png", "favicon-32.png"];
+var C = "vtt-37";
+var FILES = ["./", "index.html", "app.css?v=30", "app.js?v=34", "cv.js?v=3", "langue.js?v=2", "outils.js?v=3", "qrpro.js?v=1", "sync.js?v=2", "chat.js?v=12", "installer.js?v=4", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo-96.png", "favicon-32.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== C; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {

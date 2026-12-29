@@ -175,7 +175,7 @@
   }
   var nouvPhotoB64 = null;
   function photoNouvReset() { nouvPhotoB64 = null; var v = $("#nouvPhotoV"); if (v) { v.style.backgroundImage = ""; v.classList.remove("a"); } }
-  function feuilleNouv(ouvre) { var f = $("#msgNouv"); if (f) f.hidden = !ouvre; if (ouvre) { photoNouvReset(); etapeNouv(null); $("#nouvQui").value = ""; $("#nouvRes").innerHTML = ""; $("#nouvNom").value = ""; $("#nouvDesc").value = ""; $("#nouvH").value = ""; $("#nouvHbox").hidden = true; document.querySelectorAll("#nouvForm [data-vis]").forEach(function (x) { x.classList.toggle("on", x.dataset.vis === "prive"); }); $("#nouvVisAide").textContent = "Tu pourras changer ce choix plus tard."; } }
+  function feuilleNouv(ouvre) { var f = $("#msgNouv"); if (f) f.hidden = !ouvre; document.body.classList.toggle("mn-ouvert", !!ouvre); if (ouvre) { window.scrollTo(0, 0); photoNouvReset(); etapeNouv(null); $("#nouvQui").value = ""; $("#nouvRes").innerHTML = ""; $("#nouvNom").value = ""; $("#nouvDesc").value = ""; $("#nouvH").value = ""; $("#nouvHbox").hidden = true; document.querySelectorAll("#nouvForm [data-vis]").forEach(function (x) { x.classList.toggle("on", x.dataset.vis === "prive"); }); $("#nouvVisAide").textContent = "Tu pourras changer ce choix plus tard."; } }
   function creer(type) {
     var nom = "";
     if (type !== "duo" && !$("#nouvHbox").hidden && ($("#nouvH").value || "").length < 4) { $("#nouvH").focus(); V.toast("Un groupe public a besoin d'un @nom (4 caractères minimum)."); return; }
@@ -528,7 +528,7 @@
     var n = V.notifLigne ? (V.notifLigne().indexOf("activées") > 0 ? "Activées" : V.notifLigne().indexOf("bloquées") > 0 ? "Bloquées" : "") : "";
     return (j ? '<div class="tg-carte">' + (j.handle ? ligne("🔗", "#34AADC", "Partager mon lien", 'id="pfPartBtn" data-h="' + esc(j.handle) + '"', "@" + esc(j.handle)) : ligne("🔗", "#34AADC", "Choisir mon @nom", 'id="pfModif2"')) + "</div>" : "") +
       '<div class="tg-carte">' + ligne("🔔", "#FF3B30", "Notifications", "data-notif", n) + ligne("📲", "#5856D6", "Installer l'appli", "data-installer") + "</div>" +
-      '<div class="tg-carte">' + ligne("👤", "#8E8E93", "Mon compte", 'data-go="moi"') + '<a class="tg-l" href="confidentialite/"><i style="background:#34C759">' + window.OYI["🔒"] + '</i><span>Confidentialité</span><em>›</em></a></div>';
+      '<div class="tg-carte">' + ligne("👤", "#8E8E93", "Mon compte", 'data-go="moi"') + '<a class="tg-l" href="confidentialite/"><i style="background:#34C759">' + window.OYI["🔒"] + '</i><span>Confidentialité</span><em>›</em></a></div>' + '<div class="tg-carte"><button type="button" class="tg-l tg-rouge" id="pfDeco"><span>Se déconnecter</span></button></div>';
   }
   function enregistrerProfil() {
     var nom = $("#pfNom").value.trim(); if (nom.length < 2) { V.toast("Ton nom : au moins 2 lettres."); return; }
@@ -597,6 +597,7 @@
     if ((b = t.closest("[data-st]"))) { $("#pfSt").value = b.dataset.st; document.querySelectorAll("[data-st]").forEach(function (x) { x.classList.toggle("on", x === b); }); return; }
     if (t.id === "pfOk") { enregistrerProfil(); return; }
     if (t.closest("#pfModif") || t.closest("#pfModif2")) { if (pfEdit) enregistrerProfil(); else { pfEdit = true; vueProfil(); } return; }
+    if (t.closest("#pfDeco")) { if (confirm("Te déconnecter de Oyla sur cet appareil ?")) V.call("logout").then(function () { V.deco(); }, function () { V.deco(); }); return; }
     if (t.id === "pfPartBtn") { partagerMoi(t.dataset.h); return; }
     if (t.id === "pfPhotoX") { appel("profil_set", { avatar: null }).then(function () { V.toast("Photo retirée."); vueProfil(); chargeListe(); }); return; }
     // un toucher sur un message ouvre son menu (réactions, répondre...)
@@ -649,11 +650,11 @@
   V.tirage = function () {
     if (!V.S.tok) { V.go("moi"); V.toast("Crée ton compte pour faire un tirage avec tes amis."); return; }
     tirSel = {}; tirExtra = {}; ["#tirNom", "#tirBudget", "#tirDate", "#tirMot", "#tirQui"].forEach(function (k) { $(k).value = ""; }); $("#tirRes").innerHTML = ""; $("#tirMoi").checked = true;
-    $("#tirFeuille").hidden = false; tirMaj();
+    $("#tirFeuille").hidden = false; document.body.classList.add("mn-ouvert"); window.scrollTo(0, 0); tirMaj();
   };
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t.closest || !t.closest("#tirFeuille")) return;
-    if (t.closest("[data-tirx]")) { $("#tirFeuille").hidden = true; return; }
+    if (t.closest("[data-tirx]")) { $("#tirFeuille").hidden = true; document.body.classList.remove("mn-ouvert"); return; }
     var a = t.closest("[data-tiradd]"); if (a) { tirExtra[a.dataset.tiradd] = { id: a.dataset.tiradd, nom: a.dataset.nom, avatar: a.dataset.av || null }; tirSel[a.dataset.tiradd] = true; $("#tirQui").value = ""; $("#tirRes").innerHTML = ""; tirMaj(); return; }
     if (t.id === "tirGo") {
       var ids = Object.keys(tirSel).filter(function (k) { return tirSel[k]; }), n = ids.length + ($("#tirMoi").checked ? 1 : 0);
@@ -662,7 +663,7 @@
       appel("tirage_creer", { nom: $("#tirNom").value, budget: $("#tirBudget").value, date: $("#tirDate").value, mot: $("#tirMot").value, ids: ids, moi: $("#tirMoi").checked }).then(function (j) {
         t.disabled = false; t.textContent = "Lancer";
         if (!j.id) { V.toast(j.error === "quota" ? "Trop de tirages aujourd'hui, réessaie demain." : "Le tirage n'a pas marché, réessaie."); return; }
-        $("#tirFeuille").hidden = true; V.toast("Tirage fait ! Chacun a reçu son tirage en message privé. 🎁"); chargeListe(); V.go("messages");
+        $("#tirFeuille").hidden = true; document.body.classList.remove("mn-ouvert"); V.toast("Tirage fait ! Chacun a reçu son tirage en message privé. 🎁"); chargeListe(); V.go("messages");
       });
     }
   });

@@ -52,7 +52,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; if (r.status === 401 && S.tok) deco(true); return j; }); });
   }
 
-  window.VTT = { zone: zone,  iaNouvelle: function () { nouvelle(); }, iaOuvrir: function (id) { iaOuvrir(id); }, iaTitre: function () { iaTitre(); }, call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); }, save: function () { save(); }, cur: function () { return cur; } };
+  window.VTT = { zone: zone, deco: function () { deco(); },  iaNouvelle: function () { nouvelle(); }, iaOuvrir: function (id) { iaOuvrir(id); }, iaTitre: function () { iaTitre(); }, call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); }, save: function () { save(); }, cur: function () { return cur; } };
   Object.defineProperty(window.VTT, "S", { get: function () { return S; } });
   var toastT;
   function toast(m) { var t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3400); }
@@ -969,7 +969,9 @@
     call2("cle_nouvelle").then(function (j) { if (!j.cle) return toast("Impossible, réessaie."); montrerCle(j.cle, function () { renderMoi(); toast("Ta nouvelle clé est active."); }); });
   });
   function appareil() { var u = navigator.userAgent; return (/iPhone|iPad/.test(u) ? "iPhone ou iPad" : /Android/.test(u) ? "Android" : /Mac/.test(u) ? "Mac" : /Windows/.test(u) ? "PC Windows" : "Navigateur") + (window.matchMedia("(display-mode: standalone)").matches ? " (appli)" : ""); }
-  function deco(silencieux) { S.tok = ""; S.user = null; S.since = ""; S.convs = []; save(); if (!silencieux) toast("Tu es déconnecté. Ce qui est sur cet appareil reste."); else toast("Ta session a expiré, reconnecte-toi (menu ☰, Mon compte)."); render(); }
+  function deco(silencieux) { S.tok = ""; S.user = null; S.since = ""; S.convs = []; save();
+    try { ["vtt.salons", "vtt.msgs", "vtt.pins1", "vtt.lienH", "vtt.invite", "vtt.bienvenue"].forEach(function (k) { localStorage.removeItem(k); }); } catch (x) { /* rien */ }
+    if (!silencieux) { location.replace(location.pathname); return; } if (!silencieux) toast("Tu es déconnecté. Ce qui est sur cet appareil reste."); else toast("Ta session a expiré, reconnecte-toi dans Réglages, Mon compte."); render(); }
 
   var moiInfo = null;
   function renderMoi() {
