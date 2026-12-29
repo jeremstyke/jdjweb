@@ -930,3 +930,12 @@ body.vue-msg #v-profil .wa-tete{background:rgba(242,241,246,.92)}
 /* iPhone : pas de zoom quand on touche un champ */
 body.vue-msg input,body.vue-msg textarea,body.vue-msg select{font-size:16px!important}
 body.vue-msg #v-assistant #dump{line-height:1.35;padding:11px 16px!important}
+
+/* conversation fixe à la taille visible de l'écran : le clavier ne fait plus bouger l'appli */
+body.vue-fixe{position:fixed;left:0;right:0;top:0;bottom:0;overflow:hidden}
+body.vue-fixe #v-salon .slpad,body.vue-fixe #v-assistant .chatpad{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh);min-height:0!important;display:flex;flex-direction:column;box-sizing:border-box;padding:0 8px;max-width:none;margin:0}
+body.vue-fixe .sl-tete{position:relative!important;top:auto!important;flex:none}
+body.vue-fixe #slEp{flex:none}
+body.vue-fixe #slPanneau:not([hidden]){flex:1 1 auto;overflow-y:auto;min-height:0}
+body.vue-fixe #slFil,body.vue-fixe #chat{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body.vue-fixe .sl-bas,body.vue-fixe #v-assistant .compose{position:relative!important;bottom:auto!important;flex:none}

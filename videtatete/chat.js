@@ -224,7 +224,7 @@
       if (tout) { var anc = garder ? msgs.filter(function (m) { return j.msgs.length && m.id < j.msgs[0].id && !m.envoi; }) : []; msgs = anc.concat(j.msgs); plusAnciens = garder && anc.length ? plusAnciens : !!j.plus; }
       else msgs = msgs.concat(nouv);
       if (msgs.length) dernier = Math.max(dernier, msgs[msgs.length - 1].id);
-      var enBas = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 160;
+      var zz = V.zone(), enBas = zz.scrollTop + zz.clientHeight > zz.scrollHeight - 160;
       if (tout || nouv.length) dessine(garder ? enBas : (tout || nouv.length > 0));
       if (nouv.some(function (m) { return m.ia; })) { var el = $("#slSous"); el.classList.remove("ecrit"); el.textContent = sousTitre(); }
       if (dernier && !document.hidden) appel("lu", { salon: id, id: dernier });
@@ -243,11 +243,11 @@
     $("#slCompose").hidden = !peut; $("#slLecture").hidden = peut;
   }
   function anciens() {
-    if (!msgs.length) return; var id = cour, h0 = document.documentElement.scrollHeight;
+    if (!msgs.length) return; var id = cour, zz = V.zone(), h0 = zz.scrollHeight;
     appel("msgs", { salon: id, avant: msgs[0].id }).then(function (j) {
       if (id !== cour || !j.msgs) return;
       msgs = j.msgs.concat(msgs); plusAnciens = !!j.plus; dessine(false);
-      window.scrollTo({ top: document.documentElement.scrollHeight - h0 + window.scrollY });
+      zz.scrollTop = zz.scrollHeight - h0 + zz.scrollTop;
     });
   }
   function coches(m) {
@@ -290,7 +290,7 @@
     });
     f.innerHTML = h;
     var bls = f.querySelectorAll(".bl"); for (var k = 0; k < bls.length; k++) { var nx = bls[k].nextElementSibling; if (!nx || !nx.classList.contains("bl") || !nx.classList.contains("suite")) bls[k].classList.add("fin"); }
-    if (bas) setTimeout(function () { window.scrollTo({ top: document.documentElement.scrollHeight }); }, 20);
+    if (bas) setTimeout(function () { var zz = V.zone(); zz.scrollTop = zz.scrollHeight; }, 20);
   }
   var vocA = null, vocEl = null;
   function vocJoue(el) {

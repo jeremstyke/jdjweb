@@ -50,7 +50,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; if (r.status === 401 && S.tok) deco(true); return j; }); });
   }
 
-  window.VTT = { iaNouvelle: function () { nouvelle(); }, iaOuvrir: function (id) { iaOuvrir(id); }, iaTitre: function () { iaTitre(); }, call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); }, save: function () { save(); }, cur: function () { return cur; } };
+  window.VTT = { zone: zone,  iaNouvelle: function () { nouvelle(); }, iaOuvrir: function (id) { iaOuvrir(id); }, iaTitre: function () { iaTitre(); }, call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); }, save: function () { save(); }, cur: function () { return cur; } };
   Object.defineProperty(window.VTT, "S", { get: function () { return S; } });
   var toastT;
   function toast(m) { var t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3400); }
@@ -162,7 +162,7 @@
   function go(v, push) {
     if (!document.getElementById("v-" + v)) v = "assistant";
     cur = v;
-    document.body.classList.toggle("vue-msg", v === "messages" || v === "salon" || v === "assistant"); document.body.classList.toggle("vue-tabs", v === "messages" || v === "profil"); document.body.classList.toggle("vue-msg", ["messages", "salon", "assistant", "profil"].indexOf(v) >= 0);
+    document.body.classList.toggle("vue-msg", v === "messages" || v === "salon" || v === "assistant"); document.body.classList.toggle("vue-tabs", v === "messages" || v === "profil"); document.body.classList.toggle("vue-fixe", v === "salon" || v === "assistant"); document.body.classList.toggle("vue-msg", ["messages", "salon", "assistant", "profil"].indexOf(v) >= 0);
     $$(".view").forEach(function (el) { el.hidden = el.dataset.view !== v; });
     var tab = TAB[v] || v;
     $$(".tabs button").forEach(function (b) { if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
@@ -178,7 +178,11 @@
     if (v === "outil" && window.VTT.outilVue) window.VTT.outilVue();
     if (push !== false && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
     if (v !== "assistant") window.scrollTo(0, 0); else bas(true);
+    vvMaj();
   }
+  function vvMaj() { var w = window.visualViewport, st = document.documentElement.style; if (!w) return; st.setProperty("--vvh", w.height + "px"); st.setProperty("--vvt", w.offsetTop + "px"); }
+  if (window.visualViewport) { window.visualViewport.addEventListener("resize", function () { var z = document.body.classList.contains("vue-fixe") ? zone() : null, b = z && z.scrollHeight - z.scrollTop - z.clientHeight < 80; vvMaj(); if (b) z.scrollTop = z.scrollHeight; }); window.visualViewport.addEventListener("scroll", vvMaj); }
+  document.addEventListener("focusin", function () { if (document.body.classList.contains("vue-fixe")) setTimeout(function () { window.scrollTo(0, 0); vvMaj(); }, 50); });
   window.addEventListener("popstate", function () { if (/^#i=/.test(location.hash)) return; go((location.hash || "#messages").slice(1), false); });
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
@@ -231,9 +235,11 @@
     L.forEach(function (m, k) { if (m.outil === "quiz" && m.jeu) quizRender(k); });
   }
   // tout en bas de la page (la zone de saisie reste collée en bas, rien n'est caché dessous)
-  function bas(now) { setTimeout(function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: now ? "auto" : "smooth" }); }, 30); }
+  // zone qui défile : le fil de la conversation (appli fixe, le clavier ne fait rien bouger) ou la page
+  function zone() { var b = document.body; if (b.classList.contains("vue-fixe")) return cur === "salon" ? $("#slFil") : $("#chat"); return document.scrollingElement || document.documentElement; }
+  function bas(now) { setTimeout(function () { var z = zone(); z.scrollTo({ top: z.scrollHeight, behavior: now ? "auto" : "smooth" }); }, 30); }
   // début de la dernière réponse en haut de l'écran : on lit la réponse depuis son début, sans avoir à remonter ni redescendre
-  function debutReponse() { setTimeout(function () { var L = chat.querySelectorAll(".msg.ai"), m = L[L.length - 1]; if (!m) return bas(); var y = m.getBoundingClientRect().top + window.scrollY - ($(".top") ? $(".top").offsetHeight : 0) - 12; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }, 40); }
+  function debutReponse() { setTimeout(function () { var L = chat.querySelectorAll(".msg.ai"), m = L[L.length - 1]; if (!m) return bas(); var z = zone(), y = z === chat ? m.offsetTop - chat.offsetTop - 12 : m.getBoundingClientRect().top + window.scrollY - 12; z.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }, 40); }
 
   chat.addEventListener("click", function (e) {
     var c = e.target.closest("[data-chip]");
