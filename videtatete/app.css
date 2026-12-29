@@ -861,7 +861,7 @@ body.vue-msg{overscroll-behavior-y:none}
 .voc-d{font-size:12px;color:var(--soft);flex:none}
 .bl.moi .voc-b{background:var(--iris)}
 /* conversation avec l'IA : rien d'autre que la conversation */
-body.vue-msg #v-assistant .accueil-props,body.vue-msg #v-assistant #plusBtn,body.vue-msg #v-assistant #feuille,body.vue-msg #v-assistant #fineTxt{display:none!important}
+body.vue-msg #v-assistant .accueil-props,body.vue-msg #v-assistant #fineTxt{display:none!important}
 body.vue-msg #v-assistant .compose{position:sticky;bottom:0;display:flex;align-items:flex-end;gap:8px;padding:6px 0 max(10px,env(safe-area-inset-bottom));border:0;box-shadow:none;margin:0}
 body.vue-msg #v-assistant #dump{flex:1;min-width:0;min-height:44px;max-height:140px;border:0;border-radius:24px;padding:11px 16px;font-size:16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1);resize:none}
 body.vue-msg #v-assistant .compose .row{display:flex;gap:8px;margin:0;flex:none}
@@ -939,3 +939,15 @@ body.vue-fixe #slEp{flex:none}
 body.vue-fixe #slPanneau:not([hidden]){flex:1 1 auto;overflow-y:auto;min-height:0}
 body.vue-fixe #slFil,body.vue-fixe #chat{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 body.vue-fixe .sl-bas,body.vue-fixe #v-assistant .compose{position:relative!important;bottom:auto!important;flex:none}
+
+/* bouton + de la conversation IA (outils), à gauche comme le trombone des conversations */
+body.vue-msg #v-assistant .compose .row{display:contents}
+body.vue-msg #v-assistant #plusBtn{order:-1;flex:none;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.95);border:0;color:#6C6880;box-shadow:0 1px 4px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center}
+body.vue-msg #v-assistant #plusBtn.on{transform:rotate(45deg);color:var(--iris)}
+body.vue-msg #v-assistant #micBtn,body.vue-msg #v-assistant #sendBtn{flex:none}
+body.vue-msg #v-assistant #feuille:not([hidden]){display:block;position:absolute;left:0;right:0;bottom:calc(100% + 6px);background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(36,31,58,.18);padding:8px;z-index:6}
+body.vue-msg #v-assistant #feuille .lab{display:none}
+body.vue-msg #v-assistant #props{display:flex;flex-direction:column;gap:2px}
+body.vue-msg #v-assistant #props .prop{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:12px 10px;border-radius:12px;font-size:16px;font-weight:600;color:var(--ink)}
+body.vue-msg #v-assistant #props .prop:active{background:#F3F0FB}
+body.vue-msg #v-assistant #props .prop span{font-size:22px;width:28px;text-align:center}
