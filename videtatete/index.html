@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=26">
+<link rel="stylesheet" href="app.css?v=27">
 </head>
 <body>
 <div class="app" id="app">
@@ -316,6 +316,22 @@
   </main>
 
   <!-- MESSAGES : accueil de l'appli -->
+  <main class="view" id="v-bienvenue" data-view="bienvenue" hidden>
+    <div class="bv">
+      <img class="bv-logo" src="icon-192.png" width="104" height="104" alt="">
+      <h1>Vide ta tête</h1>
+      <p class="bv-sous">Discute avec tes amis, tes groupes et l'IA. Simple et gratuit.</p>
+      <div class="bv-btns">
+        <button type="button" class="bv-b bv-site" id="bvSite">Continuer sur le site</button>
+        <div class="bv-stores" id="bvStores">
+          <button type="button" class="bv-b bv-app" id="bvIos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z" fill="currentColor"/></svg><span><small>Installer sur</small>iPhone</span></button>
+          <button type="button" class="bv-b bv-app" id="bvAndroid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10v8a1 1 0 0 1-1 1h-1v3a1 1 0 0 1-2 0v-3h-2v3a1 1 0 0 1-2 0v-3H8a1 1 0 0 1-1-1zM5 9.5a1 1 0 0 1 2 0v5a1 1 0 0 1-2 0zm12 0a1 1 0 0 1 2 0v5a1 1 0 0 1-2 0zM8.4 4.3l-.9-1.5.5-.3.9 1.5A6 6 0 0 1 12 3.3c1.1 0 2.2.3 3.1.7l.9-1.5.5.3-.9 1.5A5 5 0 0 1 17 8H7a5 5 0 0 1 1.4-3.7zM10 6a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2zm4 0a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2z" fill="currentColor"/></svg><span><small>Installer sur</small>Android</span></button>
+        </div>
+      </div>
+      <p class="bv-fin">Ensuite, tu crées ton compte en quelques secondes avec ton e-mail.</p>
+    </div>
+  </main>
+
   <main class="view" id="v-messages" data-view="messages" hidden>
     <div class="pad msgpad">
       <div class="wa-tete"><span class="tg-vide" aria-hidden="true"></span><h1>Messages</h1><button type="button" class="tg-rond" id="msgNouvBtn2" aria-label="Créer un groupe ou un canal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></button><button type="button" class="tg-rond bleu" id="msgNouvBtn" aria-label="Nouvelle conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h4l10-10-4-4L5 15z"/><path d="M13 7l4 4"/><path d="M4 4h7M4 4v7" opacity=".0"/></svg></button></div>
@@ -471,13 +487,13 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=30"></script>
+<script src="app.js?v=31"></script>
 <script src="cv.js?v=3"></script>
 <script src="langue.js?v=2"></script>
 <script src="outils.js?v=3"></script>
 <script src="qrpro.js?v=1"></script>
 <script src="sync.js?v=2"></script>
 <script src="chat.js?v=9"></script>
-<script src="installer.js?v=2"></script>
+<script src="installer.js?v=3"></script>
 </body>
 </html>

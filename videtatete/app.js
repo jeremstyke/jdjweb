@@ -162,7 +162,7 @@
   function go(v, push) {
     if (!document.getElementById("v-" + v)) v = "assistant";
     cur = v;
-    document.body.classList.toggle("vue-msg", v === "messages" || v === "salon" || v === "assistant"); document.body.classList.toggle("vue-tabs", v === "messages" || v === "profil"); document.body.classList.toggle("vue-fixe", v === "salon" || v === "assistant"); document.body.classList.toggle("vue-moi", v === "moi"); document.body.classList.toggle("vue-msg", ["messages", "salon", "assistant", "profil"].indexOf(v) >= 0);
+    document.body.classList.toggle("vue-msg", v === "messages" || v === "salon" || v === "assistant"); document.body.classList.toggle("vue-tabs", v === "messages" || v === "profil"); document.body.classList.toggle("vue-fixe", v === "salon" || v === "assistant"); document.body.classList.toggle("vue-moi", v === "moi" || v === "bienvenue"); document.body.classList.toggle("vue-msg", ["messages", "salon", "assistant", "profil"].indexOf(v) >= 0);
     $$(".view").forEach(function (el) { el.hidden = el.dataset.view !== v; });
     var tab = TAB[v] || v;
     $$(".tabs button").forEach(function (b) { if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
@@ -615,6 +615,7 @@
     ["🌍", "Apprendre une langue", "outil:langue"],
     ["🔳", "Créer un QR code", "va:qr"],
     ["📮", "Adresse mail jetable", "J'ai besoin d'une adresse mail jetable"],
+    ["🎁", "Faire un tirage au sort de cadeaux", "Je veux faire un tirage au sort de cadeaux (Père Noël secret)"],
     ["🧩", "Fabrique-moi un mini-outil", "Fabrique-moi un outil pour "]
   ];
   $("#props").innerHTML = PROPS.map(function (p, i) { return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("");
@@ -1143,7 +1144,15 @@
   }
   save(); renderEsp(); grow();
   var h0 = (location.hash || "").slice(1);
-  if (!ouvrirLien() && !/^(i=|@|s=)/.test(h0)) go(document.getElementById("v-" + h0) && ["salon", "invite", "partie", "partage", "outil", "projet"].indexOf(h0) < 0 ? h0 : "messages", false);
+  // premier écran : continuer sur le site, ou installer sur iPhone / Android, puis création du compte
+  var appliOuverte = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  var vuBienvenue = false; try { vuBienvenue = !!localStorage.getItem("vtt.bienvenue"); } catch (x) { /* rien */ }
+  if (appliOuverte) { $("#bvStores").hidden = true; $("#bvSite").textContent = "Créer mon compte"; $(".bv-fin").hidden = true; }
+  $("#bvSite").addEventListener("click", function () { try { localStorage.setItem("vtt.bienvenue", "1"); } catch (x) { /* rien */ } go("moi"); });
+  $("#bvIos").addEventListener("click", function () { if (window.VTT.installer) window.VTT.installer(null, "ios-safari"); });
+  $("#bvAndroid").addEventListener("click", function () { if (window.VTT.installer) window.VTT.installer(null, "and-chrome"); });
+  if (!S.tok && !vuBienvenue && !/^(i=|@|s=)/.test(h0)) { go("bienvenue", false); ouvrirLien(); }
+  else if (!ouvrirLien() && !/^(i=|@|s=)/.test(h0)) go(document.getElementById("v-" + h0) && ["salon", "invite", "partie", "partage", "outil", "projet"].indexOf(h0) < 0 ? h0 : "messages", false);
   window.addEventListener("hashchange", function () { ouvrirLien(); });
   rappelJour();
   if (S.tok) sync();

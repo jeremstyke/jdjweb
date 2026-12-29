@@ -114,14 +114,15 @@
     doigt.style.transform = "translate(120px,300px)"; doigt.style.opacity = "0";
     setTimeout(etape, 400);
   }
-  function installer(note) {
+  function installer(note, force) {
     var z = $("#insModal"); if (!z) { z = document.createElement("div"); z.id = "insModal"; z.className = "ins-modal"; document.body.appendChild(z); }
     clearTimeout(tAnim);
     if (installe) {
       z.innerHTML = '<div class="ins-bg" data-insx></div><div class="ins-boite"><button type="button" class="x" data-insx aria-label="Fermer">×</button><p class="ot">L\'appli est déjà installée 👍</p><p class="ap">Tu utilises Vide ta tête depuis ton écran d\'accueil.</p>' + (V.notifLigne ? V.notifLigne() : "") + "</div>";
       z.hidden = false; return;
     }
-    var sc = scene(nav);
+    var autre = force && force.slice(0, 3) !== nav.slice(0, 3), sc = scene(autre ? force : nav);
+    if (autre) note = force.slice(0, 3) === "ios" ? "Sur ton iPhone, ouvre jdjweb.app/videtatete dans Safari, puis suis ces étapes." : "Sur ton téléphone Android, ouvre jdjweb.app/videtatete dans Chrome, puis suis ces étapes.";
     z.innerHTML = '<div class="ins-bg" data-insx></div><div class="ins-boite" role="dialog" aria-modal="true" aria-labelledby="insT"><button type="button" class="x" data-insx aria-label="Fermer">×</button>' +
       '<p class="ot" id="insT">Installe Vide ta tête</p><p class="ap">' + (note || "Elle s'ouvre comme une vraie appli, en plein écran, avec tes notifications.") + "</p>" +
       (promptEv ? '<button type="button" class="btn main" id="insGo">📲 Installer maintenant</button><p class="ap petit">Ou fais-le à la main :</p>' : "") +

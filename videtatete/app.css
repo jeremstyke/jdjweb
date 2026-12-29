@@ -991,3 +991,23 @@ body.clavier .msg-tabs{display:none!important}
 #nouvForm .tg-lab{display:block;margin:18px 16px 6px!important;position:static}
 #nouvForm .tg-aide{margin:6px 16px 0}
 .mn-vis .tg-l span{flex:1 1 auto;min-width:0;max-width:none!important}
+
+/* premier écran */
+body.vue-moi .msg-tabs{display:none!important}
+#v-bienvenue{min-height:100dvh;background:linear-gradient(170deg,#7C3AED 0%,#5B21B6 55%,#3B1A86 100%);color:#fff}
+.bv{min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(32px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));max-width:440px;margin:0 auto}
+.bv-logo{border-radius:26px;box-shadow:0 14px 40px rgba(0,0,0,.3);margin-bottom:22px}
+.bv h1{font-size:34px;margin:0 0 8px;color:#fff;letter-spacing:-.5px}
+.bv-sous{font-size:17px;line-height:1.45;margin:0 0 36px;color:rgba(255,255,255,.85)}
+.bv-btns{width:100%;display:flex;flex-direction:column;gap:12px}
+.bv-b{border:0;font:inherit;cursor:pointer;border-radius:16px}
+.bv-site{background:#fff;color:#4C1D95;font-size:18px;font-weight:800;padding:17px}
+.bv-stores{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bv-stores[hidden]{display:none}
+.bv-app{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.35);color:#fff;padding:11px 12px;border:1px solid rgba(255,255,255,.18)}
+.bv-app svg{width:26px;height:26px;flex:none}
+.bv-app span{display:flex;flex-direction:column;align-items:flex-start;font-size:17px;font-weight:800;line-height:1.1}
+.bv-app small{font-size:11px;font-weight:600;opacity:.8}
+.bv-fin{margin:22px 0 0;font-size:14px;color:rgba(255,255,255,.7)}
+body.vue-moi #iosBar{display:none!important}
+#v-moi:has(#compteOff:not([hidden])) .reglages-page>.grp,#v-moi:has(#compteOff:not([hidden])) .reglages-page>.rows,#v-moi:has(#compteOff:not([hidden])) .reglages-page>.note,#v-moi:has(#compteOff:not([hidden])) #sessList{display:none!important}
