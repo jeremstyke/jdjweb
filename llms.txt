@@ -11,7 +11,7 @@
 - [Qui offre à qui](https://qui-offre-a-qui.fr/): tirage au sort de cadeaux (Père Noël secret, Secret Santa) par e-mail ou lien privé, avec exclusions et listes d'envies (langues : fr)
 - [QR Code Panda](https://jdjweb.app/qrcodepanda/): générateur de QR codes gratuit (lien, Wi-Fi, vCard, réseaux sociaux), QR codes dynamiques modifiables (langues : fr, en)
 - [Daily Blocks](https://jdjweb.app/dailyblocks/): jeu de puzzle de blocs gratuit pour iPhone et iPad, avec un défi du jour identique pour tous (langues : fr, en)
-- [Jetbox Mail](https://jdjweb.app/jetboxmail/): adresse e-mail jetable gratuite (en anglais), aussi en extension Chrome, bot Telegram et appli iPhone (langues : en)
+- [Jetbox Mail](https://jdjweb.app/jetboxmail/): appli iPhone d'adresse e-mail jetable gratuite (en anglais) (langues : en)
 
 ## Applis iPhone et iPad
 - [CVLibre](https://jeremstyke.github.io/apps/cvlibre/)
@@ -40,7 +40,7 @@
 - [Qui offre à qui](https://qui-offre-a-qui.fr/): gift draw (Secret Santa) by email or private link, with exclusions and wish lists (languages: fr)
 - [QR Code Panda](https://jdjweb.app/qrcodepanda/): free QR code generator (link, Wi-Fi, vCard, social networks) and editable dynamic QR codes (languages: fr, en)
 - [Daily Blocks](https://jdjweb.app/dailyblocks/): free block puzzle game for iPhone and iPad with a daily challenge, the same for everyone (languages: fr, en)
-- [Jetbox Mail](https://jdjweb.app/jetboxmail/): free disposable email address, also as a Chrome extension, Telegram bot and iPhone app (languages: en)
+- [Jetbox Mail](https://jdjweb.app/jetboxmail/): free disposable email app for iPhone (languages: en)
 
 ## Blog
 - [JDJWeb blog](https://jdjweb.app/en/blog/): in-depth guides on websites, iPhone apps, SEO and indie business.
