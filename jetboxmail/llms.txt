@@ -17,7 +17,6 @@
 - [Temp Mail Gmail: Plus Addresses, Dots and Real Alternatives](https://jdjweb.app/jetboxmail/guides/temp-mail-gmail/)
 - [Outlook Temp Mail: Aliases, Limits and Alternatives](https://jdjweb.app/jetboxmail/guides/temp-mail-outlook/)
 - [Temporary Email for Verification: Get Codes Without Your Inbox](https://jdjweb.app/jetboxmail/guides/temporary-email-for-verification/)
-- [Temporary Email to Send and Receive: What Is Possible](https://jdjweb.app/jetboxmail/guides/temporary-email-to-send-and-receive/)
 - [What Is Temp Mail? How a Disposable Email Works](https://jdjweb.app/jetboxmail/guides/what-is-temp-mail/)
 
 ## JDJWeb
