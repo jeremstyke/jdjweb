@@ -990,3 +990,4 @@ body.clavier .msg-tabs{display:none!important}
 .mn-vis .tg-l span,.mn-vis .tg-l span small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 #nouvForm .tg-lab{display:block;margin:18px 16px 6px!important;position:static}
 #nouvForm .tg-aide{margin:6px 16px 0}
+.mn-vis .tg-l span{flex:1 1 auto;min-width:0;max-width:none!important}
