@@ -166,11 +166,12 @@
   }
 
   /* ---------- nouvelle conversation ---------- */
-  function feuilleNouv(ouvre) { var f = $("#msgNouv"); if (f) f.hidden = !ouvre; if (ouvre) { $("#nouvForm").hidden = true; } }
+  function feuilleNouv(ouvre) { var f = $("#msgNouv"); if (f) f.hidden = !ouvre; if (ouvre) { $("#nouvForm").hidden = true; $("#nouvNom").value = ""; $("#nouvH").value = ""; $("#nouvHbox").hidden = true; document.querySelectorAll("#nouvForm [data-vis]").forEach(function (x) { x.classList.toggle("on", x.dataset.vis === "prive"); }); $("#nouvVisAide").textContent = "Seules les personnes qui ont le lien d'invitation peuvent entrer."; } }
   function creer(type) {
     var nom = "";
+    if (type !== "duo" && !$("#nouvHbox").hidden && ($("#nouvH").value || "").length < 4) { $("#nouvH").focus(); V.toast("Un groupe public a besoin d'un @nom (4 caractères minimum)."); return; }
     if (type !== "duo") { nom = ($("#nouvNom").value || "").trim(); if (!nom) { $("#nouvNom").focus(); V.toast(type === "canal" ? "Donne un nom à ton canal." : "Donne un nom à ton groupe."); return; } }
-    appel("creer", { type: type, nom: nom, handle: type === "duo" ? "" : ($("#nouvH").value || ""), description: type === "canal" ? ($("#nouvDesc").value || "") : "" }).then(function (j) {
+    appel("creer", { type: type, nom: nom, handle: type === "duo" || $("#nouvHbox").hidden ? "" : ($("#nouvH").value || ""), description: type === "canal" ? ($("#nouvDesc").value || "") : "" }).then(function (j) {
       if (!j.id) { V.toast(j.error === "quota" ? "Trop de conversations créées aujourd'hui." : j.error === "pris" ? "Ce @nom est déjà pris." : j.error === "handle" ? "@nom : 4 à 30 caractères, lettres sans accent, chiffres ou _." : "Création impossible, réessaie."); return; }
       feuilleNouv(false); ouvrir(j.id, true);
     });
@@ -233,7 +234,7 @@
   function enTete() {
     if (!info) return; var s = info.salon, o = autreDuo();
     $("#slNom").textContent = s.type === "duo" ? (o ? o.nom : "En attente de ton ami") : s.nom;
-    $("#slAv").innerHTML = s.type === "duo" ? av(o ? o.nom : "?", o && o.avatar) : av(s.nom, s.avatar, s.type);
+    $("#slAv").innerHTML = s.type === "duo" ? (o ? av(o.nom, o.avatar) : '<span class="av" style="background:#B9B3CC">👤</span>') : av(s.nom, s.avatar, s.type);
     if (!$("#slSous").classList.contains("ecrit")) $("#slSous").textContent = sousTitre();
     var ep = $("#slEp"); ep.hidden = !s.epingle; if (s.epingle) { ep.dataset.id = s.epingle.id; $("#slEpT").textContent = s.epingle.texte; }
     var peut = s.type !== "canal" || s.role === "admin";
@@ -448,7 +449,7 @@
     if (!groupe) { var o = autreDuo(); if (o) { profil(o.id); return; } inviter(); return; }
     p.innerHTML = '<div class="sl-inv"><div class="pf-tete">' + av(s.nom, s.avatar, s.type, "grand") + '<p class="ot">' + esc(s.nom) + "</p>" + (s.public && s.handle ? '<p class="ap">@' + esc(s.handle) + "</p>" : "") + "</div>" + (s.description ? '<p class="ap">' + esc(s.description) + "</p>" : "") +
       (adm ? '<details class="pf-reg"><summary>Modifier ' + (s.type === "canal" ? "le canal" : "le groupe") + '</summary><label class="cv-f"><span>Photo</span><input type="file" accept="image/*" id="slPhoto"></label><label class="cv-f"><span>Nom</span><input id="slRen" maxlength="60" value="' + esc(s.nom || "") + '"></label><label class="cv-f"><span>Description</span><textarea id="slDesc" rows="2" maxlength="300">' + esc(s.description || "") + '</textarea></label>' +
-        '<label class="cv-f"><span>Lien perso (@nom)</span><span class="pf-at"><b>@</b><input id="slHandle" maxlength="30" placeholder="recettes_rapides" value="' + esc(s.handle || "") + '" autocapitalize="off" autocorrect="off" spellcheck="false"></span></label><p class="ap petit">Avec un @nom, ' + (s.type === "canal" ? "ton canal est public : tout le monde peut le trouver et s'abonner." : "ton groupe est public : tout le monde peut le trouver et le rejoindre.") + " Laisse vide pour le garder privé.</p>" +
+        '<div class="seg"><button type="button" data-vis="prive"' + (s.handle ? "" : ' class="on"') + '>🔒 Privé</button><button type="button" data-vis="public"' + (s.handle ? ' class="on"' : "") + '>🌍 Public</button></div><p class="ap petit" id="slVisAide">' + (s.handle ? "Tout le monde peut le trouver avec son @nom." : "Seules les personnes qui ont le lien d'invitation peuvent entrer.") + '</p><span class="pf-at" id="slHbox"' + (s.handle ? "" : " hidden") + '><b>@</b><input id="slHandle" maxlength="30" placeholder="nom_public" value="' + esc(s.handle || "") + '" autocapitalize="off" autocorrect="off" spellcheck="false"></span>' +
         '<button type="button" class="btn main petit" id="slRenOk">Enregistrer</button><button type="button" class="lien" id="slNouvLien">Créer un nouveau lien d\'invitation (l\'ancien ne marchera plus)</button></details>' : "") +
       (s.invite ? '<button type="button" class="btn main" id="slInv">' + (s.handle ? "Partager le lien @" + esc(s.handle) : "Inviter avec un lien") + "</button>" : "") +
       '<p class="lab">' + (s.type === "canal" ? "Abonnés" : "Membres") + " (" + info.membres.length + ')</p><ul class="sl-mb">' + info.membres.map(function (m) {
@@ -461,7 +462,7 @@
     if ($("#slRenOk")) $("#slRenOk").onclick = function () {
       var n = $("#slRen").value.trim(); if (!n) return;
       var f = $("#slPhoto").files[0], go = function (b64) {
-        appel("modifier", { salon: cour, nom: n, description: $("#slDesc").value, handle: $("#slHandle").value, avatar: b64 }).then(function (j) {
+        appel("modifier", { salon: cour, nom: n, description: $("#slDesc").value, handle: $("#slHbox").hidden ? "" : $("#slHandle").value, avatar: b64 }).then(function (j) {
           if (j.error === "handle") { V.toast("@nom : 4 à 30 caractères, lettres sans accent, chiffres ou _."); return; } if (j.error === "pris") { V.toast("Ce @nom est déjà pris."); return; }
           V.toast("Enregistré."); p.hidden = true; charge(true, false, true);
         });
@@ -488,29 +489,40 @@
   }
 
   /* ---------- mon profil (page) ---------- */
+  var pfEdit = false;
+  function ligne(ico, coul, txt, attrs, droite) { return '<button type="button" class="tg-l" ' + attrs + '><i style="background:' + coul + '">' + ico + "</i><span>" + txt + "</span>" + (droite ? "<small>" + droite + "</small>" : "") + '<em>›</em></button>'; }
   function vueProfil() {
     var z = $("#pfZone"); if (!z) return;
-    if (!V.S.tok) { z.innerHTML = '<div class="msg-vide"><p><b>Crée ton compte</b></p><p>Pour avoir un profil et discuter avec tes amis.</p><button type="button" class="btn main" data-go="moi">Créer mon compte gratuit</button></div>'; return; }
-    z.innerHTML = '<p class="sl-charge">Chargement...</p>';
+    if (!V.S.tok) { z.innerHTML = '<div class="tg-carte pf-vide"><p><b>Crée ton compte</b></p><p>Pour avoir un profil et discuter avec tes amis.</p><button type="button" class="btn main" data-go="moi">Créer mon compte gratuit</button></div>' + listeReglages(null); return; }
     appel("profil").then(function (j) {
       if (j._s === 401) { z.innerHTML = '<p class="sl-vide">Reconnecte-toi.</p>'; return; }
       var st = j.statut || "";
-      z.innerHTML = '<div class="pf-tete">' + av(j.pseudo || "?", j.avatar, null, "grand") + '<label class="btn ghost petit pf-ph">📷 Changer la photo<input type="file" accept="image/*" id="pfPhoto" hidden></label>' + (j.avatar ? '<button type="button" class="lien" id="pfPhotoX">Retirer la photo</button>' : "") + "</div>" +
-        '<label class="cv-f"><span>Ton nom</span><input id="pfNom" maxlength="30" value="' + esc(j.pseudo || "") + '" placeholder="Ton prénom ou ton pseudo"></label>' +
-        '<label class="cv-f"><span>Ton @nom (ton lien perso)</span><span class="pf-at"><b>@</b><input id="pfH" maxlength="30" value="' + esc(j.handle || "") + '" placeholder="jeremy" autocapitalize="off" autocorrect="off" spellcheck="false"></span></label><p class="pf-ok" id="pfHok">' + (j.handle ? "Ton lien : " + esc(LIENS.replace(/^https:\/\//, "")) + "/@" + esc(j.handle) : "4 à 30 caractères : lettres sans accent, chiffres ou _") + "</p>" +
-        (j.handle ? '<button type="button" class="btn main" id="pfPartBtn" data-h="' + esc(j.handle) + '">Partager mon lien</button>' : "") +
-        '<p class="lab">Ton statut</p><div class="pf-chips">' + STATUTS.map(function (x) { return '<button type="button" class="chip' + (x === st ? " on" : "") + '" data-st="' + esc(x) + '">' + esc(x) + "</button>"; }).join("") + '</div><label class="cv-f"><span>Ou écris le tien</span><input id="pfSt" maxlength="80" value="' + esc(st) + '" placeholder="Exemple : 🎂 C\'est mon anniversaire"></label>' +
-        '<label class="cv-f"><span>À propos de toi</span><textarea id="pfBio" rows="3" maxlength="300" placeholder="Quelques mots sur toi">' + esc(j.bio || "") + "</textarea></label>" +
-        '<label class="pf-sw"><input type="checkbox" id="pfTrouv"' + (j.trouvable ? " checked" : "") + "><span>On peut me trouver avec mon nom</span></label>" +
-        '<button type="button" class="btn main" id="pfOk">Enregistrer</button>' +
-        '<p class="lab">Plus</p><div class="pf-plus"><button type="button" data-go="assistant">✨ Discuter avec l\'IA</button><button type="button" data-go="espace">🗂️ Mon espace (tâches, agenda, outils...)</button><button type="button" data-go="moi">👤 Mon compte</button><a href="confidentialite/">🔒 Confidentialité</a></div>' +
-        '<p class="lab">Sur ton téléphone</p><div class="pf-app">' + (V.notifLigne ? V.notifLigne() : "") + '<button type="button" class="btn ghost" data-installer>📲 Installer l\'appli sur mon écran d\'accueil</button></div>';
+      var tete = '<div class="pf-haut">' + (pfEdit ? '<label class="pf-phb">' + av(j.pseudo || "?", j.avatar, null, "grand") + '<span>Changer la photo</span><input type="file" accept="image/*" id="pfPhoto" hidden></label>' : av(j.pseudo || "?", j.avatar, null, "grand")) +
+        (pfEdit ? "" : '<p class="pf-nom">' + esc(j.pseudo || "Sans nom") + "</p><p class=\"pf-sous\">" + (j.handle ? "@" + esc(j.handle) : "") + (j.handle && st ? " · " : "") + esc(st) + "</p>") + "</div>";
+      if (pfEdit) {
+        z.innerHTML = tete +
+          '<div class="tg-carte"><input id="pfNom" class="tg-in" maxlength="30" value="' + esc(j.pseudo || "") + '" placeholder="Ton nom"><span class="pf-at tg-in"><b>@</b><input id="pfH" maxlength="30" value="' + esc(j.handle || "") + '" placeholder="ton_nom" autocapitalize="off" autocorrect="off" spellcheck="false"></span></div>' +
+          '<p class="tg-aide" id="pfHok">' + (j.handle ? "Ton lien : " + esc(LIENS.replace(/^https:\/\//, "")) + "/@" + esc(j.handle) : "Ton @nom te donne un lien perso. 4 à 30 caractères : lettres sans accent, chiffres ou _") + "</p>" +
+          '<p class="tg-lab">Statut</p><div class="tg-carte pf-chips">' + STATUTS.map(function (x) { return '<button type="button" class="chip' + (x === st ? " on" : "") + '" data-st="' + esc(x) + '">' + esc(x) + "</button>"; }).join("") + '<input id="pfSt" class="tg-in" maxlength="80" value="' + esc(st) + '" placeholder="Ou écris le tien"></div>' +
+          '<p class="tg-lab">À propos</p><div class="tg-carte"><textarea id="pfBio" class="tg-in" rows="3" maxlength="300" placeholder="Quelques mots sur toi">' + esc(j.bio || "") + "</textarea></div>" +
+          '<div class="tg-carte"><label class="tg-l sw"><span>On peut me trouver avec mon nom</span><input type="checkbox" id="pfTrouv"' + (j.trouvable ? " checked" : "") + "></label></div>" +
+          (j.avatar ? '<div class="tg-carte"><button type="button" class="tg-l rouge" id="pfPhotoX"><span>Retirer la photo</span></button></div>' : "");
+      } else {
+        z.innerHTML = tete + listeReglages(j);
+      }
+      $("#pfModif").textContent = pfEdit ? "OK" : "Modifier";
     });
+  }
+  function listeReglages(j) {
+    var n = V.notifLigne ? (V.notifLigne().indexOf("activées") > 0 ? "Activées" : V.notifLigne().indexOf("bloquées") > 0 ? "Bloquées" : "") : "";
+    return (j ? '<div class="tg-carte">' + (j.handle ? ligne("🔗", "#34AADC", "Partager mon lien", 'id="pfPartBtn" data-h="' + esc(j.handle) + '"', "@" + esc(j.handle)) : ligne("🔗", "#34AADC", "Choisir mon @nom", 'id="pfModif2"')) + "</div>" : "") +
+      '<div class="tg-carte">' + ligne("🔔", "#FF3B30", "Notifications", "data-notif", n) + ligne("📲", "#5856D6", "Installer l'appli", "data-installer") + "</div>" +
+      '<div class="tg-carte">' + ligne("🗂️", "#FF9500", "Mon espace", 'data-go="espace"', "tâches, agenda, outils") + ligne("👤", "#8E8E93", "Mon compte", 'data-go="moi"') + '<a class="tg-l" href="confidentialite/"><i style="background:#34C759">🔒</i><span>Confidentialité</span><em>›</em></a></div>';
   }
   function enregistrerProfil() {
     var nom = $("#pfNom").value.trim(); if (nom.length < 2) { V.toast("Ton nom : au moins 2 lettres."); return; }
     appel("profil_set", { pseudo: nom, handle: $("#pfH").value, statut: $("#pfSt").value, bio: $("#pfBio").value, trouvable: $("#pfTrouv").checked }).then(function (j) {
-      if (j.ok) { pseudo = j.pseudo; V.toast("Profil enregistré."); chargeListe(); vueProfil(); }
+      if (j.ok) { pseudo = j.pseudo; pfEdit = false; V.toast("Profil enregistré."); chargeListe(); vueProfil(); }
       else V.toast(j.error === "pris" ? "Ce @nom est déjà pris, choisis-en un autre." : j.error === "handle" ? "@nom : 4 à 30 caractères, lettres sans accent, chiffres ou _." : "Enregistrement impossible.");
     });
   }
@@ -525,7 +537,8 @@
     if (t.closest(".sl-tete [data-go=messages], .ia-tete [data-go=messages]")) { e.stopPropagation(); retour(); return; }
     if ((b = t.closest("[data-duo]"))) { duoAvec(b.dataset.duo); return; }
     if ((b = t.closest("[data-public]"))) { invitation(b.dataset.public); return; }
-    if ((b = t.closest("[data-onglet]"))) { if (b.dataset.onglet === "ia") { V.go("assistant"); return; } if (b.dataset.onglet === "profil") { if (!V.S.tok) { V.go("moi"); return; } V.go("profil"); return; } onglet = b.dataset.onglet; vueListe(); window.scrollTo({ top: 0 }); return; }
+    if ((b = t.closest("[data-onglet]"))) { if (b.dataset.onglet === "ia") { V.go("assistant"); return; } if (b.dataset.onglet === "profil") { pfEdit = false; V.go("profil"); document.querySelectorAll("[data-onglet]").forEach(function (x) { x.classList.toggle("on", x === b); }); return; }
+      if (V.cur() !== "messages") V.go("messages"); onglet = b.dataset.onglet; vueListe(); window.scrollTo({ top: 0 }); return; }
     if (t.closest("#msgNouvBtn2")) { if (!V.S.tok) { V.go("moi"); return; } feuilleNouv(true); $("#nouvForm").hidden = false; $("#nouvForm").dataset.type = "groupe"; $("#nouvDesc").hidden = true; $("#nouvNom").placeholder = "Nom du groupe"; $("#nouvNom").focus(); return; }
     if (t.closest("#msgNouvBtn")) { if (!V.S.tok) { V.go("moi"); V.toast("Crée ton compte pour discuter avec tes amis."); return; } feuilleNouv($("#msgNouv").hidden); if (!$("#msgNouv").hidden) $("#nouvQui").focus(); return; }
     if (t.closest("[data-menu]")) { $("#menuBtn").click(); return; }
@@ -533,6 +546,17 @@
     if (t.closest("[data-nouvx]")) { feuilleNouv(false); return; }
     if (t.closest("#msgMoi")) { if (!V.S.tok) { V.go("moi"); return; } V.go("profil"); return; }
     if ((b = t.closest("[data-nouv]"))) { var ty = b.dataset.nouv; if (ty === "duo") creer("duo"); else { $("#nouvForm").hidden = false; $("#nouvForm").dataset.type = ty; $("#nouvDesc").hidden = ty !== "canal"; $("#nouvNom").placeholder = ty === "canal" ? "Nom du canal" : "Nom du groupe"; $("#nouvNom").focus(); } return; }
+    if ((b = t.closest("[data-vis]"))) {
+      var pub = b.dataset.vis === "public", box = b.closest("#nouvForm") ? "nouv" : "sl";
+      b.parentNode.querySelectorAll("[data-vis]").forEach(function (x) { x.classList.toggle("on", x === b); });
+      var ty2 = box === "nouv" ? $("#nouvForm").dataset.type : (info && info.salon.type);
+      var aide = $("#" + box + "VisAide"); if (aide) aide.textContent = pub ? (ty2 === "canal" ? "Tout le monde peut trouver ton canal avec son @nom et s'abonner." : "Tout le monde peut trouver le groupe avec son @nom et le rejoindre.") : "Seules les personnes qui ont le lien d'invitation peuvent entrer.";
+      var hb = $("#" + box + "Hbox"); if (hb) hb.hidden = !pub;
+      var hi = box === "nouv" ? $("#nouvH") : $("#slHandle"), nm = box === "nouv" ? $("#nouvNom") : $("#slRen");
+      if (pub && hi && !hi.value && nm && nm.value) hi.value = nm.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s-]+/g, "_").replace(/[^a-z0-9_]/g, "").slice(0, 30);
+      if (pub && hi) hi.focus();
+      return;
+    }
     if (t.id === "nouvOk") { creer($("#nouvForm").dataset.type); return; }
     if (t.id === "psOk") { var ps = ($("#psIn").value || "").trim(); if (ps.length < 2) { V.toast("Au moins 2 lettres."); return; } appel("profil_set", { pseudo: ps }).then(function (j) { if (j.pseudo) { pseudo = j.pseudo; chargeListe(); vueListe(); } }); return; }
     if ((b = t.closest("#slEnvoi"))) { if (b.dataset.mode === "micro") vocal(); else envoyer(); return; }
@@ -560,6 +584,7 @@
     if (t.id === "slQuitter") { if (conf.q !== cour) { conf.q = cour; t.textContent = "Touche encore pour confirmer"; return; } appel("quitter", { salon: cour }).then(function () { $("#slPanneau").hidden = true; V.go("messages"); V.toast("Conversation quittée."); }); return; }
     if ((b = t.closest("[data-st]"))) { $("#pfSt").value = b.dataset.st; document.querySelectorAll("[data-st]").forEach(function (x) { x.classList.toggle("on", x === b); }); return; }
     if (t.id === "pfOk") { enregistrerProfil(); return; }
+    if (t.closest("#pfModif") || t.closest("#pfModif2")) { if (pfEdit) enregistrerProfil(); else { pfEdit = true; vueProfil(); } return; }
     if (t.id === "pfPartBtn") { partagerMoi(t.dataset.h); return; }
     if (t.id === "pfPhotoX") { appel("profil_set", { avatar: null }).then(function () { V.toast("Photo retirée."); vueProfil(); chargeListe(); }); return; }
     // un toucher sur un message ouvre son menu (réactions, répondre...)

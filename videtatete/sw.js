@@ -1,6 +1,6 @@
 /* Vide ta tête : fonctionne hors ligne, et reçoit les notifications de la messagerie. */
-var C = "vtt-25";
-var FILES = ["./", "index.html", "app.css?v=21", "app.js?v=23", "cv.js?v=3", "langue.js?v=2", "outils.js?v=3", "qrpro.js?v=1", "sync.js?v=2", "chat.js?v=4", "installer.js?v=2", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo-96.png", "favicon-32.png"];
+var C = "vtt-26";
+var FILES = ["./", "index.html", "app.css?v=22", "app.js?v=24", "cv.js?v=3", "langue.js?v=2", "outils.js?v=3", "qrpro.js?v=1", "sync.js?v=2", "chat.js?v=5", "installer.js?v=2", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo-96.png", "favicon-32.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== C; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {

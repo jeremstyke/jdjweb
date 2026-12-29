@@ -879,3 +879,54 @@ body.vue-msg #msgListe .conv.epin{background:#F7F6FB}
 .mm-t{margin:0 10px 6px;font-weight:800;color:var(--soft);font-size:14px}
 #msgListe .conv{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.vue-msg #v-assistant #dump{height:44px}
+/* correctifs mise en page */
+body.vue-msg{overflow-x:hidden}
+body.vue-msg .view{max-width:100%;overflow-x:hidden}
+.sl-titre,.sl-tt{min-width:0;max-width:100%}
+body.vue-msg .sl-tt b,body.vue-msg .sl-tt small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.vue-msg #v-assistant .ia-tete .sl-titre{flex:1;min-width:0;justify-content:center}
+/* la barre d'écriture toujours en bas */
+body.vue-msg #v-salon .slpad{display:flex;flex-direction:column;min-height:100dvh}
+body.vue-msg #v-salon .sl-fil{flex:1;min-height:0}
+body.vue-msg #v-assistant .chatpad{display:flex;flex-direction:column;min-height:100dvh}
+body.vue-msg #v-assistant .chat{flex:1}
+/* IA : propositions discrètes sur une ligne qui défile */
+body.vue-msg #v-assistant .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:4px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+body.vue-msg #v-assistant .chips::-webkit-scrollbar{display:none}
+body.vue-msg #v-assistant .chips .chip{flex:none;min-height:34px;padding:6px 12px;font-size:14px;border-radius:17px;white-space:nowrap;background:rgba(255,255,255,.85);border:0;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+/* feuille Nouvelle conversation : lignes simples */
+.mn-feuille>button{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:1px;text-align:left;border:0;border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;align-items:center}
+.mn-feuille>button span{grid-row:span 2;font-size:24px}
+.mn-feuille>button b{font-size:16px}.mn-feuille>button small{color:var(--soft);font-size:13px}
+.mn-feuille #nouvForm{background:#F6F5FA}
+/* barre d'onglets : sur Messages et Réglages */
+.msg-tabs{display:none}
+body.vue-tabs .msg-tabs{display:grid}
+body.vue-msg #v-profil{background:#F2F1F6;padding-bottom:120px}
+body.vue-msg #v-profil .wa-tete{background:rgba(242,241,246,.92)}
+.pf-zone{display:grid;gap:14px;padding:4px 16px}
+.pf-haut{display:grid;justify-items:center;gap:2px;margin:4px 0 6px;text-align:center}
+.pf-haut .av.grand{width:96px;height:96px;font-size:40px;margin:0 0 8px}
+.pf-nom{margin:0;font-size:24px;font-weight:800}.pf-sous{margin:0;color:var(--soft);font-size:15px}
+.pf-phb{display:grid;justify-items:center;gap:6px;cursor:pointer;color:var(--iris);font-weight:700}
+.tg-carte{background:#fff;border-radius:14px;overflow:hidden}
+.tg-l{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;padding:11px 14px;font:inherit;font-size:16.5px;color:var(--ink);text-decoration:none;text-align:left;cursor:pointer;position:relative}
+.tg-l+.tg-l::before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:#E9E8EE}
+.tg-l i{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px}
+.tg-l span{flex:1;min-width:0}.tg-l small{color:#8E8A9C;font-size:15px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tg-l em{font-style:normal;color:#C4C1CF;font-size:22px;line-height:1}
+.tg-l.rouge{color:#FF3B30;justify-content:center}.tg-l.sw input{width:22px;height:22px;accent-color:var(--iris)}
+.tg-l:active{background:#F2F1F6}
+.tg-in{display:block;width:100%;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;padding:13px 14px!important;font:inherit;font-size:16.5px;outline:none;resize:none}
+.tg-carte .tg-in+.tg-in{border-top:1px solid #E9E8EE!important}
+.tg-carte .pf-at.tg-in{display:flex;align-items:center;padding:0 14px!important}.tg-carte .pf-at.tg-in input{padding:13px 4px!important}
+.tg-lab{margin:6px 14px -8px;font-size:13px;color:#8E8A9C;text-transform:none}
+.tg-aide{margin:-8px 14px 0;font-size:13px;color:#8E8A9C}
+.tg-carte.pf-chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 0}.tg-carte.pf-chips .tg-in{margin:8px -12px 0;width:calc(100% + 24px);border-top:1px solid #E9E8EE!important}
+.pf-vide{padding:18px;text-align:center;display:grid;gap:8px}.pf-vide p{margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#E9E8EE;border-radius:10px;padding:2px;gap:2px}
+.seg button{border:0;background:none;border-radius:8px;padding:9px;font:inherit;font-weight:700;font-size:15px;color:var(--soft);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#nouvForm .ap.petit,#slPanneau .ap.petit{margin:0;font-size:13px;color:var(--soft)}
+/* iPhone : pas de zoom quand on touche un champ */
+body.vue-msg input,body.vue-msg textarea,body.vue-msg select{font-size:16px!important}
+body.vue-msg #v-assistant #dump{line-height:1.35;padding:11px 16px!important}

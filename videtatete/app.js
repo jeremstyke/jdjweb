@@ -162,7 +162,7 @@
   function go(v, push) {
     if (!document.getElementById("v-" + v)) v = "assistant";
     cur = v;
-    document.body.classList.toggle("vue-msg", v === "messages" || v === "salon" || v === "assistant");
+    document.body.classList.toggle("vue-msg", v === "messages" || v === "salon" || v === "assistant"); document.body.classList.toggle("vue-tabs", v === "messages" || v === "profil"); document.body.classList.toggle("vue-msg", ["messages", "salon", "assistant", "profil"].indexOf(v) >= 0);
     $$(".view").forEach(function (el) { el.hidden = el.dataset.view !== v; });
     var tab = TAB[v] || v;
     $$(".tabs button").forEach(function (b) { if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Vide ta tête : ton assistant perso et pro, avec une mémoire</title>
 <meta name="description" content="Vide ta tête, je m'occupe du reste. Un assistant IA personnel et professionnel qui répond, range, se souvient, te rappelle les choses, cherche sur le web et t'aide à y voir clair.">
 <meta name="robots" content="noindex">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=21">
+<link rel="stylesheet" href="app.css?v=22">
 </head>
 <body>
 <div class="app" id="app">
@@ -326,17 +326,11 @@
         <button type="button" data-nouv="duo"><span>🔗</span><b>Inviter un ami avec un lien</b><small>Il n'a pas encore l'appli ? Envoie-lui le lien</small></button>
         <button type="button" data-nouv="groupe"><span>👥</span><b>Créer un groupe</b><small>Tout le monde écrit, l'IA aide si on l'appelle</small></button>
         <button type="button" data-nouv="canal"><span>📣</span><b>Créer un canal</b><small>Tu publies, les abonnés lisent</small></button>
-        <div id="nouvForm" hidden><input id="nouvNom" maxlength="60" placeholder="Nom du groupe"><span class="pf-at"><b>@</b><input id="nouvH" maxlength="30" placeholder="lien perso (option) : ex. copains_foot" autocapitalize="off" autocorrect="off" spellcheck="false"></span><textarea id="nouvDesc" rows="2" maxlength="300" placeholder="Description (option)" hidden></textarea><button type="button" class="btn main" id="nouvOk">Créer</button></div>
+        <div id="nouvForm" hidden><input id="nouvNom" maxlength="60" placeholder="Nom du groupe"><div class="seg" role="radiogroup"><button type="button" data-vis="prive" class="on">🔒 Privé</button><button type="button" data-vis="public">🌍 Public</button></div><p class="ap petit" id="nouvVisAide">Seules les personnes qui ont le lien d'invitation peuvent entrer.</p><span class="pf-at" id="nouvHbox" hidden><b>@</b><input id="nouvH" maxlength="30" placeholder="nom_public" autocapitalize="off" autocorrect="off" spellcheck="false"></span><textarea id="nouvDesc" rows="2" maxlength="300" placeholder="Description (option)" hidden></textarea><button type="button" class="btn main" id="nouvOk">Créer</button></div>
       </div></div>
       <div class="sl-panneau pf-autre" id="pfAutre2" hidden></div>
       <div id="msgListe"></div>
     </div>
-    <nav class="msg-tabs" aria-label="Messages">
-      <button type="button" data-onglet="tout" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Discussions</button>
-      <button type="button" data-onglet="groupe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14.5 14.2c3.3-.6 6.5 1.4 6.5 4.8"/></svg>Groupes</button>
-      <button type="button" data-onglet="canal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17.5 9.5a4 4 0 0 1 0 5"/></svg>Canaux</button>
-      <button type="button" data-onglet="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages</button>
-    </nav>
   </main>
 
   <main class="view" id="v-salon" data-view="salon" hidden>
@@ -356,13 +350,17 @@
     <div class="sl-zoom" id="slZoom" hidden></div>
   </main>
 
+    <nav class="msg-tabs" aria-label="Messages">
+      <button type="button" data-onglet="tout" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Discussions</button>
+      <button type="button" data-onglet="groupe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14.5 14.2c3.3-.6 6.5 1.4 6.5 4.8"/></svg>Groupes</button>
+      <button type="button" data-onglet="canal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17.5 9.5a4 4 0 0 1 0 5"/></svg>Canaux</button>
+      <button type="button" data-onglet="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages</button>
+    </nav>
+
   <!-- MON PROFIL -->
   <main class="view" id="v-profil" data-view="profil" hidden>
-    <div class="pad">
-      <div class="cv-top"><button type="button" class="lien back" data-go="messages">Messages</button></div>
-      <h1>Mon profil</h1>
-      <div class="pf-zone" id="pfZone"></div>
-    </div>
+    <div class="wa-tete"><span class="tg-vide" aria-hidden="true"></span><h1>Réglages</h1><button type="button" class="tg-pill" id="pfModif">Modifier</button></div>
+    <div class="pf-zone" id="pfZone"></div>
   </main>
 
   <!-- INVITATION -->
@@ -459,13 +457,13 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 <script src="cv.js?v=3"></script>
 <script src="langue.js?v=2"></script>
 <script src="outils.js?v=3"></script>
 <script src="qrpro.js?v=1"></script>
 <script src="sync.js?v=2"></script>
-<script src="chat.js?v=4"></script>
+<script src="chat.js?v=5"></script>
 <script src="installer.js?v=2"></script>
 </body>
 </html>
