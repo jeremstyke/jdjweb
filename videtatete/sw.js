@@ -1,6 +1,6 @@
-/* Vide ta tête : fonctionne hors ligne, et reçoit les notifications de la messagerie. */
-var C = "vtt-35";
-var FILES = ["./", "index.html", "app.css?v=28", "app.js?v=32", "cv.js?v=3", "langue.js?v=2", "outils.js?v=3", "qrpro.js?v=1", "sync.js?v=2", "chat.js?v=10", "installer.js?v=3", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo-96.png", "favicon-32.png"];
+/* Oyla : fonctionne hors ligne, et reçoit les notifications de la messagerie. */
+var C = "vtt-36";
+var FILES = ["./", "index.html", "app.css?v=29", "app.js?v=33", "cv.js?v=3", "langue.js?v=2", "outils.js?v=3", "qrpro.js?v=1", "sync.js?v=2", "chat.js?v=11", "installer.js?v=4", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo-96.png", "favicon-32.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== C; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {
@@ -9,13 +9,13 @@ self.addEventListener("fetch", function (e) {
 });
 /* notifications : pas d'alerte si la conversation est déjà ouverte à l'écran (sauf sur iPhone, qui exige d'en montrer une) */
 self.addEventListener("push", function (e) {
-  var d = {}; try { d = e.data ? e.data.json() : {}; } catch (er) { d = { titre: "Vide ta tête", corps: e.data ? e.data.text() : "" }; }
+  var d = {}; try { d = e.data ? e.data.json() : {}; } catch (er) { d = { titre: "Oyla", corps: e.data ? e.data.text() : "" }; }
   var ios = /iPhone|iPad|iPod|Macintosh/.test(self.navigator.userAgent) && !/Chrome|Firefox|Edg/.test(self.navigator.userAgent);
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cs) {
     var vu = cs.filter(function (c) { return c.visibilityState === "visible"; });
     vu.forEach(function (c) { c.postMessage({ vtt: "push", salon: d.salon, titre: d.titre, corps: d.corps }); });
     if (vu.length && !ios) return;
-    return self.registration.showNotification(d.titre || "Vide ta tête", { body: d.corps || "Nouveau message", icon: "icon-192.png", badge: "favicon-32.png", tag: d.salon || "vtt", renotify: true, data: { salon: d.salon } });
+    return self.registration.showNotification(d.titre || "Oyla", { body: d.corps || "Nouveau message", icon: "icon-192.png", badge: "favicon-32.png", tag: d.salon || "vtt", renotify: true, data: { salon: d.salon } });
   }));
 });
 self.addEventListener("notificationclick", function (e) {
