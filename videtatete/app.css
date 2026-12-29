@@ -951,3 +951,42 @@ body.vue-msg #v-assistant #props{display:flex;flex-direction:column;gap:2px}
 body.vue-msg #v-assistant #props .prop{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:12px 10px;border-radius:12px;font-size:16px;font-weight:600;color:var(--ink)}
 body.vue-msg #v-assistant #props .prop:active{background:#F3F0FB}
 body.vue-msg #v-assistant #props .prop span{font-size:22px;width:28px;text-align:center}
+
+/* Mon compte : sans agenda, santé ni catégories, sans l'ancienne barre du haut */
+#agendaSync,#santeLigne,#mesCats,#syncBtn{display:none!important}
+body.vue-moi>header,body.vue-moi .top{display:none!important}
+body.vue-moi #v-moi .pad{padding-top:max(12px,env(safe-area-inset-top))}
+
+/* clavier ouvert : pas de barre d'onglets */
+body.clavier .msg-tabs{display:none!important}
+
+/* feuille Nouveau message, façon Telegram */
+.mn-feuille{background:#F2F2F7!important;height:92vh;max-height:92vh!important;display:block!important;padding:0 14px calc(16px + env(safe-area-inset-bottom))!important;border-radius:14px 14px 0 0!important}
+.mn-tete{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0 -14px 10px;padding:14px 14px 10px;background:#F2F2F7}
+.mn-tete b{font-size:17px;font-weight:700;text-align:center}
+.mn-g,.mn-d{border:0;background:none;font:inherit;font-size:17px;color:var(--iris);cursor:pointer;padding:4px 0}
+.mn-g{justify-self:start}.mn-d{justify-self:end;grid-column:3;font-weight:700}
+.mn-tete b{grid-column:2}
+#mnAnnuler,#mnRetour{grid-column:1;grid-row:1}
+.mn-feuille .msg-qui{background:#E3E3E8!important;border-radius:10px;margin:0 0 14px}
+.mn-act .tg-l em,.mn-vis .tg-l em:not(.ck){display:none}
+.mn-act .tg-l i{font-size:16px}
+#nouvRes{margin-top:14px}
+#nouvRes:empty{display:none}
+#nouvRes .conv{background:#fff;border-radius:12px;margin-bottom:6px}
+#nouvForm{display:block!important;background:none!important;padding:0!important}
+#nouvForm[hidden]{display:none!important}
+#nouvForm .tg-carte{margin-bottom:6px}
+#nouvForm .tg-in{border:0!important;border-radius:0!important;background:#fff!important;padding:13px 16px!important}
+#nouvDesc{border-top:1px solid #E5E5EA!important}
+.mn-vis .tg-l{text-align:left}
+.mn-vis .tg-l span{display:flex;flex-direction:column;gap:2px;font-size:16px}
+.mn-vis .tg-l span small{font-size:13px;color:var(--soft);font-weight:400}
+.mn-vis .ck{margin-left:auto;font-style:normal;color:var(--iris);font-weight:800;font-size:18px;visibility:hidden}
+.mn-vis .tg-l.on .ck{visibility:visible}
+#nouvHbox .pf-at{display:flex;align-items:center;gap:4px}
+#nouvHbox .pf-at input{border:0;outline:0;font-size:16px;flex:1;background:none}
+.mn-vis .tg-l{height:auto!important;min-height:58px;padding-top:10px!important;padding-bottom:10px!important;align-items:center}
+.mn-vis .tg-l span,.mn-vis .tg-l span small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+#nouvForm .tg-lab{display:block;margin:18px 16px 6px!important;position:static}
+#nouvForm .tg-aide{margin:6px 16px 0}

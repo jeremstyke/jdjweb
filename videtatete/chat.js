@@ -168,7 +168,12 @@
   }
 
   /* ---------- nouvelle conversation ---------- */
-  function feuilleNouv(ouvre) { var f = $("#msgNouv"); if (f) f.hidden = !ouvre; if (ouvre) { $("#nouvForm").hidden = true; $("#nouvNom").value = ""; $("#nouvH").value = ""; $("#nouvHbox").hidden = true; document.querySelectorAll("#nouvForm [data-vis]").forEach(function (x) { x.classList.toggle("on", x.dataset.vis === "prive"); }); $("#nouvVisAide").textContent = "Seules les personnes qui ont le lien d'invitation peuvent entrer."; } }
+  function etapeNouv(ty) {
+    var e2 = !!ty; $("#mnE1").hidden = e2; $("#nouvForm").hidden = !e2; $("#mnAnnuler").hidden = e2; $("#mnRetour").hidden = !e2; $("#nouvOk").hidden = !e2;
+    $("#mnTitre").textContent = !ty ? "Nouveau message" : ty === "canal" ? "Nouveau canal" : "Nouveau groupe";
+    if (ty) { $("#nouvForm").dataset.type = ty; $("#nouvDesc").hidden = ty !== "canal"; $("#nouvNom").placeholder = ty === "canal" ? "Nom du canal" : "Nom du groupe"; }
+  }
+  function feuilleNouv(ouvre) { var f = $("#msgNouv"); if (f) f.hidden = !ouvre; if (ouvre) { etapeNouv(null); $("#nouvQui").value = ""; $("#nouvRes").innerHTML = ""; $("#nouvNom").value = ""; $("#nouvDesc").value = ""; $("#nouvH").value = ""; $("#nouvHbox").hidden = true; document.querySelectorAll("#nouvForm [data-vis]").forEach(function (x) { x.classList.toggle("on", x.dataset.vis === "prive"); }); $("#nouvVisAide").textContent = "Tu pourras changer ce choix plus tard."; } }
   function creer(type) {
     var nom = "";
     if (type !== "duo" && !$("#nouvHbox").hidden && ($("#nouvH").value || "").length < 4) { $("#nouvH").focus(); V.toast("Un groupe public a besoin d'un @nom (4 caractères minimum)."); return; }
@@ -548,7 +553,8 @@
     if (t.closest("[data-iaplus]")) { var nc = $("#newChat"); if (nc) nc.click(); return; }
     if (t.closest("[data-nouvx]")) { feuilleNouv(false); return; }
     if (t.closest("#msgMoi")) { if (!V.S.tok) { V.go("moi"); return; } V.go("profil"); return; }
-    if ((b = t.closest("[data-nouv]"))) { var ty = b.dataset.nouv; if (ty === "duo") { feuilleNouv(false); if (V.monH) partagerMoi(V.monH, pseudo); else { V.toast("Choisis d'abord ton @nom pour avoir ton lien perso."); pfEdit = true; V.go("profil"); } } else { $("#nouvForm").hidden = false; $("#nouvForm").dataset.type = ty; $("#nouvDesc").hidden = ty !== "canal"; $("#nouvNom").placeholder = ty === "canal" ? "Nom du canal" : "Nom du groupe"; $("#nouvNom").focus(); } return; }
+    if (t.closest("#mnRetour")) { etapeNouv(null); return; }
+    if ((b = t.closest("[data-nouv]"))) { var ty = b.dataset.nouv; if (ty === "duo") { feuilleNouv(false); if (V.monH) partagerMoi(V.monH, pseudo); else { V.toast("Choisis d'abord ton @nom pour avoir ton lien perso."); pfEdit = true; V.go("profil"); } } else { etapeNouv(ty); } return; }
     if ((b = t.closest("[data-vis]"))) {
       var pub = b.dataset.vis === "public", box = b.closest("#nouvForm") ? "nouv" : "sl";
       b.parentNode.querySelectorAll("[data-vis]").forEach(function (x) { x.classList.toggle("on", x === b); });

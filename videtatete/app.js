@@ -162,7 +162,7 @@
   function go(v, push) {
     if (!document.getElementById("v-" + v)) v = "assistant";
     cur = v;
-    document.body.classList.toggle("vue-msg", v === "messages" || v === "salon" || v === "assistant"); document.body.classList.toggle("vue-tabs", v === "messages" || v === "profil"); document.body.classList.toggle("vue-fixe", v === "salon" || v === "assistant"); document.body.classList.toggle("vue-msg", ["messages", "salon", "assistant", "profil"].indexOf(v) >= 0);
+    document.body.classList.toggle("vue-msg", v === "messages" || v === "salon" || v === "assistant"); document.body.classList.toggle("vue-tabs", v === "messages" || v === "profil"); document.body.classList.toggle("vue-fixe", v === "salon" || v === "assistant"); document.body.classList.toggle("vue-moi", v === "moi"); document.body.classList.toggle("vue-msg", ["messages", "salon", "assistant", "profil"].indexOf(v) >= 0);
     $$(".view").forEach(function (el) { el.hidden = el.dataset.view !== v; });
     var tab = TAB[v] || v;
     $$(".tabs button").forEach(function (b) { if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
@@ -182,6 +182,10 @@
   }
   function vvMaj() { var w = window.visualViewport, st = document.documentElement.style; if (!w) return; st.setProperty("--vvh", w.height + "px"); st.setProperty("--vvt", w.offsetTop + "px"); }
   if (window.visualViewport) { window.visualViewport.addEventListener("resize", function () { var z = document.body.classList.contains("vue-fixe") ? zone() : null, b = z && z.scrollHeight - z.scrollTop - z.clientHeight < 80; vvMaj(); if (b) z.scrollTop = z.scrollHeight; }); window.visualViewport.addEventListener("scroll", vvMaj); }
+  // clavier ouvert : on cache la barre d'onglets (sinon elle remonte au-dessus du clavier)
+  function estChamp(el) { return el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !/^(checkbox|radio|button|submit|file|range)$/.test(el.type))); }
+  document.addEventListener("focusin", function (e) { if (estChamp(e.target)) document.body.classList.add("clavier"); });
+  document.addEventListener("focusout", function () { setTimeout(function () { if (!estChamp(document.activeElement)) document.body.classList.remove("clavier"); }, 80); });
   document.addEventListener("focusin", function () { if (document.body.classList.contains("vue-fixe")) setTimeout(function () { window.scrollTo(0, 0); vvMaj(); }, 50); });
   window.addEventListener("popstate", function () { if (/^#i=/.test(location.hash)) return; go((location.hash || "#messages").slice(1), false); });
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
