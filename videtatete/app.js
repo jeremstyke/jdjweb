@@ -50,6 +50,8 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; if (r.status === 401 && S.tok) deco(true); return j; }); });
   }
 
+  window.VTT = { call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); } };
+  Object.defineProperty(window.VTT, "S", { get: function () { return S; } });
   var toastT;
   function toast(m) { var t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3400); }
 
@@ -138,6 +140,7 @@
     var tab = TAB[v] || v;
     $$(".tabs button").forEach(function (b) { if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     render();
+    if (v === "cv" && window.VTT.cvVue) window.VTT.cvVue();
     if (push !== false && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
     if (v !== "assistant") window.scrollTo(0, 0); else bas(true);
   }
@@ -176,6 +179,7 @@
     if (CARTE_TXT[m.outil]) h += carteHtml(m.outil);
     else if (m.outil === "qr" && m.param) h += qrHtml(k, m.param);
     else if (m.outil === "quiz" && m.jeu) h += quizHtml(k);
+    else if (m.outil === "cv") h += window.VTT.cvCarte ? window.VTT.cvCarte(m.param || "") : "";
     else if (m.outil && k === L.length - 1) h += outilHtml(m.outil);
     if (m.choix && m.choix.length && k === L.length - 1 && !busy) h += '<div class="chips">' + m.choix.map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
     return h;
@@ -567,7 +571,7 @@
   var PROPS = [
     ["📎", "Joindre un document ou une photo", "pj"],
     ["🎁", "Trouve-moi un cadeau", "Aide-moi à trouver un cadeau. Pour qui : "],
-    ["📄", "Fais-moi un CV", "Fais-moi un CV. Le poste que je vise : "],
+    ["📄", "Fais-moi un CV", "outil:cv"],
     ["💼", "Trouve-moi un emploi", "Trouve-moi des offres d'emploi. Métier et ville : "],
     ["🎮", "Morpion avec un ami", "ami"],
     ["🧠", "Un quiz pour mes amis", "Crée un quiz de 8 questions pour jouer avec mes amis sur le thème : "],
@@ -596,6 +600,7 @@
     if (a === "pj") { $("#pjInput").click(); return; }
     if (a === "ami") { creerPartie(); return; }
     if (a.indexOf("carte:") === 0) { montrerCarte(a.slice(6)); return; }
+    if (a === "outil:cv") { S.chat.push({ r: "ai", t: "On fait ton CV ensemble. Choisis un modèle, je te guide pour remplir et l'IA t'aide à rédiger. À la fin, tu le télécharges en PDF.", outil: "cv", local: true }); save(); go("assistant"); renderChat(); bas(); return; }
     if (/[:]\s*$|pour $/.test(a)) { dump.value = a; S.draft = a; grow(); dump.focus(); dump.setSelectionRange(a.length, a.length); return; }
     dump.value = a; send();
   }

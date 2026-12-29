@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=11">
+<link rel="stylesheet" href="app.css?v=12">
 </head>
 <body>
 <div class="app" id="app">
@@ -283,6 +283,16 @@
     </div>
   </main>
 
+  <!-- CREATEUR DE CV -->
+  <main class="view" id="v-cv" data-view="cv" hidden>
+    <div class="pad">
+      <div class="cv-top"><button type="button" class="lien back" data-go="assistant">Retour</button><button type="button" class="lien" id="cvNouveau">Nouveau CV</button></div>
+      <h1>Ton CV</h1>
+      <nav class="cv-steps" aria-label="Étapes"><button type="button" data-etape="modele">1. Modèle</button><button type="button" data-etape="infos">2. Infos</button><button type="button" data-etape="apercu">3. Aperçu</button></nav>
+      <div id="cvZone"></div>
+    </div>
+  </main>
+
   <!-- MORPION ENTRE AMIS -->
   <main class="view" id="v-partie" data-view="partie" hidden>
     <div class="pad center">
@@ -318,6 +328,7 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
+<script src="cv.js?v=1" defer></script>
 </body>
 </html>
