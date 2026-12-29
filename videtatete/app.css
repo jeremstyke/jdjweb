@@ -592,3 +592,8 @@ body.menu-ouvert .voile{opacity:1}
 .sl-iab{flex:none;height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--irisL);background:#F1EDFF;color:var(--irisD);font:inherit;font-weight:800;cursor:pointer}
 .sl-env{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--iris);color:#fff;font-size:18px;cursor:pointer}
 .sl-lecture{text-align:center;color:var(--soft);padding:12px 0 max(14px,env(safe-area-inset-bottom));margin:0}
+/* ---------- clé privée ---------- */
+.ou{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;font-weight:700;margin:6px 0 0}.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
+.cle-affiche{text-align:center}.cle-affiche p{line-height:1.45}
+.cle-txt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:19px;font-weight:800;letter-spacing:.5px;background:var(--card);border:2px dashed var(--iris);border-radius:14px;padding:16px 10px;color:var(--irisD);word-break:break-all;user-select:all}
+#cleIn{text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.5px}

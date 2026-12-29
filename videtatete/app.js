@@ -902,6 +902,50 @@
       sync().then(function () { renderMoi(); });
     }).catch(function () { b.disabled = false; toast("Connexion impossible. Réessaie."); });
   });
+  /* ---------- compte avec clé privée (sans e-mail), via la fonction vtt-plus ---------- */
+  var API2 = API + "-plus";
+  function call2(a, b) { b = b || {}; b.a = a; if (S.tok) b.t = S.tok; return fetch(API2, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }).then(function (r) { return r.json().catch(function () { return {}; }); }); }
+  function finirConnexion(j, msg) {
+    S.tok = j.token; S.user = j.user; S.since = ""; save();
+    if (window.VTT.syncPlus) setTimeout(window.VTT.syncPlus, 500);
+    if (window.VTT.apresConnexion) setTimeout(window.VTT.apresConnexion, 300);
+    if (msg) toast(msg);
+    sync().then(function () { renderMoi(); });
+  }
+  function montrerCle(cle, apres) {
+    $("#cleTxt").textContent = cle; $("#cleOk").checked = false; $("#cleFini").disabled = true;
+    $("#compteOff").hidden = true; $("#compteOn").hidden = true; $("#cleAffiche").hidden = false; window.scrollTo(0, 0);
+    $("#cleFini").onclick = function () { $("#cleAffiche").hidden = true; apres(); };
+  }
+  $("#cleOk").addEventListener("change", function () { $("#cleFini").disabled = !this.checked; });
+  $("#cleCopie").addEventListener("click", function () { var c = $("#cleTxt").textContent; (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function () { toast("Clé copiée. Colle-la dans tes notes ou ton gestionnaire de mots de passe."); }).catch(function () { toast("Sélectionne la clé et copie-la."); }); });
+  $("#cleDl").addEventListener("click", function () { var c = $("#cleTxt").textContent; telecharger("cle-vide-ta-tete.txt", new Blob(["Ma clé privée Vide ta tête\n\n" + c + "\n\nPour te connecter : https://jdjweb.app/videtatete/ puis Compte, « J'ai déjà une clé privée ».\nNe la donne à personne.\n"], { type: "text/plain" })); });
+  $("#cleCreer").addEventListener("click", function () {
+    var b = this; b.disabled = true;
+    call2("cle_creer", { appareil: appareil() }).then(function (j) {
+      b.disabled = false;
+      if (!j.cle) return toast(j.error === "quota" ? "Trop de comptes créés depuis ici, réessaie plus tard." : "Création impossible, réessaie.");
+      var tmp = j; montrerCle(j.cle, function () { finirConnexion(tmp, "Bienvenue ! Ton compte est créé."); });
+    }).catch(function () { b.disabled = false; toast("Pas de connexion."); });
+  });
+  $("#cleJai").addEventListener("click", function () { $("#loginEtape1").hidden = true; $("#loginAutres").hidden = true; $("#loginCle").hidden = false; $("#cleIn").focus(); });
+  $("#cleRetour").addEventListener("click", function () { $("#loginEtape1").hidden = false; $("#loginAutres").hidden = false; $("#loginCle").hidden = true; });
+  $("#cleGo").addEventListener("click", function () {
+    var c = $("#cleIn").value.trim(); if (c.replace(/[^a-z0-9]/gi, "").length < 20) { toast("La clé ressemble à VTT-XXXX-XXXX-XXXX-XXXX-XXXX."); return; }
+    var b = this; b.disabled = true;
+    call2("cle_login", { cle: c, appareil: appareil() }).then(function (j) {
+      b.disabled = false;
+      if (!j.token) return toast(j.error === "quota" ? "Trop d'essais, réessaie dans un moment." : "Clé incorrecte.");
+      $("#cleIn").value = ""; finirConnexion(j, "Te revoilà !");
+    }).catch(function () { b.disabled = false; toast("Pas de connexion."); });
+  });
+  var cleConf = false;
+  $("#cleNouv").addEventListener("click", function () {
+    var b = this;
+    if (!cleConf) { cleConf = true; b.querySelector("span").textContent = "Créer une nouvelle clé ? (l'ancienne ne marchera plus) Touche encore"; setTimeout(function () { cleConf = false; b.querySelector("span").textContent = "Clé privée (connexion sans e-mail)"; }, 4000); return; }
+    cleConf = false; b.querySelector("span").textContent = "Clé privée (connexion sans e-mail)";
+    call2("cle_nouvelle").then(function (j) { if (!j.cle) return toast("Impossible, réessaie."); montrerCle(j.cle, function () { renderMoi(); toast("Ta nouvelle clé est active."); }); });
+  });
   function appareil() { var u = navigator.userAgent; return (/iPhone|iPad/.test(u) ? "iPhone ou iPad" : /Android/.test(u) ? "Android" : /Mac/.test(u) ? "Mac" : /Windows/.test(u) ? "PC Windows" : "Navigateur") + (window.matchMedia("(display-mode: standalone)").matches ? " (appli)" : ""); }
   function deco(silencieux) { S.tok = ""; S.user = null; S.since = ""; S.convs = []; save(); if (!silencieux) toast("Tu es déconnecté. Ce qui est sur cet appareil reste."); else toast("Ta session a expiré, reconnecte-toi (menu ☰, Mon compte)."); render(); }
 
@@ -911,11 +955,13 @@
     $("#compteOff").hidden = on; $("#compteOn").hidden = !on; $("#agendaSync").hidden = !on; $("#syncBtn").hidden = !on; $("#sessBtn").hidden = !on; if (on) lienAgenda(); $("#donneesCompte").hidden = !on; $("#santeLigne").hidden = !on; $("#mesCats").hidden = !on;
     $("#webOk").checked = S.web !== false;
     if (!on) return;
-    $("#compteInfo").textContent = (S.user && S.user.email) || "";
+    $("#cleAffiche").hidden = true;
+    $("#compteInfo").textContent = (S.user && S.user.email) || (S.user && S.user.cle ? "Compte avec clé privée" : "");
     call("moi").then(function (j) {
       if (!j.user) return; moiInfo = j; S.user = j.user; save();
       var lim = j.plan.msgs_jour, n = j.msgs_auj;
-      $("#compteInfo").textContent = j.user.email; $("#avatar").textContent = j.user.email.charAt(0).toUpperCase(); $("#aboNom").textContent = j.plan.nom || "Gratuit";
+      var sansMail = /@videtatete\.invalid$/.test(j.user.email);
+      $("#compteInfo").textContent = sansMail ? "Compte avec clé privée" : j.user.email; $("#avatar").textContent = sansMail ? "🔑" : j.user.email.charAt(0).toUpperCase(); $("#aboNom").textContent = j.plan.nom || "Gratuit";
       $("#jauge").style.width = Math.min(100, Math.round(100 * n / lim)) + "%";
       $("#compteQuota").textContent = n + "/" + lim + " messages aujourd'hui · " + j.memoire + " souvenir" + (j.memoire > 1 ? "s" : "");
       $("#santeOk").checked = !!j.user.consent_sante;

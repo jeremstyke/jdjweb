@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=18">
+<link rel="stylesheet" href="app.css?v=19">
 </head>
 <body>
 <div class="app" id="app">
@@ -201,6 +201,26 @@
           <button type="button" class="btn main" id="loginGo">Se connecter</button>
           <button type="button" class="lien" id="loginRetour">Utiliser une autre adresse</button>
         </div>
+        <div id="loginAutres" class="auth-form">
+          <p class="ou"><span>ou sans e-mail</span></p>
+          <button type="button" class="btn ghost" id="cleCreer">Créer un compte avec une clé privée</button>
+          <button type="button" class="lien" id="cleJai">J'ai déjà une clé privée</button>
+        </div>
+        <div id="loginCle" class="auth-form" hidden>
+          <label class="sr" for="cleIn">Ta clé privée</label>
+          <input id="cleIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="VTT-XXXX-XXXX-XXXX-XXXX-XXXX">
+          <button type="button" class="btn main" id="cleGo">Se connecter</button>
+          <button type="button" class="lien" id="cleRetour">Retour</button>
+        </div>
+      </section>
+
+      <section class="auth cle-affiche" id="cleAffiche" hidden>
+        <h2>Ta clé privée</h2>
+        <p>Elle remplace l'e-mail et le mot de passe. <b>Garde-la précieusement</b> : sans elle, impossible de retrouver ton compte sur un autre appareil. On ne peut pas la renvoyer.</p>
+        <p class="cle-txt" id="cleTxt"></p>
+        <div class="row2"><button type="button" class="btn ghost" id="cleCopie">Copier</button><button type="button" class="btn ghost" id="cleDl">Télécharger</button></div>
+        <label class="cv-chk"><input type="checkbox" id="cleOk"> J'ai bien enregistré ma clé</label>
+        <button type="button" class="btn main" id="cleFini" disabled>Continuer</button>
       </section>
 
       <section id="compteOn" hidden>
@@ -244,6 +264,7 @@
       <p class="grp">Données</p>
       <div class="rows">
         <button type="button" class="rowi" id="syncBtn" hidden><span>Synchroniser maintenant</span><i></i></button>
+        <button type="button" class="rowi" id="cleNouv"><span>Clé privée (connexion sans e-mail)</span><i></i></button>
         <button type="button" class="rowi" id="exportBtn"><span>Exporter mes données</span><i></i></button>
         <button type="button" class="rowi" id="sessBtn" hidden><span>Appareils connectés</span><i></i></button>
       </div>
@@ -414,7 +435,7 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 <script src="cv.js?v=3"></script>
 <script src="langue.js?v=2"></script>
 <script src="outils.js?v=3"></script>
