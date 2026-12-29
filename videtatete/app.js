@@ -246,6 +246,7 @@
   function debutReponse() { setTimeout(function () { var L = chat.querySelectorAll(".msg.ai"), m = L[L.length - 1]; if (!m) return bas(); var z = zone(), y = z === chat ? m.offsetTop - chat.offsetTop - 12 : m.getBoundingClientRect().top + window.scrollY - 12; z.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }, 40); }
 
   chat.addEventListener("click", function (e) {
+    if (e.target.closest("[data-tirouvre]")) { if (window.VTT.tirage) window.VTT.tirage(); return; }
     var c = e.target.closest("[data-chip]");
     if (c && !busy) { dump.value = c.dataset.chip; send(); return; }
     var d = e.target.closest("[data-doc]");
@@ -439,7 +440,7 @@
   function outilHtml(o) {
     if (o === "morpion") return '<div class="outil"><p class="ot">Une petite partie de morpion ?</p><div class="row2"><button type="button" class="btn ghost" data-go="morpion">Contre l\'ordi</button><button type="button" class="btn main" data-ami="1">Avec un ami</button></div></div>';
     if (o === "respirer") return '<div class="outil"><p class="ot">On souffle une minute ensemble.</p><button type="button" class="btn ghost" data-go="respirer">Respirer</button></div>';
-    if (o === "tirage") return '<div class="outil"><p class="ot">Tirage au sort de cadeaux</p><p class="ap">Ajoute les participants, chacun reçoit par e-mail la personne à qui il offre. Gratuit.</p><a class="btn ghost" href="https://qui-offre-a-qui.fr/?src=videtatete" target="_blank" rel="noopener">Faire le tirage sur Qui offre à qui</a></div>';
+    if (o === "tirage") return '<div class="outil"><p class="ot">🎁 Tirage au sort de cadeaux</p><p class="ap">Choisis tes amis : chacun reçoit en message privé la personne à qui il offre un cadeau.</p><button type="button" class="btn main" data-tirouvre>Faire le tirage</button></div>';
     if (o === "position") return '<div class="outil"><p class="ot">Ta position</p><p class="ap">Pour trouver ce qu\'il y a près de toi. Elle sert juste pour ce message.</p><button type="button" class="btn ghost" id="posBtn">Partager ma position</button></div>';
     if (o === "mail_jetable") return '<div class="outil" id="jbBox"><p class="ot">Ton adresse e-mail jetable</p><div class="jbaddr"><b id="jbAddr"></b><button type="button" class="cal" id="jbCopy">Copier</button><button type="button" class="cal" id="jbNew">Nouvelle</button></div><p class="ap">Utilise-la pour t\'inscrire sur un site. Les messages arrivent ici (gardés 10 jours). Ne l\'utilise pas pour tes comptes importants.</p><ul class="jblist" id="jbList"></ul><div class="jbmsg" id="jbMsg" hidden></div></div>';
     return "";
@@ -615,7 +616,7 @@
     ["🌍", "Apprendre une langue", "outil:langue"],
     ["🔳", "Créer un QR code", "va:qr"],
     ["📮", "Adresse mail jetable", "J'ai besoin d'une adresse mail jetable"],
-    ["🎁", "Faire un tirage au sort de cadeaux", "Je veux faire un tirage au sort de cadeaux (Père Noël secret)"],
+    ["🎁", "Faire un tirage au sort de cadeaux", "tirage"],
     ["🧩", "Fabrique-moi un mini-outil", "Fabrique-moi un outil pour "]
   ];
   $("#props").innerHTML = PROPS.map(function (p, i) { return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("");
@@ -625,6 +626,7 @@
     var b = e.target.closest("[data-prop]"); if (!b) return;
     var a = PROPS[+b.dataset.prop][2]; fermeFeuille();
     if (a === "pj") { $("#pjInput").click(); return; }
+    if (a === "tirage") { if (window.VTT.tirage) window.VTT.tirage(); return; }
     if (a === "ami") { creerPartie(); return; }
     if (a.indexOf("carte:") === 0) { montrerCarte(a.slice(6)); return; }
     if (a.indexOf("va:") === 0) { go(a.slice(3)); return; }

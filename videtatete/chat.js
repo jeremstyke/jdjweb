@@ -169,7 +169,7 @@
 
   /* ---------- nouvelle conversation ---------- */
   function etapeNouv(ty) {
-    var e2 = !!ty; $("#mnE1").hidden = e2; $("#nouvForm").hidden = !e2; $("#mnAnnuler").hidden = e2; $("#mnRetour").hidden = !e2; $("#nouvOk").hidden = !e2;
+    var e2 = !!ty; document.querySelector("#msgNouv .mn-feuille").classList.toggle("e2", e2); $("#mnE1").hidden = e2; $("#nouvForm").hidden = !e2; $("#mnAnnuler").hidden = e2; $("#mnRetour").hidden = !e2; $("#nouvOk").hidden = !e2;
     $("#mnTitre").textContent = !ty ? "Nouveau message" : ty === "canal" ? "Nouveau canal" : "Nouveau groupe";
     if (ty) { $("#nouvForm").dataset.type = ty; $("#nouvDesc").hidden = ty !== "canal"; $("#nouvNom").placeholder = ty === "canal" ? "Nom du canal" : "Nom du groupe"; }
   }
@@ -547,8 +547,8 @@
     if ((b = t.closest("[data-public]"))) { invitation(b.dataset.public); return; }
     if ((b = t.closest("[data-onglet]"))) { if (b.dataset.onglet === "ia") { V.go("assistant"); return; } if (b.dataset.onglet === "profil") { pfEdit = false; V.go("profil"); document.querySelectorAll("[data-onglet]").forEach(function (x) { x.classList.toggle("on", x === b); }); return; }
       if (V.cur() !== "messages") V.go("messages"); onglet = b.dataset.onglet; vueListe(); window.scrollTo({ top: 0 }); return; }
-    if (t.closest("#msgNouvBtn2")) { if (!V.S.tok) { V.go("moi"); return; } feuilleNouv(true); $("#nouvForm").hidden = false; $("#nouvForm").dataset.type = "groupe"; $("#nouvDesc").hidden = true; $("#nouvNom").placeholder = "Nom du groupe"; $("#nouvNom").focus(); return; }
-    if (t.closest("#msgNouvBtn")) { if (!V.S.tok) { V.go("moi"); V.toast("Crée ton compte pour discuter avec tes amis."); return; } feuilleNouv($("#msgNouv").hidden); if (!$("#msgNouv").hidden) $("#nouvQui").focus(); return; }
+    if (t.closest("#msgNouvBtn2")) { if (!V.S.tok) { V.go("moi"); return; } feuilleNouv(true); etapeNouv("groupe"); return; }
+    if (t.closest("#msgNouvBtn")) { if (!V.S.tok) { V.go("moi"); V.toast("Crée ton compte pour discuter avec tes amis."); return; } feuilleNouv($("#msgNouv").hidden); return; }
     if (t.closest("[data-menu]")) { $("#menuBtn").click(); return; }
     if (t.closest("[data-iaplus]")) { var nc = $("#newChat"); if (nc) nc.click(); return; }
     if (t.closest("[data-nouvx]")) { feuilleNouv(false); return; }
@@ -628,6 +628,50 @@
   // appui long sur ordinateur : clic droit
   document.addEventListener("contextmenu", function (e) { var b = e.target.closest(".bl .bt"); if (b && V.cur() === "salon") { e.preventDefault(); menuMsg(+b.parentNode.dataset.m); } });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { if (V.cur() === "salon" && cour) charge(false); else chargeListe(); } });
+
+  /* ---------- tirage au sort de cadeaux (chacun reçoit son tirage en message privé) ---------- */
+  var tirSel = {}, tirExtra = {};
+  function tirMaj() {
+    var amis = {}; salons.forEach(function (x) { if (x.type === "duo" && x.autre) amis[x.autre] = { id: x.autre, nom: x.nom, avatar: x.avatar }; });
+    Object.keys(tirExtra).forEach(function (k) { amis[k] = tirExtra[k]; });
+    var L = Object.keys(amis).map(function (k) { return amis[k]; });
+    $("#tirAmis").innerHTML = L.length ? L.map(function (g) { return '<label class="tg-l tir-p">' + av(g.nom, g.avatar) + "<span>" + esc(g.nom) + '</span><input type="checkbox" data-tir="' + esc(g.id) + '"' + (tirSel[g.id] ? " checked" : "") + "></label>"; }).join("") : '<p class="ap tir-vide">Ajoute tes amis avec la recherche juste en dessous.</p>';
+    var n = Object.keys(tirSel).filter(function (k) { return tirSel[k]; }).length + ($("#tirMoi").checked ? 1 : 0);
+    $("#tirN").textContent = "· " + n + (n < 3 ? " (3 minimum)" : "");
+  }
+  V.tirage = function () {
+    if (!V.S.tok) { V.go("moi"); V.toast("Crée ton compte pour faire un tirage avec tes amis."); return; }
+    tirSel = {}; tirExtra = {}; ["#tirNom", "#tirBudget", "#tirDate", "#tirMot", "#tirQui"].forEach(function (k) { $(k).value = ""; }); $("#tirRes").innerHTML = ""; $("#tirMoi").checked = true;
+    $("#tirFeuille").hidden = false; tirMaj();
+  };
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t.closest || !t.closest("#tirFeuille")) return;
+    if (t.closest("[data-tirx]")) { $("#tirFeuille").hidden = true; return; }
+    var a = t.closest("[data-tiradd]"); if (a) { tirExtra[a.dataset.tiradd] = { id: a.dataset.tiradd, nom: a.dataset.nom, avatar: a.dataset.av || null }; tirSel[a.dataset.tiradd] = true; $("#tirQui").value = ""; $("#tirRes").innerHTML = ""; tirMaj(); return; }
+    if (t.id === "tirGo") {
+      var ids = Object.keys(tirSel).filter(function (k) { return tirSel[k]; }), n = ids.length + ($("#tirMoi").checked ? 1 : 0);
+      if (n < 3) { V.toast("Il faut au moins 3 participants."); return; }
+      t.disabled = true; t.textContent = "...";
+      appel("tirage_creer", { nom: $("#tirNom").value, budget: $("#tirBudget").value, date: $("#tirDate").value, mot: $("#tirMot").value, ids: ids, moi: $("#tirMoi").checked }).then(function (j) {
+        t.disabled = false; t.textContent = "Lancer";
+        if (!j.id) { V.toast(j.error === "quota" ? "Trop de tirages aujourd'hui, réessaie demain." : "Le tirage n'a pas marché, réessaie."); return; }
+        $("#tirFeuille").hidden = true; V.toast("Tirage fait ! Chacun a reçu son tirage en message privé. 🎁"); chargeListe(); V.go("messages");
+      });
+    }
+  });
+  document.addEventListener("change", function (e) {
+    if (e.target.dataset && e.target.dataset.tir) { tirSel[e.target.dataset.tir] = e.target.checked; tirMaj(); }
+    if (e.target.id === "tirMoi") tirMaj();
+  });
+  var tTir = null;
+  document.addEventListener("input", function (e) {
+    if (e.target.id !== "tirQui") return;
+    var q = e.target.value.trim(), z = $("#tirRes"); if (q.length < 2) { z.innerHTML = ""; return; }
+    clearTimeout(tTir); tTir = setTimeout(function () { appel("chercher", { q: q }).then(function (j) {
+      if (e.target.value.trim() !== q) return;
+      z.innerHTML = (j.gens || []).length ? j.gens.map(function (g) { return '<button type="button" class="conv" data-tiradd="' + esc(g.id) + '" data-nom="' + esc(g.nom) + '" data-av="' + esc(g.avatar || "") + '">' + av(g.nom, g.avatar) + '<span class="ct"><b>' + esc(g.nom) + "</b><small>Ajouter au tirage</small></span></button>"; }).join("") : '<p class="ap">Personne trouvé sur l\'appli. Invite cet ami d\'abord avec ton lien.</p>';
+    }); }, 350);
+  });
 
   /* ---------- épingler une conversation (appui long) ---------- */
   var appuiT = null, appuiFait = false;

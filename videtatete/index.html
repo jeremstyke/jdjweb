@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=27">
+<link rel="stylesheet" href="app.css?v=28">
 </head>
 <body>
 <div class="app" id="app">
@@ -358,7 +358,16 @@
           <p class="tg-aide" id="nouvVisAide">Tu pourras changer ce choix plus tard.</p>
         </div>
       </div></div>
-      <div class="sl-panneau pf-autre" id="pfAutre2" hidden></div>
+<div class="msg-nouv" id="tirFeuille" hidden><div class="mn-bg" data-tirx></div><div class="mn-feuille">
+        <div class="mn-tete"><button type="button" class="mn-g" data-tirx>Annuler</button><b>Tirage au sort</b><button type="button" class="mn-d" id="tirGo">Lancer</button></div>
+        <div class="tg-carte tir-in"><input id="tirNom" class="tg-in" maxlength="60" placeholder="Nom (ex. Noël en famille)"><input id="tirBudget" class="tg-in" maxlength="30" placeholder="Budget (ex. 20 €)"><input id="tirDate" class="tg-in" maxlength="40" placeholder="Date de l'échange (ex. 24 décembre)"><input id="tirMot" class="tg-in" maxlength="300" placeholder="Un mot pour tout le monde (facultatif)"></div>
+        <p class="tg-lab">Participants <span id="tirN"></span></p>
+        <div class="tg-carte tir-liste"><label class="tg-l tir-p"><span>Je participe aussi</span><input type="checkbox" id="tirMoi" checked></label><div id="tirAmis"></div></div>
+        <label class="msg-qui tir-ch"><span>🔎</span><input id="tirQui" placeholder="Ajouter : @nom, téléphone ou e-mail" inputmode="email" autocapitalize="off" autocorrect="off" autocomplete="off"></label>
+        <div id="tirRes"></div>
+        <p class="tg-aide">Chacun reçoit en message privé le nom de la personne à qui il offre un cadeau. Personne d'autre ne le voit, même pas toi. Un groupe est créé pour en parler.</p>
+      </div></div>
+            <div class="sl-panneau pf-autre" id="pfAutre2" hidden></div>
       <div id="msgListe"></div>
     </div>
   </main>
@@ -487,13 +496,13 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=31"></script>
+<script src="app.js?v=32"></script>
 <script src="cv.js?v=3"></script>
 <script src="langue.js?v=2"></script>
 <script src="outils.js?v=3"></script>
 <script src="qrpro.js?v=1"></script>
 <script src="sync.js?v=2"></script>
-<script src="chat.js?v=9"></script>
+<script src="chat.js?v=10"></script>
 <script src="installer.js?v=3"></script>
 </body>
 </html>
