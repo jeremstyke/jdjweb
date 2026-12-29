@@ -314,7 +314,7 @@
     }).catch(function () { busy = false; S.chat.pop(); dump.value = txt; S.draft = txt; if (fichier) { pj = fichier; renderPj(); } save(); renderChat(); toast("Je n'arrive pas à joindre l'assistant. Vérifie ta connexion et réessaie."); });
   }
   $("#sendBtn").addEventListener("click", send);
-  function nouvelle() { S.chat = []; S.conv = ""; save(); fermeMenu(); go("assistant"); iaTitre(); dump.focus(); }
+  function nouvelle() { S.chat = []; S.conv = ""; save(); fermeMenu(); go("assistant"); iaTitre(); }
   function iaTitre() { var dz = document.getElementById("dump"); if (dz) dz.placeholder = "Message"; var el = document.getElementById("iaNom"); if (!el) return; var c = (S.convs || []).filter(function (x) { return x.id === S.conv; })[0]; el.textContent = S.conv && c && c.titre ? c.titre : (S.chat.length ? "IA" : "Nouvelle conversation"); }
   function iaOuvrir(id) {
     call("msgs", { conv: id }).then(function (j) {
