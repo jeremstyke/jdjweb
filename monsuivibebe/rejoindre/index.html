@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rejoindre le suivi | Mon suivi bébé</title><meta name="description" content="Invitation à suivre un bébé dans l'appli Mon suivi bébé."><meta name="robots" content="noindex"><link rel="canonical" href="https://jdjweb.app/monsuivibebe/rejoindre/"><link rel="icon" href="/monsuivibebe/icone.png"><meta name="apple-itunes-app" content="app-id=6855256110"><style>
+:root{--fond:#EEF4FF;--encre:#23214A;--doux:#6B6A8C;--violet:#5B4BDB;--peche:#FFE3D3;--menthe:#D6F2E6;--lilas:#E6E1FF;--ciel:#DCEBFF;--rose:#FFE0EA;--miel:#FFF1C9}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 Nunito,system-ui,-apple-system,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:28px 20px 60px}h1,h2{font-family:Fredoka,system-ui,sans-serif;line-height:1.2}
+h1{font-size:34px;margin:12px 0 10px}h2{font-size:22px;margin:32px 0 10px}p{margin:0 0 14px}a{color:var(--violet);font-weight:700}
+.carte{background:#fff;border-radius:24px;padding:22px;margin:16px 0}.doux{color:var(--doux)}
+.btn{display:inline-block;background:var(--encre);color:#fff;text-decoration:none;border-radius:16px;padding:14px 22px;font-weight:800;margin:6px 8px 6px 0}
+.btn.v{background:var(--violet)}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.g div{border-radius:20px;padding:16px}.ic{width:96px;height:96px;border-radius:24px}footer{margin-top:40px;font-size:14px;color:var(--doux)}
+</style></head><body><div class="w"><img class="ic" src="/monsuivibebe/icone.png" alt="">
+<h1>Rejoindre le suivi</h1>
+<p id="msg">On t'a invité à suivre un bébé dans <b>Mon suivi bébé</b>.</p>
+<div class="carte"><p><b>1.</b> Installe l'appli (gratuite).</p><a class="btn" href="https://apps.apple.com/app/id6855256110">Télécharger sur l'App Store</a>
+<p style="margin-top:16px"><b>2.</b> Ouvre l'invitation dans l'appli.</p><a class="btn v" id="ouvrir" href="monsuivibebe://rejoindre">Ouvrir dans l'appli</a>
+<p class="doux" style="margin-top:16px">Si le bouton ne marche pas : copie le lien de cette page, puis dans l'appli, touche « J'ai reçu une invitation » et colle-le.</p>
+<a class="btn" href="#" id="copier" style="background:#fff;color:var(--encre);border:2px solid var(--lilas)">Copier le lien</a></div>
+<script>
+(function(){var h=location.hash.slice(1),q={};h.split('&').forEach(function(x){var k=x.split('=');if(k[0])q[k[0]]=decodeURIComponent(k[1]||'')});
+if(!/^[0-9a-f-]{36}$/i.test(q.f||'')){document.getElementById('msg').textContent="Ce lien d'invitation est incomplet. Demande à la personne de te le renvoyer.";return}
+var r=q.r==='garde'?'garde':'parent';if(r==='garde')document.getElementById('msg').innerHTML="On t'a invité à garder un bébé dans <b>Mon suivi bébé</b>.";
+document.getElementById('ouvrir').href='monsuivibebe://rejoindre?f='+q.f+'&r='+r;
+document.getElementById('copier').onclick=function(e){e.preventDefault();var t=location.href;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){e.target.textContent='Lien copié'},function(){prompt('Copie ce lien :',t)})};
+})();
+</script><footer><a href="/monsuivibebe/">Mon suivi bébé</a> - <a href="/monsuivibebe/confidentialite/">Confidentialité</a> - <a href="/monsuivibebe/assistance/">Assistance</a> - <a href="https://jdjweb.app/">JDJWeb</a></footer></div></body></html>
